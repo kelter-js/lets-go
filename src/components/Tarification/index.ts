@@ -1,0 +1,1 @@
+export { Tarification } from "./Tarification";

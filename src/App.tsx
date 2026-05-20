@@ -1,35 +1,20 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { PAGES } from "./constants/enums";
+import { Main } from "./modules/Main";
+import { Form } from "./modules/Form";
+import { Catalog } from "./modules/Catalog";
+import { AppContextProvider } from "./Context/AppContext";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
 
-function App() {
-  const [count, setCount] = useState(0)
+const App = () => (
+  <AppContextProvider>
+    <BrowserRouter>
+      <Routes>
+        <Route path={PAGES.HOME} element={<Main />} />
+        <Route path={PAGES.FORM} element={<Form />} />
+        <Route path={PAGES.CATALOG} element={<Catalog />} />
+      </Routes>
+    </BrowserRouter>
+  </AppContextProvider>
+);
 
-  return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
-}
-
-export default App
+export default App;

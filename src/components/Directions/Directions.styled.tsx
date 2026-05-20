@@ -1,0 +1,59 @@
+import styled from "styled-components";
+
+export const Container = styled("div")`
+  position: relative;
+  top: -143px;
+  height: 1022px;
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  padding: 0 25px;
+  padding-top: 101px;
+  background-color: var(--second-main-color);
+  border-bottom-left-radius: 35px;
+  border-bottom-right-radius: 35px;
+  z-index: 4;
+
+  & .expand-btn-directions {
+    font-family: var(--font-family);
+    font-weight: 700;
+    font-size: 18px;
+
+    line-height: 18px;
+    color: var(--basic-blue-light);
+  }
+`;
+
+export const Label = styled("div")`
+  display: flex;
+  flex-direction: column;
+  width: 216px;
+  gap: 19px;
+  margin-left: 24px;
+  margin-bottom: 60px;
+
+  & .directions-title {
+    font-family: var(--font-family);
+    font-weight: 700;
+    font-size: 24px;
+
+    line-height: 24px;
+    color: var(--special-orange);
+  }
+
+  & .directions-text {
+    font-family: var(--font-family);
+    font-weight: 300;
+    font-size: 16px;
+
+    line-height: 22px;
+    color: var(--special-grey);
+  }
+`;
+
+export const CardsContainer = styled("div")`
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin-bottom: 27px;
+`;

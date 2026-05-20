@@ -1,0 +1,64 @@
+import styled from "styled-components";
+
+export const Container = styled("div")`
+  height: 239px;
+  width: 100%;
+  padding-top: 37.4px;
+  padding-right: 25px;
+  padding-left: 25px;
+  padding-bottom: 19px;
+  z-index: 1;
+  background-color: var(--white);
+  border-top-left-radius: 35px;
+  border-top-right-radius: 35px;
+`;
+
+export const SocialsContainer = styled("div")`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  margin: 0 auto;
+
+  & > img {
+    height: 15px;
+    width: 96px;
+  }
+`;
+
+export const SocialItem = styled("div")`
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  cursor: pointer;
+  background-color: var(--basic-yellow);
+`;
+
+export const SocialItemsContainer = styled("div")`
+  display: flex;
+`;
+
+export const Divider = styled("div")`
+  height: 1px;
+  width: 100%;
+  margin-top: 37px;
+  background-color: var(--basic-divider-color);
+`;
+
+export const CopyrightSection = styled("div")`
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 14px;
+
+  & .developed-by {
+    font-family: var(--font-family);
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 100%;
+    color: var(--special-grey);
+  }
+`;

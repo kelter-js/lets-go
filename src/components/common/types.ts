@@ -1,0 +1,61 @@
+import { type ReactNode } from "react";
+import { type TypographyVariants } from "../../types";
+
+export interface AdaptiveWrapperProps {
+  children: ReactNode;
+  isMobile?: boolean;
+  isTablet?: boolean;
+  isDesktop?: boolean;
+}
+
+export interface BadgeProps {
+  level: number;
+  className?: string;
+  textSize?: string;
+  size?: number;
+  strokeWidth?: number;
+  isEmpty?: boolean;
+}
+
+export interface TypographyProps {
+  variant?: TypographyVariants;
+  children?: ReactNode;
+  className?: string;
+}
+
+export interface FieldsetHeaderProps {
+  title: string;
+  customPosition?: number;
+}
+
+export interface RadioButtonProps {
+  name: string;
+  title: string;
+  value: string;
+}
+
+export interface CheckboxProps {
+  name: string;
+  title: string;
+}
+
+export interface TextFieldProps {
+  name: string;
+  title?: string;
+  placeholder: string;
+  icon?: ReactNode;
+  required?: boolean;
+  type?: string;
+}
+
+export interface TextAreaProps {
+  name: string;
+  placeholder: string;
+  required?: boolean;
+}
+
+export interface ButtonProps {
+  children: ReactNode;
+  className?: string;
+  type?: "button" | "submit" | "reset";
+}

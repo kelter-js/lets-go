@@ -1,0 +1,78 @@
+import { Link } from "react-router-dom";
+
+import { AdaptiveWrapper } from "../common/AdaptiveWrapper";
+import { useApp } from "../../Context/AppContext";
+
+import { Typography } from "../common/Typography";
+import * as S from "./Menu.styled";
+import { useGetResolution } from "../../hooks/useGetResolutions";
+import { Button } from "../common/Button";
+import { Icon } from "../Icon";
+
+export const Menu = () => {
+  const { isMenuOpen, toggleMenu } = useApp();
+
+  const { tablet } = useGetResolution();
+
+  const getBackgroundSource = () => {
+    if (tablet) {
+      return "/image/globe-back-tablet.png";
+    }
+
+    return "/image/globe-back-desktop.png";
+  };
+
+  return (
+    <>
+      <AdaptiveWrapper isMobile>
+        <S.Menu isOpen={isMenuOpen}>
+          <button className="toggle-button" onClick={toggleMenu} />
+        </S.Menu>
+
+        {isMenuOpen && (
+          <S.NavContainer>
+            <ul>
+              <li>о сервисе</li>
+              <li>направления</li>
+              <li>попутчики</li>
+            </ul>
+
+            <Button className="authorization-button">авторизация</Button>
+
+            <S.ContactsContainer>
+              <S.ContactItem>
+                <S.IconContainer>
+                  <Icon iconName="/icons/phone.svg" />
+                </S.IconContainer>
+
+                <Typography className="contact-info">
+                  8 800 555-86-28
+                </Typography>
+              </S.ContactItem>
+
+              <S.ContactItem>
+                <S.IconContainer>
+                  <Icon iconName="/icons/email.svg" />
+                </S.IconContainer>
+
+                <Typography className="contact-info">
+                  mail@htmlacademy.ru
+                </Typography>
+              </S.ContactItem>
+            </S.ContactsContainer>
+
+            <S.Socials>
+              <Icon className="fb" iconName="/icons/fb.svg" />
+              <Icon className="vk" iconName="/icons/vk.svg" />
+              <Icon className="insta" iconName="/icons/insta.svg" />
+            </S.Socials>
+          </S.NavContainer>
+        )}
+      </AdaptiveWrapper>
+
+      <AdaptiveWrapper isTablet isDesktop>
+        <></>
+      </AdaptiveWrapper>
+    </>
+  );
+};
