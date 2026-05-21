@@ -1,7 +1,10 @@
 import styled from "styled-components";
+import type { TransportTypes } from "../FollowerCard/types";
 
 export const Container = styled("div")`
   position: relative;
+
+  background-color: var(--second-main-color);
 
   & .header-text {
     font-family: var(--font-family);
@@ -63,6 +66,7 @@ export const ProfileContainer = styled("div")`
     font-family: var(--font-family);
     font-weight: 500;
     font-size: 20px;
+    margin-bottom: 33px;
 
     line-height: 90%;
     text-transform: uppercase;
@@ -76,4 +80,99 @@ export const ProfileStatus = styled("div")`
   gap: 35px;
   margin: 0 auto;
   margin-bottom: 18px;
+`;
+
+export const EntityList = styled("div")`
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  border: 1px solid var(--grey-border);
+  border-radius: 10px;
+  padding: 28px 28px 27px 25px;
+
+  & .tags {
+    font-family: var(--font-family);
+    font-weight: 400;
+    font-size: 16px;
+
+    line-height: 18px;
+    color: var(--special-grey);
+    opacity: 0.6;
+  }
+`;
+
+export const EntityListTransport = styled(EntityList)`
+  padding: 16px 0px;
+`;
+
+export const EntityContainer = styled("div")`
+  position: relative;
+
+
+  & .title {
+    position: absolute;
+    top: -11px;
+    left: 50%;
+    width: 70px;
+      background-color: var(--second-main-color);
+    transform: translate(-50%, 0);
+
+    font-family: var(--font-family);
+    font-weight: 700;
+    font-size: 16px;
+
+    line-height:18px
+    text-transform: uppercase;
+    text-align: center;
+    color: var(--basic-blue-light);
+    z-index: 3;
+  }
+`;
+
+export const EntityContainerTags = styled(EntityContainer)`
+  & .title {
+    width: 110px;
+  }
+`;
+
+export const TransportType = styled("div")`
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  background-color: var(--white);
+  width: 32px;
+  height: 32px;
+`;
+
+export const TransportTypesList = styled("div")`
+  margin-top: 25px;
+  margin-bottom: 61px;
+`;
+
+export const TransportContainer = styled("div").withConfig({
+  shouldForwardProp: (prop) => prop !== "transportTypes",
+})<{ transportTypes: TransportTypes }>`
+  display: flex;
+  justify-content: center;
+  & .air {
+    opacity: ${({ transportTypes }) => (transportTypes.air ? "1" : "0.15")};
+  }
+
+  & .bus {
+    opacity: ${({ transportTypes }) => (transportTypes.bus ? "1" : "0.15")};
+  }
+
+  & .bicycle {
+    opacity: ${({ transportTypes }) => (transportTypes.bicycle ? "1" : "0.15")};
+  }
+
+  & .run {
+    opacity: ${({ transportTypes }) => (transportTypes.run ? "1" : "0.15")};
+  }
+
+  & img {
+    width: 17px;
+    height: 17px;
+  }
 `;
