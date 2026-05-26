@@ -80,6 +80,10 @@ export const ProfileStatus = styled("div")`
   gap: 35px;
   margin: 0 auto;
   margin-bottom: 18px;
+
+  & .profile-picture {
+    border-radius: 50%;
+  }
 `;
 
 export const EntityList = styled("div")`

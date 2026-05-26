@@ -2,7 +2,7 @@ import { type FC } from "react";
 import type { TypographyElementProps, TypographyVariants } from "../types";
 
 export const getTextComponent = (
-  variant?: TypographyVariants
+  variant?: TypographyVariants,
 ): FC<TypographyElementProps> => {
   switch (variant) {
     case "h1":
@@ -62,4 +62,25 @@ export const resolutions = {
   mobile: `${device.mobile} and ${device.maxMobile}`,
   tablet: `${device.tablet} and ${device.maxTablet}`,
   desktop: `${device.desktop}`,
+};
+
+export const getNoun = (number: number, declensions: string[]) => {
+  const num = Math.abs(number);
+
+  const lastTwoDigits = num % 100;
+  const lastDigit = lastTwoDigits % 10;
+
+  if (lastTwoDigits >= 11 && lastTwoDigits <= 19) {
+    return declensions[2];
+  }
+
+  if (lastDigit === 1) {
+    return declensions[0];
+  }
+
+  if (lastDigit >= 2 && lastDigit <= 4) {
+    return declensions[1];
+  }
+
+  return declensions[2];
 };

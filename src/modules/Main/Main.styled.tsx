@@ -13,4 +13,8 @@ export const ContactsContainer = styled("section")`
 
 export const MainContainer = styled("main")`
   position: relative;
+
+  & .form-footer {
+    position: relative;
+  }
 `;

@@ -24,7 +24,11 @@ export const ProfileEdit = () => (
           strokeWidth={3}
           isEmpty
         />
-        <img alt="profile picture" src="/image/form-mobile-asset.jpg" />
+        <img
+          className="profile-picture"
+          alt="profile picture"
+          src="/image/form-mobile-asset.jpg"
+        />
       </S.ProfileStatus>
 
       <button className="change-photo-btn">сменить фото</button>
