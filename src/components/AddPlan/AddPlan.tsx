@@ -19,9 +19,11 @@ import { Typography } from "../common/Typography";
 import { ORNAMENT } from "./constants";
 import { useFormContext, Controller } from "react-hook-form";
 import type { FormValues } from "../../modules/Form/Form";
+import { Calendar } from "./components/Calendar";
+import { Button } from "../common/Button";
 
 export const AddPlan = () => {
-  const { control, setValue } = useFormContext<FormValues>();
+  const { control, getValues } = useFormContext<FormValues>();
 
   return (
     <Container>
@@ -59,7 +61,9 @@ export const AddPlan = () => {
                 render={({ field: { value: fieldValue, ...field } }) => (
                   <FieldValueContainer>
                     <button
-                      onClick={() => field.onChange(fieldValue--)}
+                      onClick={() => {
+                        field.onChange(getValues("followers") - 1);
+                      }}
                       className="decr"
                     >
                       —
@@ -67,7 +71,9 @@ export const AddPlan = () => {
                     <FieldInput type="number" {...field} value={fieldValue} />
                     <button
                       className="inc"
-                      onClick={() => field.onChange(fieldValue++)}
+                      onClick={() => {
+                        field.onChange(getValues("followers") + 1);
+                      }}
                     >
                       +
                     </button>
@@ -86,7 +92,9 @@ export const AddPlan = () => {
                 render={({ field: { value: fieldValue, ...field } }) => (
                   <FieldValueContainer>
                     <button
-                      onClick={() => field.onChange(fieldValue--)}
+                      onClick={() => {
+                        field.onChange(getValues("duration") - 1);
+                      }}
                       className="decr"
                     >
                       —
@@ -94,7 +102,9 @@ export const AddPlan = () => {
                     <FieldInput type="number" {...field} value={fieldValue} />
                     <button
                       className="inc"
-                      onClick={() => field.onChange(fieldValue++)}
+                      onClick={() => {
+                        field.onChange(getValues("duration") + 1);
+                      }}
                     >
                       +
                     </button>
@@ -123,6 +133,10 @@ export const AddPlan = () => {
               </label>
             </CheckboxContainer>
           </FieldsContainer>
+
+          <Calendar />
+
+          <Button className="submit-btn">Следующий шаг</Button>
         </FirstStepContainer>
       </Content>
     </Container>

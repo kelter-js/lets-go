@@ -109,14 +109,26 @@ export const FirstStepContainer = styled("div")`
   background-color: var(--white);
   border-radius: 10px;
 
+  & .submit-btn {
+    height: 40px;
+    border-radius: 20px;
+    font-family: var(--font-family);
+    font-weight: 700;
+    font-size: 17px;
+
+    line-height: 30px;
+    text-transform: uppercase;
+    color: var(--basic-blue-light);
+  }
+
   & .description {
-    display: block; 
+    display: block;
     margin-bottom: 20px;
     font-family: var(--font-family);
     font-weight: 400;
     font-size: 16px;
 
-    line-height:: 22px; 
+    line-height: 22px;
     color: var(--special-grey);
   }
 `;
