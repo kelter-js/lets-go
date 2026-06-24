@@ -14,6 +14,9 @@ import {
   Checkbox,
   CheckboxContainer,
   CheckboxWrapper,
+  ControlsContainer,
+  AddCountryButton,
+  CountriesListContainer,
 } from "./AddPlan.styled";
 import { Typography } from "../common/Typography";
 import { ORNAMENT } from "./constants";
@@ -21,9 +24,28 @@ import { useFormContext, Controller } from "react-hook-form";
 import type { FormValues } from "../../modules/Form/Form";
 import { Calendar } from "./components/Calendar";
 import { Button } from "../common/Button";
+import { CountrySelector } from "./components/CountrySelector";
+import { v4 } from "uuid";
+import { useState } from "react";
 
 export const AddPlan = () => {
-  const { control, getValues } = useFormContext<FormValues>();
+  const [selectedField, setSelectedField] = useState<null | string>(null);
+  const { setValue, control, getValues, watch } = useFormContext<FormValues>();
+
+  const countriesListWatcher = watch("countriesToVisitList") || [];
+
+  const addNewCountryToVisit = () => {
+    setValue("countriesToVisitList", [
+      ...(countriesListWatcher || []),
+      { countryName: null, id: v4() },
+    ]);
+  };
+
+  const handleDeleteCountryFromList = (id: string) => {
+    setValue("countriesToVisitList", [
+      ...(countriesListWatcher || []).filter((item) => item.id !== id),
+    ]);
+  };
 
   return (
     <Container>
@@ -137,6 +159,38 @@ export const AddPlan = () => {
           <Calendar />
 
           <Button className="submit-btn">Следующий шаг</Button>
+        </FirstStepContainer>
+
+        <FirstStepContainer>
+          <StepTitle>
+            <Typography className="step-title">Шаг 2.</Typography>
+            <Typography className="step-title">Маршрут</Typography>
+          </StepTitle>
+
+          <Typography className="description">
+            Укажите страны, которые вы хотели бы посетить. Это может быть одна
+            или сразу несколько.
+          </Typography>
+
+          <CountriesListContainer>
+            {countriesListWatcher.map((item) => (
+              <CountrySelector
+                country={item}
+                onSelectCountry={() => setSelectedField(item.id)}
+                onDelete={() => handleDeleteCountryFromList(item.id)}
+                key={item.id}
+              />
+            ))}
+
+            <AddCountryButton onClick={addNewCountryToVisit}>
+              Добавить страну
+            </AddCountryButton>
+          </CountriesListContainer>
+
+          <ControlsContainer>
+            <Button className="submit-btn">Следующий шаг</Button>
+            <button className="route-move-back-btn">на шаг назад</button>
+          </ControlsContainer>
         </FirstStepContainer>
       </Content>
     </Container>

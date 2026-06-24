@@ -2,7 +2,7 @@ import styled from "styled-components";
 
 export const Container = styled("div")`
   position: relative;
-  height: 800px;
+  height: 1480px;
   top: 80px;
   background-color: var(--special-blue-dark);
 `;
@@ -11,7 +11,7 @@ export const Content = styled("div")`
   position: absolute;
   top: -134px;
   left: 0px;
-  height: 100%;
+  height: 2537px;
   width: 100%;
 
   padding: 28px 25px 59px 25px;
@@ -106,6 +106,7 @@ export const CheckboxWrapper = styled("div").withConfig({
 
 export const FirstStepContainer = styled("div")`
   padding: 24px 25px 23px 25px;
+  margin-bottom: 10px;
   background-color: var(--white);
   border-radius: 10px;
 
@@ -254,4 +255,76 @@ export const StepTitle = styled("div")`
     line-height: 20px;
     color: var(--basic-blue-light);
   }
+`;
+
+export const ControlsContainer = styled("div")`
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+
+  & .route-move-back-btn {
+    font-family: var(--font-family);
+    font-weight: 700;
+    font-size: 17px;
+
+    line-height: 30px;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    color: var(--basic-blue-light);
+  }
+`;
+
+export const CountryFieldContainer = styled("div")`
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+`;
+
+export const AddCountryButton = styled("button")`
+  position: relative;
+  background-color: var(--second-main-color);
+  height: 42px;
+  width: 100%;
+  border-radius: 4px;
+  padding-left: 11px;
+  text-align: start;
+  font-family: var(--font-family);
+  font-weight: 500;
+  font-size: 14px;
+  margin-bottom: 25px;
+
+  line-height: 18px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--basic-blue-light);
+
+  &::after {
+    content: "";
+    position: absolute;
+    display: block;
+    border-radius: 50%;
+    width: 8px;
+    height: 8px;
+    top: 17px;
+    right: 49px;
+    box-sizing: border-box;
+    border: 1px solid var(--special-grey-border);
+  }
+
+  &::before {
+    content: "";
+    display: block;
+    position: absolute;
+    top: 14px;
+    right: 15px;
+    height: 14px;
+    width: 14px;
+    background-image: url("data:image/svg+xml,%3Csvg width='14' height='14' viewBox='0 0 14 14' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cline x1='7' x2='7' y2='14' stroke='%23C2C4C9' stroke-width='2'/%3E%3Cline y1='7' x2='14' y2='7' stroke='%23C2C4C9' stroke-width='2'/%3E%3C/svg%3E%0A");
+  }
+`;
+
+export const CountriesListContainer = styled("div")`
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
 `;

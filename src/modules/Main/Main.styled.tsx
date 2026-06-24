@@ -16,5 +16,6 @@ export const MainContainer = styled("main")`
 
   & .form-footer {
     position: relative;
+    bottom: 0px;
   }
 `;

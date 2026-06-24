@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { getDaysInMonth } from "./utils";
 import { CALENDAR_DATES, PREFAB_MONTHS } from "./constants";
 import {
@@ -14,16 +14,29 @@ import { useFormContext } from "react-hook-form";
 
 export const Calendar = () => {
   const { watch } = useFormContext<FormValues>();
+  const [currentDate, setNewDate] = useState(new Date());
+
+  const handleIncrementMonth = () =>
+    setNewDate((state) => {
+      const newDate = new Date();
+      newDate.setMonth(state.getMonth() + 1);
+      return newDate;
+    });
+  const handleDecrementMonth = () =>
+    setNewDate((state) => {
+      const newDate = new Date();
+      newDate.setMonth(state.getMonth() - 1);
+      return newDate;
+    });
+
   const durationWatcher = watch("duration");
 
   const { calendarGrid, currentMonth, currentDay } = useMemo(() => {
-    const currentDate = new Date();
     const currentYear = currentDate.getFullYear();
     const currentMonth = currentDate.getMonth();
     const currentDay = currentDate.getDate();
 
     const daysInMonth = getDaysInMonth(currentYear, currentMonth);
-    console.log("daysInMonth", daysInMonth);
     const currentMonthDates = new Array(daysInMonth)
       .fill(null)
       .map((_, index) => new Date(currentYear, currentMonth, index + 1));
@@ -42,22 +55,20 @@ export const Calendar = () => {
     ];
 
     return { calendarGrid, currentMonth, currentDay };
-  }, []);
-
-  console.log("currentDay", currentDay);
+  }, [currentDate]);
 
   const finalDate = currentDay + (durationWatcher || 0);
 
   return (
     <Container>
       <DateContainer>
-        <button className="backward"></button>
+        <button className="backward" onClick={handleDecrementMonth}></button>
 
         <Typography className="date">
           {PREFAB_MONTHS[currentMonth]} {currentDay}
         </Typography>
 
-        <button className="forward"></button>
+        <button className="forward" onClick={handleIncrementMonth}></button>
       </DateContainer>
 
       <WeekDatesContainer>

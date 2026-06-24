@@ -14,7 +14,8 @@
     "react-dom": "^19.1.0",
     "react-hook-form": "^7.61.0",
     "react-router-dom": "^7.7.0",
-    "styled-components": "^6.1.19"
+    "styled-components": "^6.1.19",
+    "uuid": "^14.0.1"
   },
   "devDependencies": {
     "@eslint/js": "^9.30.1",

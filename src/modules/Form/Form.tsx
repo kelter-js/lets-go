@@ -5,17 +5,29 @@ import { Header } from "../../components/Header";
 import { ProfileEdit } from "../../components/ProfileEdit";
 import { ProfilePlans } from "../../components/ProfilePlans";
 import { MainContainer } from "../Main/Main.styled";
+import { COUNTRIES } from "../../components/AddPlan/constants";
+import { v4 } from "uuid";
 
 const DEFAULT_VALUES = {
   followers: 2,
   duration: 3,
   childrensAllowed: true,
+  countriesToVisitList: [
+    { countryName: COUNTRIES.BOSNIA, id: v4() },
+    { countryName: COUNTRIES.CZECH, id: v4() },
+  ],
 };
+
+export interface Country {
+  countryName: COUNTRIES | null;
+  id: string;
+}
 
 export interface FormValues {
   followers: number;
   duration: number;
   childrensAllowed: boolean;
+  countriesToVisitList: Country[];
 }
 
 export const Form = () => {
