@@ -1,13 +1,17 @@
-import type { FC } from "react";
+import { type FC, useRef } from "react";
 import type { CountrySelectorProps } from "./types";
 import {
   FieldContainer,
   FlagContainer,
   FieldSelector,
+  CountryPickerContainer,
+  FallbackFlag,
 } from "./CountrySelector.styled";
 import { COUNTRY_FLAGS_LIST, TRANSLATED_COUNTRIES } from "../../constants";
 import { Typography } from "../../../common/Typography";
 import { Icon } from "../../../Icon";
+import { PickCountryList } from "../PickCountryList";
+import { useHandleClickOutside } from "../../../../hooks/useHandleClickOutside";
 
 const DEFAULT_TITLE = "ВЫБЕРИТЕ СТРАНУ";
 
@@ -15,16 +19,29 @@ export const CountrySelector: FC<CountrySelectorProps> = ({
   country,
   onSelectCountry,
   onDelete,
+  onApplyCountry,
+  selectedCountryId,
+  onClear,
 }) => {
-  const flag = country.countryName
-    ? COUNTRY_FLAGS_LIST[country.countryName]
-    : null;
+  const selectorListContainer = useRef<HTMLDivElement | null>(null);
+
+  const isChangingCountry = selectedCountryId === country.id;
+  const flag =
+    country?.countryName && country?.countryName in COUNTRY_FLAGS_LIST
+      ? // @ts-ignore
+        COUNTRY_FLAGS_LIST[country.countryName]
+      : null;
   const translatedName = country.countryName
     ? TRANSLATED_COUNTRIES[country.countryName]
     : null;
 
+  useHandleClickOutside(selectorListContainer, onClear, isChangingCountry);
+
   return (
-    <FieldContainer hasSelectedCountry={Boolean(country.countryName)}>
+    <FieldContainer
+      hasSelectedCountry={Boolean(country.countryName)}
+      ref={selectorListContainer}
+    >
       <FieldSelector onClick={onSelectCountry}>
         <Typography className="title">
           {translatedName ?? DEFAULT_TITLE}
@@ -33,9 +50,19 @@ export const CountrySelector: FC<CountrySelectorProps> = ({
 
       {country.countryName && (
         <FlagContainer>
-          {flag && <Icon className="flag-icon" iconPath={flag} />}
+          {flag ? (
+            <Icon className="flag-icon" iconPath={flag} />
+          ) : (
+            <FallbackFlag />
+          )}
         </FlagContainer>
       )}
+
+      <CountryPickerContainer>
+        {isChangingCountry && (
+          <PickCountryList onApplyCountry={onApplyCountry} />
+        )}
+      </CountryPickerContainer>
 
       <button className="close-btn" onClick={onDelete} />
     </FieldContainer>

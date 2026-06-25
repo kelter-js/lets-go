@@ -19,7 +19,7 @@ import {
   CountriesListContainer,
 } from "./AddPlan.styled";
 import { Typography } from "../common/Typography";
-import { ORNAMENT } from "./constants";
+import { COUNTRIES, ORNAMENT } from "./constants";
 import { useFormContext, Controller } from "react-hook-form";
 import type { FormValues } from "../../modules/Form/Form";
 import { Calendar } from "./components/Calendar";
@@ -30,20 +30,21 @@ import { useState } from "react";
 
 export const AddPlan = () => {
   const [selectedField, setSelectedField] = useState<null | string>(null);
+  // передаем в дочерний элемент selectedFIeld - сравниваем с текущим айди - если текущий айди равен выбранному - значит там отображаем модалку выбора страны
   const { setValue, control, getValues, watch } = useFormContext<FormValues>();
 
   const countriesListWatcher = watch("countriesToVisitList") || [];
 
   const addNewCountryToVisit = () => {
     setValue("countriesToVisitList", [
-      ...(countriesListWatcher || []),
+      ...countriesListWatcher,
       { countryName: null, id: v4() },
     ]);
   };
 
   const handleDeleteCountryFromList = (id: string) => {
     setValue("countriesToVisitList", [
-      ...(countriesListWatcher || []).filter((item) => item.id !== id),
+      ...countriesListWatcher.filter((item) => item.id !== id),
     ]);
   };
 
@@ -177,6 +178,21 @@ export const AddPlan = () => {
               <CountrySelector
                 country={item}
                 onSelectCountry={() => setSelectedField(item.id)}
+                onApplyCountry={(newCountry: COUNTRIES) => {
+                  setValue(
+                    "countriesToVisitList",
+                    countriesListWatcher.map((country) => {
+                      if (country.id === selectedField) {
+                        return { ...country, countryName: newCountry };
+                      }
+                      return country;
+                    }),
+                  );
+
+                  setSelectedField(null);
+                }}
+                selectedCountryId={selectedField}
+                onClear={() => setSelectedField(null)}
                 onDelete={() => handleDeleteCountryFromList(item.id)}
                 key={item.id}
               />
