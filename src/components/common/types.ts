@@ -52,10 +52,12 @@ export interface TextAreaProps {
   name: string;
   placeholder: string;
   required?: boolean;
+  className?: string;
 }
 
 export interface ButtonProps {
   children: ReactNode;
+  onClick?: VoidFunction;
   className?: string;
   type?: "button" | "submit" | "reset";
 }

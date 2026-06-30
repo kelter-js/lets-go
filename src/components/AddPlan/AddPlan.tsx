@@ -17,6 +17,7 @@ import {
   ControlsContainer,
   AddCountryButton,
   CountriesListContainer,
+  CountriesActivitiesContainer,
 } from "./AddPlan.styled";
 import { Typography } from "../common/Typography";
 import { COUNTRIES, ORNAMENT } from "./constants";
@@ -26,19 +27,48 @@ import { Calendar } from "./components/Calendar";
 import { Button } from "../common/Button";
 import { CountrySelector } from "./components/CountrySelector";
 import { v4 } from "uuid";
-import { useState } from "react";
+import { useState, useRef, useMemo } from "react";
+import { PlanArea } from "./components/PlanArea";
 
 export const AddPlan = () => {
   const [selectedField, setSelectedField] = useState<null | string>(null);
   // передаем в дочерний элемент selectedFIeld - сравниваем с текущим айди - если текущий айди равен выбранному - значит там отображаем модалку выбора страны
   const { setValue, control, getValues, watch } = useFormContext<FormValues>();
 
+  const firstStepElementRef = useRef<HTMLDivElement | null>(null);
+  const secondStepElementRef = useRef<HTMLDivElement | null>(null);
+  const thirdStepElementRef = useRef<HTMLDivElement | null>(null);
+
+  const handleMoveToSecondStep = () => {
+    if (secondStepElementRef.current) {
+      secondStepElementRef.current.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
+  const handleMoveToFirstStep = () => {
+    if (firstStepElementRef.current) {
+      firstStepElementRef.current.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
+  const handleMoveToThirdStep = () => {
+    if (thirdStepElementRef.current) {
+      thirdStepElementRef.current.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
   const countriesListWatcher = watch("countriesToVisitList") || [];
+
+  const assignedCountries = useMemo(
+    () =>
+      countriesListWatcher.filter(({ countryName }) => Boolean(countryName)),
+    [countriesListWatcher],
+  );
 
   const addNewCountryToVisit = () => {
     setValue("countriesToVisitList", [
       ...countriesListWatcher,
-      { countryName: null, id: v4() },
+      { countryName: null, id: v4(), text: "" },
     ]);
   };
 
@@ -61,7 +91,7 @@ export const AddPlan = () => {
           </OrnamentContainer>
         </TitleContainer>
 
-        <FirstStepContainer>
+        <FirstStepContainer ref={firstStepElementRef}>
           <StepTitle>
             <Typography className="step-title">Шаг 1.</Typography>
             <Typography className="step-title">Даты пребывания</Typography>
@@ -159,10 +189,12 @@ export const AddPlan = () => {
 
           <Calendar />
 
-          <Button className="submit-btn">Следующий шаг</Button>
+          <Button className="submit-btn" onClick={handleMoveToSecondStep}>
+            Следующий шаг
+          </Button>
         </FirstStepContainer>
 
-        <FirstStepContainer>
+        <FirstStepContainer ref={secondStepElementRef}>
           <StepTitle>
             <Typography className="step-title">Шаг 2.</Typography>
             <Typography className="step-title">Маршрут</Typography>
@@ -204,9 +236,39 @@ export const AddPlan = () => {
           </CountriesListContainer>
 
           <ControlsContainer>
-            <Button className="submit-btn">Следующий шаг</Button>
-            <button className="route-move-back-btn">на шаг назад</button>
+            <Button className="submit-btn" onClick={handleMoveToThirdStep}>
+              Следующий шаг
+            </Button>
+            <button
+              className="route-move-back-btn"
+              onClick={handleMoveToFirstStep}
+            >
+              на шаг назад
+            </button>
           </ControlsContainer>
+        </FirstStepContainer>
+
+        <FirstStepContainer ref={thirdStepElementRef}>
+          <StepTitle>
+            <Typography className="step-title">Шаг 3.</Typography>
+            <Typography className="step-title">Развлечения</Typography>
+          </StepTitle>
+
+          <Typography className="description">
+            Наконец, расскажите о своих планах времяпровождения. Можно писать в
+            свободной форме и ставить тэги.
+          </Typography>
+
+          <CountriesActivitiesContainer>
+            {assignedCountries.map(({ countryName, id }, index, self) => (
+              <PlanArea
+                countryName={countryName!}
+                key={id}
+                index={index}
+                isLastOne={index === self.length - 1}
+              />
+            ))}
+          </CountriesActivitiesContainer>
         </FirstStepContainer>
       </Content>
     </Container>

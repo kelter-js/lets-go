@@ -8,11 +8,12 @@ export const TextArea: FC<TextAreaProps> = ({
   name,
   placeholder,
   required,
+  className,
 }) => {
   const { control } = useFormContext();
 
   return (
-    <TextAreaContainer>
+    <TextAreaContainer className={className}>
       <Controller
         control={control}
         name={name}

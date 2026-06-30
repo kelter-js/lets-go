@@ -2,7 +2,7 @@ import styled from "styled-components";
 
 export const Container = styled("div")`
   position: relative;
-  height: 1480px;
+  height: 2520px;
   top: 80px;
   background-color: var(--special-blue-dark);
 `;
@@ -327,4 +327,10 @@ export const CountriesListContainer = styled("div")`
   display: flex;
   flex-direction: column;
   gap: 22px;
+`;
+
+export const CountriesActivitiesContainer = styled("div")`
+  display: flex;
+  flex-direction: column;
+  gap: 27px;
 `;

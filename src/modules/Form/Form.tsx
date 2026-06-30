@@ -13,13 +13,14 @@ const DEFAULT_VALUES = {
   duration: 3,
   childrensAllowed: true,
   countriesToVisitList: [
-    { countryName: COUNTRIES.BOSNIA, id: v4() },
-    { countryName: COUNTRIES.CZECH, id: v4() },
+    { countryName: COUNTRIES.BOSNIA, id: v4(), text: "" },
+    { countryName: COUNTRIES.CZECH, id: v4(), text: "" },
   ],
 };
 
 export interface Country {
   countryName: COUNTRIES | null;
+  text: string;
   id: string;
 }
 
