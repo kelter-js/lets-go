@@ -1,0 +1,75 @@
+import styled from "styled-components";
+
+export const Container = styled("div")`
+  position: relative;
+
+  & .header-text {
+    font-family: var(--font-family);
+    font-weight: 700;
+    font-size: 36px;
+    line-height: 100%;
+    color: var(--white);
+  }
+`;
+
+export const PatternContainer = styled("div")`
+  position: relative;
+  min-height: 49px;
+  background-color: var(--second-main-color);
+`;
+
+export const ProfilePattern = styled("div")`
+  position: absolute;
+  width: 100%;
+  height: 49px;
+  padding-left: 25px;
+  border-bottom-left-radius: 20px;
+  border-bottom-right-radius: 20px;
+  background-color: var(--brand-color);
+  z-index: 2;
+
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: -2px;
+    display: block;
+    background-color: var(--special-orange);
+    border-radius: 4px;
+    height: 5px;
+    width: 55%;
+  }
+`;
+
+export const FiltrationContainer = styled("button")`
+  display: flex;
+  align-items: center;
+  background-color: var(--second-main-color);
+  height: 55px;
+  border-bottom-left-radius: 20px;
+  border-bottom-right-radius: 20px;
+  padding: 22px 29px 17px 25px;
+
+  & .title {
+    font-family: var(--font-family);
+    font-weight: 700;
+    font-size: 16px;
+
+    line-height: 18px;
+    text-transform: uppercase;
+    color: #192144;
+    margin-right: 23px;
+  }
+`;
+
+export const FiltrationIcon = styled("div")`
+  width: 16px;
+  height: 10px;
+  margin-right: 11.5px;
+  background-image: url("data:image/svg+xml,%3Csvg width='16' height='10' viewBox='0 0 16 10' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='7.17395' width='7.82609' height='2' fill='%23192144'/%3E%3Crect x='7.17383' y='8' width='7.82609' height='2' fill='%23192144'/%3E%3Crect y='4' width='7.82609' height='2' fill='%23192144'/%3E%3Crect x='3.91309' width='1.95652' height='2' fill='%23192144'/%3E%3Crect x='3.91309' y='8' width='1.95652' height='2' fill='%23192144'/%3E%3Crect x='9.13037' y='4' width='1.95652' height='2' fill='%23192144'/%3E%3Crect width='2.6087' height='2' fill='%23192144'/%3E%3Crect y='8' width='2.6087' height='2' fill='%23192144'/%3E%3Crect x='12.3914' y='4' width='2.6087' height='2' fill='%23192144'/%3E%3C/svg%3E%0A");
+`;
+
+export const ShowMoreButton = styled("div")`
+  width: 17px;
+  height: 3px;
+  background-image: url("data:image/svg+xml,%3Csvg width='17' height='3' viewBox='0 0 17 3' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='1.5' cy='1.5' r='1.5' fill='%23192144'/%3E%3Ccircle cx='8.5' cy='1.5' r='1.5' fill='%23192144'/%3E%3Ccircle cx='15.5' cy='1.5' r='1.5' fill='%23192144'/%3E%3C/svg%3E%0A");
+`;

@@ -269,6 +269,18 @@ export const AddPlan = () => {
               />
             ))}
           </CountriesActivitiesContainer>
+
+          <ControlsContainer>
+            <Button className="submit-btn" onClick={handleMoveToThirdStep}>
+              Отправить
+            </Button>
+            <button
+              className="route-move-back-btn"
+              onClick={handleMoveToSecondStep}
+            >
+              на шаг назад
+            </button>
+          </ControlsContainer>
         </FirstStepContainer>
       </Content>
     </Container>

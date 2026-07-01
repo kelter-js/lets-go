@@ -22,7 +22,7 @@ export const Container = styled("div").withConfig({
 
   &::before {
     content: "";
-    display: ${({ isLastOne }) => (isLastOne ? "none" : "display")};
+    display: ${({ isLastOne }) => (isLastOne ? "none" : "block")};
     position: absolute;
     top: 8px;
     left: -14px;
