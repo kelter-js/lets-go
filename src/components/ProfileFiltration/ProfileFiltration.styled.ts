@@ -45,6 +45,7 @@ export const FiltrationContainer = styled("button")`
   align-items: center;
   background-color: var(--second-main-color);
   height: 55px;
+  margin-bottom: 21px;
   border-bottom-left-radius: 20px;
   border-bottom-right-radius: 20px;
   padding: 22px 29px 17px 25px;
@@ -72,4 +73,27 @@ export const ShowMoreButton = styled("div")`
   width: 17px;
   height: 3px;
   background-image: url("data:image/svg+xml,%3Csvg width='17' height='3' viewBox='0 0 17 3' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='1.5' cy='1.5' r='1.5' fill='%23192144'/%3E%3Ccircle cx='8.5' cy='1.5' r='1.5' fill='%23192144'/%3E%3Ccircle cx='15.5' cy='1.5' r='1.5' fill='%23192144'/%3E%3C/svg%3E%0A");
+`;
+
+export const FiltersContainer = styled("div")`
+  height: 100%;
+  width: 270px;
+  margin: 0 auto;
+  background-color: var(--basic-yellow);
+  border-radius: 20px;
+  padding: 26px 20px 22px 20px;
+  margin-bottom: 28px;
+
+  & .title {
+    display: block;
+    font-family: var(--font-family);
+    font-weight: 700;
+    font-size: 22px;
+
+    line-height: 22px;
+    letter-spacing: 0.02em;
+    color: var(--basic-blue-light);
+
+    margin-bottom: 23px;
+  }
 `;
