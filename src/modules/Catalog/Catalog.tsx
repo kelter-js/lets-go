@@ -5,30 +5,50 @@ import { ProfileFiltration } from "../../components/ProfileFiltration";
 import { MainContainer } from "../Main/Main.styled";
 
 export enum Hobby {
-  Music = "music",
-  Sport = "sport",
-  Travel = "travel",
-  Reading = "reading",
+  Music = "Music",
+  Sport = "Sport",
+  Travel = "Travel",
+  Reading = "Reading",
+}
+
+export enum HobbyTranslated {
+  Music = "Музыка",
+  Sport = "Спорт",
+  Travel = "Путешествия",
+  Reading = "Чтение",
 }
 
 export enum Music {
-  HeavyRock = "heavyRock",
-  RussianRap = "russianRap",
-  Eurodance = "eurodance",
+  HeavyRock = "HeavyRock",
+  RussianRap = "RussianRap",
+  Eurodance = "Eurodance",
+}
+
+export enum MusicTranslated {
+  HeavyRock = "Тяжелый рок",
+  RussianRap = "Русский рэп",
+  Eurodance = "Евроденс",
 }
 
 export enum Food {
-  Meat = "meat",
-  Fish = "fish",
-  Vegetables = "vegetables",
-  FastFood = "fastFood",
+  Meat = "Meat",
+  Fish = "Fish",
+  Vegetables = "Vegetables",
+  FastFood = "FastFood",
+}
+
+export enum FoodTranslated {
+  Meat = "Мясо",
+  Fish = "Рыба",
+  Vegetables = "Овощи",
+  FastFood = "Фастфуд",
 }
 
 export enum Transport {
-  Plane = "plane",
-  Bus = "bus",
-  Bicycle = "bicycle",
-  Running = "running",
+  Air = "Air",
+  Bus = "Bus",
+  Bicycle = "Bicycle",
+  Run = "Run",
 }
 
 export const DEFAULT_VALUES: FormValues = {

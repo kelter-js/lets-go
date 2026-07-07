@@ -1,0 +1,49 @@
+import styled from "styled-components";
+
+export const Slider = styled("div")`
+  background: var(--basic-blue-light);
+  height: 2px;
+  width: 100%;
+  opacity: 0.2;
+`;
+
+export const Container = styled("div")`
+  position: relative;
+`;
+
+export const EndCoord = styled("button").withConfig({
+  shouldForwardProp: (prop) => prop !== "coord",
+})<{ coord: number }>`
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  top: -4px;
+  left: ${(props) => props.coord}px;
+  border-radius: 50%;
+  background: var(--basic-blue-light);
+  z-index: 999;
+`;
+
+export const StartCoord = styled("button").withConfig({
+  shouldForwardProp: (prop) => prop !== "coord",
+})<{ coord: number }>`
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  top: -4px;
+  left: ${(props) => props.coord}px;
+  border-radius: 50%;
+  background: var(--basic-blue-light);
+  z-index: 999;
+`;
+
+export const SliderCollider = styled("div").withConfig({
+  shouldForwardProp: (prop) => prop !== "width" && prop !== "start",
+})<{ width: number; start: number }>`
+  height: 2px;
+  position: absolute;
+  top: 0px;
+  left: ${(props) => props.start}px;
+  width: ${(props) => props.width}px;
+  background: var(--basic-blue-light);
+`;

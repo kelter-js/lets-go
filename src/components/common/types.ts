@@ -1,4 +1,4 @@
-import { type ReactNode } from "react";
+import { type ChangeEvent, type ReactNode } from "react";
 import { type TypographyVariants } from "../../types";
 
 export interface AdaptiveWrapperProps {
@@ -37,6 +37,8 @@ export interface RadioButtonProps {
 export interface CheckboxProps {
   name: string;
   title: string;
+  isChecked?: boolean;
+  onChange?: (e: boolean) => void;
 }
 
 export interface TextFieldProps {

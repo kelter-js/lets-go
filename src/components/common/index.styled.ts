@@ -101,81 +101,37 @@ export const CheckboxLabel = styled("label").withConfig({
   position: relative;
   display: flex;
   align-items: center;
-  min-height: 42px;
-  padding-left: 61px;
-
+  min-height: 18px;
+  padding-left: 27px;
   font-family: var(--font-family);
-  font-weight: 700;
-  font-size: 17px;
+  font-weight: 400;
+  font-size: 15px;
 
-  line-height: 18px;
-  color: var(--black);
-
-  &:hover::before {
-    border: 2px solid var(--teal);
-  }
-
-  &:active::before {
-    border: 2px solid var(--dim-grey);
-  }
+  line-height: 20px;
+  color: #000;
 
   &::before {
     content: "";
     position: absolute;
     top: 0px;
     left: 0px;
-    width: 38px;
-    height: 38px;
-    border: 2px solid var(--dark-grey);
+    width: 18px;
+    height: 18px;
+    background-color: var(--white);
+    border-radius: 4px;
+
     box-sizing: border-box;
   }
 
   &::after {
     content: "";
     position: absolute;
-    top: 11px;
-    left: 7.5px;
+    top: 4.5px;
+    left: 5.25px;
     display: ${({ isChecked }) => (isChecked ? "block" : "none")};
-    height: 17px;
-    width: 24px;
-    background-image: url("data:image/svg+xml,%3Csvg width='24' height='17' viewBox='0 0 24 17' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M23.963 1.68385L22.9687 0.692322L8.76555 14.7862L1.73497 7.77467L0.740742 8.76619L7.77132 15.7777L8.76555 16.7692L9.83079 15.7777L23.963 1.68385Z' fill='black' /%3E%3C/svg%3E");
-  }
-
-  @media ${device.tablet} and ${device.maxTablet} {
-    font-size: 19px;
-    min-height: 52px;
-
-    &::before {
-      width: 52px;
-      height: 52px;
-    }
-
-    &::after {
-      top: 16px;
-      left: 11px;
-      height: 22px;
-      width: 33px;
-      background-image: url("data:image/svg+xml,%3Csvg width='33' height='22' viewBox='0 0 33 22' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M32.3704 1.35683L31.0098 0L11.5739 19.2863L1.95311 9.69163L0.59259 11.0485L10.2134 20.6432L11.5739 22L13.0316 20.6432L32.3704 1.35683Z' fill='black' /%3E%3C/svg%3E");
-    }
-  }
-
-  @media ${device.desktop} {
-    font-size: 19px;
-    min-height: 52px;
-    padding-left: 81px;
-
-    &::before {
-      width: 52px;
-      height: 52px;
-    }
-
-    &::after {
-      top: 16px;
-      left: 11px;
-      height: 22px;
-      width: 33px;
-      background-image: url("data:image/svg+xml,%3Csvg width='33' height='22' viewBox='0 0 33 22' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M32.3704 1.35683L31.0098 0L11.5739 19.2863L1.95311 9.69163L0.59259 11.0485L10.2134 20.6432L11.5739 22L13.0316 20.6432L32.3704 1.35683Z' fill='black' /%3E%3C/svg%3E");
-    }
+    height: 9px;
+    width: 9px;
+    background-image: url("data:image/svg+xml,%3Csvg width='9' height='9' viewBox='0 0 9 9' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M2.54009 8.38571L0 5.625V5.25V4.5C0 4.5307 0 4.4693 0 4.5C0 4.33887 5.21801e-05 4.125 5.21801e-05 4.125V3.375L2.53302 5.81711C2.61985 5.90817 2.76121 5.90711 2.84804 5.81605L8.25005 0V1.55454V2.25C8.25005 2.625 8.25005 2.625 8.25005 2.625L3.6063 7.59057L3.60731 7.59162L2.85511 8.38465C2.76827 8.4757 2.62692 8.4757 2.54009 8.38571Z' fill='%23161C35' /%3E%3C/svg%3E");
   }
 `;
 
@@ -186,8 +142,7 @@ export const TextFieldTitle = styled("p")`
 export const RadioContainer = styled("div")`
   display: flex;
   align-items: center;
-  min-height: 42px;
-  margin-bottom: 12px;
+  min-height: 19px;
 
   &:last-of-type {
     margin-bottom: 0px;

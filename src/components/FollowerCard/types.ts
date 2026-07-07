@@ -8,8 +8,8 @@ export interface FollowerCardProps {
 }
 
 export interface TransportTypes {
-  air: boolean;
-  bicycle: boolean;
-  bus: boolean;
-  run: boolean;
+  Air: boolean;
+  Bicycle: boolean;
+  Bus: boolean;
+  Run: boolean;
 }

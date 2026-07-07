@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import type { TransportTypes } from "../FollowerCard/types";
 
 export const Container = styled("div")`
   position: relative;
@@ -96,4 +97,149 @@ export const FiltersContainer = styled("div")`
 
     margin-bottom: 23px;
   }
+`;
+
+export const CheckboxContainer = styled("div")`
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+`;
+
+export const EntityContainer = styled("div")`
+  position: relative;
+`;
+
+export const EntityList = styled("div")`
+  position: relative;
+  z-index: 1;
+  width: 100%;
+
+  border-radius: 10px;
+
+  & .tags {
+    font-family: var(--font-family);
+    font-weight: 400;
+    font-size: 16px;
+
+    line-height: 18px;
+    color: var(--special-grey);
+    opacity: 0.6;
+  }
+`;
+
+export const TransportContainer = styled("div").withConfig({
+  shouldForwardProp: (prop) => prop !== "transportTypes",
+})<{ transportTypes: TransportTypes }>`
+  display: flex;
+  justify-content: flex-start;
+  & .Air {
+    opacity: ${({ transportTypes }) => (transportTypes.Air ? "1" : "0.15")};
+  }
+
+  & .Bus {
+    opacity: ${({ transportTypes }) => (transportTypes.Bus ? "1" : "0.15")};
+  }
+
+  & .Bicycle {
+    opacity: ${({ transportTypes }) => (transportTypes.Bicycle ? "1" : "0.15")};
+  }
+
+  & .Run {
+    opacity: ${({ transportTypes }) => (transportTypes.Run ? "1" : "0.15")};
+  }
+
+  & img {
+    width: 17px;
+    height: 17px;
+  }
+`;
+
+export const TransportType = styled("button")`
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  background-color: var(--white);
+  width: 32px;
+  height: 32px;
+`;
+
+export const RangeInputContainer = styled("div")`
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  border: 1px solid var(--grey-border);
+  border-radius: 4px;
+  width: 100%;
+  height: 35px;
+  padding: 13px 44px 9px 44px;
+  background-color: var(--white);
+  margin-bottom: 20px;
+
+  &::after {
+    position: absolute;
+    content: "";
+    background-color: var(--grey-border);
+    width: 1px;
+    height: 100%;
+    left: 50%;
+    top: 0px;
+    transform: translate(-50%, 0);
+  }
+`;
+
+export const RangeInputOrnament = styled("div")`
+  position: absolute;
+  height: 11px;
+  z-index: 9;
+  background-color: var(--white);
+  width: 16px;
+
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+
+  &::before {
+    position: absolute;
+    content: "";
+    background-color: var(--grey-border);
+    width: 16px;
+    height: 1px;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+`;
+
+export const FieldInput = styled("input")`
+  display: block;
+  width: 27px;
+
+  text-align: center;
+  /* Firefox */
+  -moz-appearance: textfield;
+
+  font-family: var(--font-family);
+  font-weight: 500;
+  font-size: 14px;
+
+  line-height: 14px;
+  text-transform: uppercase;
+  color: var(--basic-blue-light);
+
+  /* Chrome, Safari, Edge */
+  &::-webkit-outer-spin-button,
+  &::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  &:focus {
+    outline: none;
+    box-shadow: none;
+    border-color: inherit;
+  }
+  border: none;
+  height: 13px;
 `;

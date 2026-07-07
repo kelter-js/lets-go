@@ -4,8 +4,7 @@ export const Container = styled("div").withConfig({
   shouldForwardProp: (prop) => prop !== "isOpen",
 })<{ isOpen: boolean }>`
   display: flex;
-  justify-content: space-between;
-  align-items: center;
+  flex-direction: column;
   padding-top: 12px;
   border-top: 1px solid var(--secondary-orange);
   margin-bottom: 14px;
@@ -30,4 +29,10 @@ export const Container = styled("div").withConfig({
     text-transform: uppercase;
     color: var(--basic-blue-light);
   }
+`;
+
+export const ControlsContainer = styled("div")`
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 `;

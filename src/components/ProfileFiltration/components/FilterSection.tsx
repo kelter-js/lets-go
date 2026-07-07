@@ -1,5 +1,5 @@
 import { useState, type FC } from "react";
-import { Container } from "./FilterSection.styled";
+import { Container, ControlsContainer } from "./FilterSection.styled";
 import { Typography } from "../../common/Typography";
 import type { FilterSectionProps } from "./types";
 
@@ -8,11 +8,13 @@ export const FilterSection: FC<FilterSectionProps> = ({ title, children }) => {
 
   return (
     <Container isOpen={isOpen}>
-      <Typography className="filter-section-title">{title}</Typography>
-      <button
-        className="open-filter-field-btn"
-        onClick={() => setOpen((state) => !state)}
-      />
+      <ControlsContainer>
+        <Typography className="filter-section-title">{title}</Typography>
+        <button
+          className="open-filter-field-btn"
+          onClick={() => setOpen((state) => !state)}
+        />
+      </ControlsContainer>
       {isOpen && children}
     </Container>
   );
