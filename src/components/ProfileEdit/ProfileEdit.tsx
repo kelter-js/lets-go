@@ -47,7 +47,10 @@ export const ProfileEdit = () => (
             <S.TransportContainer transportTypes={TRANSPORT_TYPES}>
               {Object.keys(TRANSPORT_TYPES).map((type) => (
                 <S.TransportType key={type}>
-                  <Icon iconName={`/icons/${type}.svg`} className={type} />
+                  <Icon
+                    iconName={`/icons/${type.toLowerCase()}.svg`}
+                    className={type}
+                  />
                 </S.TransportType>
               ))}
             </S.TransportContainer>

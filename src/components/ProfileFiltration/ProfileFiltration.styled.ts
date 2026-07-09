@@ -3,6 +3,7 @@ import type { TransportTypes } from "../FollowerCard/types";
 
 export const Container = styled("div")`
   position: relative;
+  background-color: var(--second-main-color);
 
   & .header-text {
     font-family: var(--font-family);
@@ -41,14 +42,23 @@ export const ProfilePattern = styled("div")`
   }
 `;
 
-export const FiltrationContainer = styled("button")`
+export const FiltrationContainer = styled("button").withConfig({
+  shouldForwardProp: (prop) => prop !== "isCountryPickerOpen",
+})<{ isCountryPickerOpen: boolean }>`
   display: flex;
   align-items: center;
-  background-color: var(--second-main-color);
+
   height: 55px;
   margin-bottom: 21px;
-  border-bottom-left-radius: 20px;
-  border-bottom-right-radius: 20px;
+  border-bottom-left-radius: ${({ isCountryPickerOpen }) =>
+    isCountryPickerOpen ? "0" : "20px"};
+  background-color: ${({ isCountryPickerOpen }) =>
+    isCountryPickerOpen
+      ? "var(--special-light-grey)"
+      : "var(--second-main-color)"};
+  border-bottom-right-radius: ${({ isCountryPickerOpen }) =>
+    isCountryPickerOpen ? "0" : "20px"};
+
   padding: 22px 29px 17px 25px;
 
   & .title {
@@ -70,10 +80,22 @@ export const FiltrationIcon = styled("div")`
   background-image: url("data:image/svg+xml,%3Csvg width='16' height='10' viewBox='0 0 16 10' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='7.17395' width='7.82609' height='2' fill='%23192144'/%3E%3Crect x='7.17383' y='8' width='7.82609' height='2' fill='%23192144'/%3E%3Crect y='4' width='7.82609' height='2' fill='%23192144'/%3E%3Crect x='3.91309' width='1.95652' height='2' fill='%23192144'/%3E%3Crect x='3.91309' y='8' width='1.95652' height='2' fill='%23192144'/%3E%3Crect x='9.13037' y='4' width='1.95652' height='2' fill='%23192144'/%3E%3Crect width='2.6087' height='2' fill='%23192144'/%3E%3Crect y='8' width='2.6087' height='2' fill='%23192144'/%3E%3Crect x='12.3914' y='4' width='2.6087' height='2' fill='%23192144'/%3E%3C/svg%3E%0A");
 `;
 
-export const ShowMoreButton = styled("div")`
-  width: 17px;
-  height: 3px;
-  background-image: url("data:image/svg+xml,%3Csvg width='17' height='3' viewBox='0 0 17 3' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='1.5' cy='1.5' r='1.5' fill='%23192144'/%3E%3Ccircle cx='8.5' cy='1.5' r='1.5' fill='%23192144'/%3E%3Ccircle cx='15.5' cy='1.5' r='1.5' fill='%23192144'/%3E%3C/svg%3E%0A");
+export const ShowMoreButton = styled("div").withConfig({
+  shouldForwardProp: (prop) => prop !== "isCountryPickerOpen",
+})<{ isCountryPickerOpen: boolean }>`
+  width: ${({ isCountryPickerOpen }) =>
+    isCountryPickerOpen ? "16px" : "17px"};
+  height: ${({ isCountryPickerOpen }) =>
+    isCountryPickerOpen ? "16px" : "3px"};
+
+  background-image: ${({ isCountryPickerOpen }) =>
+    isCountryPickerOpen
+      ? `url(
+          "data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M14 2L2 14' stroke='%23192144' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M2 2L14 14' stroke='%23192144' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E%0A"
+        );`
+      : `url(
+          "data:image/svg+xml,%3Csvg width='17' height='3' viewBox='0 0 17 3' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='1.5' cy='1.5' r='1.5' fill='%23192144'/%3E%3Ccircle cx='8.5' cy='1.5' r='1.5' fill='%23192144'/%3E%3Ccircle cx='15.5' cy='1.5' r='1.5' fill='%23192144'/%3E%3C/svg%3E%0A"
+        );`};
 `;
 
 export const FiltersContainer = styled("div")`
@@ -242,4 +264,87 @@ export const FieldInput = styled("input")`
   }
   border: none;
   height: 13px;
+`;
+
+export const CountryPickerContainer = styled("div")`
+  position: absolute;
+  top: 104px;
+  left: 0px;
+  height: 584px;
+  display: block;
+  z-index: 999;
+  width: 100%;
+  padding: 15px 25px 28px 25px;
+
+  background-color: var(--special-light-grey);
+
+  & .selector-btn {
+    background-color: var(--white);
+  }
+
+  & .selected-btn {
+    background-color: var(--basic-blue-light);
+    color: var(--white);
+  }
+
+  & .picker-container {
+    width: 220px;
+    margin: 0 auto;
+  }
+
+  & .countries-list {
+    padding-left: 0;
+  }
+
+  & span.country-title {
+    font-family: var(--font-family);
+    font-weight: 400;
+    font-size: 16px;
+
+    line-height: 22px;
+    color: var(--special-grey);
+  }
+`;
+
+export const CloseButton = styled("button")`
+  position: relative;
+  background-color: var(--special-dark-grey);
+  border-radius: 20px;
+  width: 270px;
+  height: 39px;
+  display: flex;
+  justify-content: center;
+
+  & > div {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+
+  & .close-btn-title {
+    font-family: var(--font-family);
+    font-weight: 700;
+    font-size: 16px;
+
+    line-height: 20px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #192144;
+  }
+`;
+
+export const CloseElement = styled("div")`
+  display: block;
+
+  height: 14px;
+  width: 14px;
+
+  background-image: url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M14 2L2 14' stroke='%23192144' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M2 2L14 14' stroke='%23192144' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E%0A");
+`;
+
+export const FollowerContainer = styled("div")`
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0 25px;
 `;

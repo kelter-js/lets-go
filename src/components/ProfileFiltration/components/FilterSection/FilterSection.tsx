@@ -1,6 +1,6 @@
 import { useState, type FC } from "react";
 import { Container, ControlsContainer } from "./FilterSection.styled";
-import { Typography } from "../../common/Typography";
+import { Typography } from "../../../common/Typography";
 import type { FilterSectionProps } from "./types";
 
 export const FilterSection: FC<FilterSectionProps> = ({ title, children }) => {

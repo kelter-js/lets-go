@@ -12,8 +12,14 @@ export const Badge: FC<BadgeProps> = ({
   textSize = "small",
   strokeWidth,
   isEmpty,
+  minimalistic = false,
 }) => (
-  <S.Badge className={className} textSize={textSize} isEmpty={isEmpty}>
+  <S.Badge
+    minimalistic={minimalistic}
+    className={className}
+    textSize={textSize}
+    isEmpty={isEmpty}
+  >
     <ProgressCircle
       progress={level}
       size={size}
@@ -21,6 +27,6 @@ export const Badge: FC<BadgeProps> = ({
       isEmpty={isEmpty}
     />
     <Typography className="level">{level}</Typography>
-    <Typography className="level-desc">level</Typography>
+    {!minimalistic && <Typography className="level-desc">level</Typography>}
   </S.Badge>
 );

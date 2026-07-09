@@ -1,29 +1,62 @@
-import { useState, type FC } from "react";
+import { useState, type FC, useMemo } from "react";
 
-import { COUNTRIES_BY_LETTER, CYRILLIC_ALPHABET } from "../../constants";
+import {
+  COUNTRIES_BY_LETTER,
+  COUNTRIES_BY_REGION,
+  CYRILLIC_ALPHABET,
+  REGIONS,
+  REGIONS_TRANSLATED,
+} from "../../constants";
 import type { PickCountryListProps } from "./types";
 import {
   AlphabetContainer,
   Container,
   SelectDateButton,
   FullCountriesList,
+  RegionsList,
+  Region,
 } from "./PickCountryList.styled";
 import { Typography } from "../../../common/Typography";
 
 export const PickCountryList: FC<PickCountryListProps> = ({
   onApplyCountry,
+  withList,
 }) => {
+  const [selectedRegion, setSelectedRegion] = useState(REGIONS.Europe);
   const [selectedCountry, setSelectedCountry] = useState(CYRILLIC_ALPHABET[0]);
-  const selectedCountriesList = COUNTRIES_BY_LETTER[selectedCountry];
+  // const selectedCountriesList = COUNTRIES_BY_LETTER[selectedCountry];
+  const regionsList = Object.keys(REGIONS);
+
+  const selectedCountriesList = useMemo(() => {
+    return COUNTRIES_BY_LETTER[selectedCountry].filter((country) =>
+      COUNTRIES_BY_REGION[selectedRegion].includes(country.variant),
+    );
+  }, [selectedCountry, selectedRegion]);
 
   return (
-    <Container>
+    <Container className="picker-container">
+      {withList && (
+        <RegionsList>
+          {regionsList.map((item) => (
+            <Region
+              key={item}
+              isSelected={selectedRegion === item}
+              onClick={() => {
+                setSelectedRegion(item as REGIONS);
+              }}
+            >
+              {REGIONS_TRANSLATED[item as keyof typeof REGIONS_TRANSLATED]}
+            </Region>
+          ))}
+        </RegionsList>
+      )}
+
       <AlphabetContainer>
         {CYRILLIC_ALPHABET.map((item, index) => (
           <SelectDateButton
             key={index}
             isSelected={item === selectedCountry}
-            className="selector-btn"
+            className={`selector-btn ${item === selectedCountry ? "selected-btn" : ""}`}
             onClick={() => setSelectedCountry(item)}
           >
             <Typography>{item.toUpperCase()}</Typography>
@@ -31,10 +64,13 @@ export const PickCountryList: FC<PickCountryListProps> = ({
         ))}
       </AlphabetContainer>
 
-      <FullCountriesList>
+      <FullCountriesList
+        isSelected={Boolean(withList)}
+        className="countries-list"
+      >
         {selectedCountriesList.map((item) => (
           <button key={item.name} onClick={() => onApplyCountry(item.variant)}>
-            <Typography className="title">{item.name}</Typography>
+            <Typography className="country-title title">{item.name}</Typography>
           </button>
         ))}
       </FullCountriesList>

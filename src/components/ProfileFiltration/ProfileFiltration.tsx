@@ -1,6 +1,6 @@
 import { Controller, useFormContext } from "react-hook-form";
 import { Typography } from "../common/Typography";
-import { FilterSection } from "./components";
+import { FilterSection } from "./components/FilterSection";
 
 import {
   HobbyTranslated,
@@ -14,16 +14,19 @@ import {
 } from "../../modules/Catalog/Catalog";
 import { Checkbox } from "../common/Checkbox";
 import * as S from "./ProfileFiltration.styled";
-import { TRANSPORT_TYPES } from "./constants";
+import { FOLLOWERS_LIST } from "./constants";
 import { Icon } from "../Icon";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import type { TransportTypes } from "../FollowerCard/types";
-import { TextField } from "../common/TextField";
-import { FieldInput } from "../AddPlan/AddPlan.styled";
+
 import { SliderControls } from "./components/SliderControls";
+import { PickCountryList } from "../AddPlan/components/PickCountryList";
+import { FollowerCard } from "./components/FollowerCard";
 
 export const ProfileFiltration = () => {
   const { watch, setValue, getValues, control } = useFormContext<FormValues>();
+
+  const [isCountryPickerOpen, setCountryPickerOpen] = useState(false);
 
   const hobbiesWatcher = watch("hobbies") || [];
   const musicWatcher = watch("music") || [];
@@ -46,6 +49,9 @@ export const ProfileFiltration = () => {
   console.log("getValues", getValues());
   console.log("transportList", transportList);
   console.log("transportMap", transportMap);
+  console.log("isCountryPickerOpen", isCountryPickerOpen);
+
+  const handleToggleList = () => setCountryPickerOpen((state) => !state);
 
   return (
     <S.Container>
@@ -57,10 +63,26 @@ export const ProfileFiltration = () => {
         </S.ProfilePattern>
       </S.PatternContainer>
 
-      <S.FiltrationContainer>
+      <S.FiltrationContainer
+        isCountryPickerOpen={isCountryPickerOpen}
+        onClick={handleToggleList}
+      >
         <S.FiltrationIcon />
         <Typography className="title">Фильтрация по странам:</Typography>
-        <S.ShowMoreButton />
+        <S.ShowMoreButton isCountryPickerOpen={isCountryPickerOpen} />
+
+        {isCountryPickerOpen && (
+          <S.CountryPickerContainer onClick={(e) => e.stopPropagation()}>
+            <PickCountryList withList onApplyCountry={handleToggleList} />
+
+            <S.CloseButton onClick={handleToggleList}>
+              <div>
+                <S.CloseElement />
+                <Typography className="close-btn-title">Свернуть</Typography>
+              </div>
+            </S.CloseButton>
+          </S.CountryPickerContainer>
+        )}
       </S.FiltrationContainer>
 
       <S.FiltersContainer>
@@ -248,6 +270,12 @@ export const ProfileFiltration = () => {
           </S.CheckboxContainer>
         </FilterSection>
       </S.FiltersContainer>
+
+      <S.FollowerContainer>
+        {FOLLOWERS_LIST.map((item) => (
+          <FollowerCard key={item.id} {...item} />
+        ))}
+      </S.FollowerContainer>
     </S.Container>
   );
 };

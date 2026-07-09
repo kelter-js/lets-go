@@ -15,6 +15,7 @@ export interface BadgeProps {
   size?: number;
   strokeWidth?: number;
   isEmpty?: boolean;
+  minimalistic?: boolean;
 }
 
 export interface TypographyProps {

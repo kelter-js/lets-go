@@ -315,7 +315,11 @@ export const ButtonExpand = styled("button")`
   }
 `;
 
-export const Badge = styled("div")<{ textSize: string; isEmpty?: boolean }>`
+export const Badge = styled("div")<{
+  textSize: string;
+  isEmpty?: boolean;
+  minimalistic?: boolean;
+}>`
   position: relative;
 
   &::before {
@@ -324,7 +328,7 @@ export const Badge = styled("div")<{ textSize: string; isEmpty?: boolean }>`
     top: ${({ textSize }) => (textSize === "medium" ? "57.3px" : "33px")};
     left: 50%;
     transform: translate(-50%, 0);
-    display: block;
+    display: ${({ minimalistic }) => (minimalistic ? "none" : "block")};
     background-color: ${({ isEmpty }) =>
       isEmpty ? "var(--special-grey)" : "var(--white)"};
     height: 1px;

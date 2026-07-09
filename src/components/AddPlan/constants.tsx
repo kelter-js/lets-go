@@ -1,5 +1,14 @@
 import czech from "../../../public/icons/czech.svg";
 import bosnia from "../../../public/icons/bosnia_herzegovina.svg";
+import sriLanka from "../../../public/icons/sri_lanka.svg";
+import thailand from "../../../public/icons/thailand.svg";
+import seychelles from "../../../public/icons/seychelles.svg";
+import belgium from "../../../public/icons/belgium.svg";
+import usa from "../../../public/icons/usa.svg";
+import australia from "../../../public/icons/australia.svg";
+import dominica from "../../../public/icons/dominica.svg";
+import uk from "../../../public/icons/uk.svg";
+import germany from "../../../public/icons/germany.svg";
 
 export const ORNAMENT = new Array(3).fill(null);
 
@@ -30,6 +39,18 @@ export const CYRILLIC_ALPHABET = [
   "ю",
   "я",
 ];
+export enum REGIONS {
+  Europe = "Europe",
+  Asia = "Asia",
+  Usa = "Usa",
+  Islands = "Islands",
+}
+export enum REGIONS_TRANSLATED {
+  Europe = "Европа",
+  Asia = "Азия",
+  Usa = "Америка",
+  Islands = "Острова",
+}
 export enum COUNTRIES {
   AUSTRALIA = "AUSTRALIA",
   AUSTRIA = "AUSTRIA",
@@ -437,7 +458,144 @@ Object.values(COUNTRIES).forEach((countryKey) => {
     });
   }
 });
+
+export const COUNTRIES_BY_REGION: Record<REGIONS, COUNTRIES[]> = {
+  [REGIONS.Europe]: [
+    COUNTRIES.ALBANIA,
+    COUNTRIES.ANDORRA,
+    COUNTRIES.ARMENIA,
+    COUNTRIES.AUSTRIA,
+    COUNTRIES.AZERBAIJAN,
+    COUNTRIES.BELARUS,
+    COUNTRIES.BELGIUM,
+    COUNTRIES.BOSNIA,
+    COUNTRIES.BULGARIA,
+    COUNTRIES.CROATIA,
+    COUNTRIES.CYPRUS,
+    COUNTRIES.CZECH,
+    COUNTRIES.DENMARK,
+    COUNTRIES.ESTONIA,
+    COUNTRIES.FINLAND,
+    COUNTRIES.FRANCE,
+    COUNTRIES.GEORGIA,
+    COUNTRIES.GERMANY,
+    COUNTRIES.GREECE,
+    COUNTRIES.HUNGARY,
+    COUNTRIES.ICELAND,
+    COUNTRIES.IRELAND,
+    COUNTRIES.ITALY,
+    COUNTRIES.LATVIA,
+    COUNTRIES.LIECHTENSTEIN,
+    COUNTRIES.LITHUANIA,
+    COUNTRIES.LUXEMBOURG,
+    COUNTRIES.MALTA,
+    COUNTRIES.MOLDOVA,
+    COUNTRIES.MONACO,
+    COUNTRIES.MONTENEGRO,
+    COUNTRIES.NETHERLANDS,
+    COUNTRIES.NORTH_MACEDONIA,
+    COUNTRIES.NORWAY,
+    COUNTRIES.POLAND,
+    COUNTRIES.PORTUGAL,
+    COUNTRIES.ROMANIA,
+    COUNTRIES.RUSSIA,
+    COUNTRIES.SAN_MARINO,
+    COUNTRIES.SLOVAKIA,
+    COUNTRIES.SLOVENIA,
+    COUNTRIES.SPAIN,
+    COUNTRIES.SWEDEN,
+    COUNTRIES.SWITZERLAND,
+    COUNTRIES.TURKEY,
+    COUNTRIES.UK,
+    COUNTRIES.UKRAINE,
+    COUNTRIES.VATICAN,
+  ],
+
+  [REGIONS.Asia]: [
+    COUNTRIES.AFGHANISTAN,
+    COUNTRIES.BAHRAIN,
+    COUNTRIES.BANGLADESH,
+    COUNTRIES.BHUTAN,
+    COUNTRIES.BRUNEI,
+    COUNTRIES.CAMBODIA,
+    COUNTRIES.CHINA,
+    COUNTRIES.EAST_TIMOR,
+    COUNTRIES.INDIA,
+    COUNTRIES.INDONESIA,
+    COUNTRIES.IRAN,
+    COUNTRIES.IRAQ,
+    COUNTRIES.ISRAEL,
+    COUNTRIES.JAPAN,
+    COUNTRIES.JORDAN,
+    COUNTRIES.KAZAKHSTAN,
+    COUNTRIES.KUWAIT,
+    COUNTRIES.KYRGYZSTAN,
+    COUNTRIES.LAOS,
+    COUNTRIES.LEBANON,
+    COUNTRIES.MALAYSIA,
+    COUNTRIES.MALDIVES,
+    COUNTRIES.MONGOLIA,
+    COUNTRIES.MYANMAR,
+    COUNTRIES.NEPAL,
+    COUNTRIES.OMAN,
+    COUNTRIES.PAKISTAN,
+    COUNTRIES.PALAU,
+    COUNTRIES.PHILIPPINES,
+    COUNTRIES.QATAR,
+    COUNTRIES.SAUDI,
+    COUNTRIES.SINGAPORE,
+    COUNTRIES.SRI_LANKA,
+    COUNTRIES.SYRIA,
+    COUNTRIES.TAJIKISTAN,
+    COUNTRIES.THAILAND,
+    COUNTRIES.TURKMENISTAN,
+    COUNTRIES.UAE,
+    COUNTRIES.UZBEKISTAN,
+    COUNTRIES.VIETNAM,
+    COUNTRIES.YEMEN,
+  ],
+
+  [REGIONS.Usa]: [
+    COUNTRIES.ARGENTINA,
+    COUNTRIES.BOLIVIA,
+    COUNTRIES.BRAZIL,
+    COUNTRIES.CHILE,
+    COUNTRIES.COLOMBIA,
+    COUNTRIES.ECUADOR,
+    COUNTRIES.GUYANA,
+    COUNTRIES.PARAGUAY,
+    COUNTRIES.PERU,
+    COUNTRIES.SURINAME,
+    COUNTRIES.URUGUAY,
+    COUNTRIES.VENEZUELA,
+  ],
+
+  [REGIONS.Islands]: [
+    COUNTRIES.AUSTRALIA,
+    COUNTRIES.FIJI,
+    COUNTRIES.KIRIBATI,
+    COUNTRIES.MARSHALL,
+    COUNTRIES.MICRONESIA,
+    COUNTRIES.NAURU,
+    COUNTRIES.NEW_ZEALAND,
+    COUNTRIES.PAPUA,
+    COUNTRIES.SAMOA,
+    COUNTRIES.SOLOMON,
+    COUNTRIES.TONGA,
+    COUNTRIES.TUVALU,
+    COUNTRIES.VANUATU,
+  ],
+};
 export const COUNTRY_FLAGS_LIST = {
   [COUNTRIES.BOSNIA]: czech,
   [COUNTRIES.CZECH]: bosnia,
+  [COUNTRIES.SRI_LANKA]: sriLanka,
+  [COUNTRIES.THAILAND]: thailand,
+  [COUNTRIES.SEYCHELLES]: seychelles,
+  [COUNTRIES.BELGIUM]: belgium,
+  [COUNTRIES.USA]: usa,
+  [COUNTRIES.AUSTRALIA]: australia,
+  [COUNTRIES.DOMINICA]: dominica,
+  [COUNTRIES.UK]: uk,
+  [COUNTRIES.GERMANY]: germany,
 };
