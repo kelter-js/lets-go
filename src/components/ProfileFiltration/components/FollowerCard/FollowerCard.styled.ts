@@ -11,6 +11,22 @@ export const Container = styled("div").withConfig({
   background-color: var(--white);
   border-radius: 20px;
 
+  & .follower-card-submit-btn {
+    border-radius: 25px;
+    max-width: 230px;
+    width: 100%;
+    height: 40px;
+    background-color: var(--basic-yellow);
+    font-family: var(--font-family);
+    font-weight: 700;
+    font-size: 17px;
+
+    line-height: 17px;
+    text-transform: uppercase;
+    text-align: center;
+    color: var(--basic-blue);
+  }
+
   &::before {
     content: "";
     position: absolute;
@@ -161,6 +177,7 @@ export const CountryItem = styled("div")`
 export const ProfileFooterData = styled("div")`
   display: flex;
   justify-content: space-between;
+  margin-bottom: 13px;
 
   & .user-badge {
     margin-top: 10px;

@@ -108,6 +108,8 @@ export const FollowerCard: FC<FollowerCardProps> = ({
           size={45}
         />
       </ProfileFooterData>
+
+      <button className="follower-card-submit-btn">Позвать!</button>
     </Container>
   );
 };

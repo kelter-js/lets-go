@@ -3,7 +3,7 @@ import type { TransportTypes } from "../FollowerCard/types";
 
 export const Container = styled("div")`
   position: relative;
-  background-color: var(--second-main-color);
+  padding-bottom: 46px;
 
   & .header-text {
     font-family: var(--font-family);
@@ -118,6 +118,23 @@ export const FiltersContainer = styled("div")`
     color: var(--basic-blue-light);
 
     margin-bottom: 23px;
+  }
+
+  & .submit-filter {
+    border-radius: 25px;
+    width: 100%;
+    max-width: 230px;
+    height: 41px;
+    margin-top: 7px;
+    background-color: var(--white);
+    font-family: var(--font-family);
+    font-weight: 700;
+    font-size: 17px;
+
+    line-height: 17px;
+    text-transform: uppercase;
+    text-align: center;
+    color: var(--basic-blue);
   }
 `;
 
@@ -347,4 +364,73 @@ export const FollowerContainer = styled("div")`
   flex-direction: column;
   gap: 10px;
   padding: 0 25px;
+  margin-bottom: 20px;
+`;
+
+export const ShowMoreCardsButton = styled("button")`
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 18px;
+
+  font-family: var(--font-family);
+  font-weight: 700;
+  font-size: 17px;
+
+  line-height: 30px;
+  text-transform: uppercase;
+  color: var(--basic-blue-light);
+
+  &::before {
+    content: "";
+    display: block;
+    height: 18px;
+    width: 18px;
+    background-image: url("data:image/svg+xml,%3Csvg width='18' height='18' viewBox='0 0 18 18' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Crect y='8.30762' width='18' height='1.38462' rx='0.692308' fill='%231D2E5B' /%3E%3Crect x='8.30774' y='18' width='18' height='1.38462' rx='0.692308' transform='rotate(-90 8.30774 18)' fill='%231D2E5B' /%3E%3C/svg%3E");
+  }
+`;
+
+export const ControlsContainer = styled("div")`
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  border-radius: 20px;
+  width: 270px;
+  height: 51px;
+  background-color: var(--white);
+  margin: 0 auto;
+
+  &::before {
+    content: "";
+    display: block;
+    position: absolute;
+    top: 0px;
+    left: 50%;
+    transform: translate(-50%, 0);
+    height: 100%;
+    width: 1px;
+    background-color: var(--second-main-color);
+  }
+
+  & .control {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+
+    &::before {
+      content: "";
+      display: block;
+      height: 17px;
+      width: 20px;
+      background-repeat: no-repeat;
+      background-image: url("data:image/svg+xml,%3Csvg width='10' height='18' viewBox='0 0 10 18' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 8.66016L9.75 -9.91821e-05L9.75 17.3204L0 8.66016Z' fill='%231D2E5B'/%3E%3C/svg%3E%0A");
+    }
+  }
+
+  & .control-right {
+    transform: rotate(180deg);
+  }
 `;

@@ -269,6 +269,8 @@ export const ProfileFiltration = () => {
             <SliderControls />
           </S.CheckboxContainer>
         </FilterSection>
+
+        <button className="submit-filter">Показать</button>
       </S.FiltersContainer>
 
       <S.FollowerContainer>
@@ -276,6 +278,13 @@ export const ProfileFiltration = () => {
           <FollowerCard key={item.id} {...item} />
         ))}
       </S.FollowerContainer>
+
+      <S.ShowMoreCardsButton>Показать еще</S.ShowMoreCardsButton>
+
+      <S.ControlsContainer>
+        <button className="control"></button>
+        <button className="control control-right"></button>
+      </S.ControlsContainer>
     </S.Container>
   );
 };

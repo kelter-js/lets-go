@@ -2,7 +2,7 @@ import { useForm, FormProvider } from "react-hook-form";
 import { Footer } from "../../components/Footer";
 import { Header } from "../../components/Header";
 import { ProfileFiltration } from "../../components/ProfileFiltration";
-import { MainContainer } from "../Main/Main.styled";
+import { MainContainer } from "./Catalog.styled";
 
 export enum Hobby {
   Music = "Music",
@@ -89,7 +89,7 @@ export const Catalog = () => {
           </h1>
           <Header />
           <ProfileFiltration />
-          <Footer className="form-footer" />
+          <Footer className="catalog-footer" />
         </MainContainer>
       </main>
     </FormProvider>
