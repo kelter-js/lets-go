@@ -6,6 +6,7 @@ import { Typography } from "../common/Typography";
 import { Icon } from "../Icon";
 import { Button } from "../common/Button";
 import { Step } from "./components/step";
+import { AdaptiveWrapper } from "../common/AdaptiveWrapper";
 
 const STEPS = [
   {
@@ -40,12 +41,32 @@ export const About = () => {
   return (
     <S.Container>
       <Typography className="title">
-        В путешествие с крутыми попутчиками!
+        В путешествие{tablet && <br />} с крутыми{tablet && <br />} попутчиками!
       </Typography>
 
-      <img src="/image/traveller_mobile.png" className="promo-image" />
+      <AdaptiveWrapper isMobile>
+        <img src="/image/traveller_mobile.png" className="promo-image" />
+      </AdaptiveWrapper>
 
-      <S.StaticBackground src="/image/globe-back-mobile.png" />
+      <AdaptiveWrapper isTablet>
+        <img src="/image/traveller_tablet.png" className="promo-image" />
+      </AdaptiveWrapper>
+
+      <AdaptiveWrapper isDesktop>
+        <img src="/image/traveller_desktop.png" className="promo-image" />
+      </AdaptiveWrapper>
+
+      <AdaptiveWrapper isMobile>
+        <S.StaticBackground src="/image/globe-back-mobile.png" />
+      </AdaptiveWrapper>
+
+      <AdaptiveWrapper isTablet>
+        <S.StaticBackground src="/image/globe-back-tablet.png" />
+      </AdaptiveWrapper>
+
+      <AdaptiveWrapper isDesktop>
+        <S.StaticBackground src="/image/globe-back-desktop.png" />
+      </AdaptiveWrapper>
 
       <S.ContactSection>
         <S.IconContainer color="var(--special-orange)">

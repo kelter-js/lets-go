@@ -52,6 +52,11 @@ export const Menu = styled("div").withConfig({
         : "bottom .1s .15s, transform .1s"};
     transform: ${(props) => (props.isOpen ? "rotate(-45deg)" : "unset")};
   }
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
 `;
 
 export const NavContainer = styled("nav")`
@@ -93,6 +98,19 @@ export const NavContainer = styled("nav")`
     font-size: 17px;
     line-height: 30px;
     margin-bottom: 51px;
+  }
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    position: fixed;
+    top: 0px;
+    left: 0px;
+    margin-top: 0px;
+    padding: 0px;
+    z-index: 999;
+    padding-top: 185px;
+
+    height: 910px;
+    background-color: var(--white);
   }
 `;
 
@@ -147,7 +165,9 @@ export const MenuItem = styled("li").withConfig({
   align-items: center;
   height: 79px;
   width: 100%;
-  box-shadow: 0 1px 0 0 var(--grey-shadow), inset 0 1px 0 0 var(--grey-shadow);
+  box-shadow:
+    0 1px 0 0 var(--grey-shadow),
+    inset 0 1px 0 0 var(--grey-shadow);
 
   @media ${device.tablet} and ${device.maxTablet} {
     height: ${(props) => (props.isButton ? "88px" : "auto")};

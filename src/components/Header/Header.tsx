@@ -1,4 +1,6 @@
 import { useApp } from "../../Context/AppContext";
+import { AdaptiveWrapper } from "../common/AdaptiveWrapper";
+import { Button } from "../common/Button";
 import { HeaderLogo } from "../HeaderLogo";
 import { Menu } from "../Menu";
 
@@ -10,9 +12,20 @@ export const Header = () => {
 
   return (
     <S.HeaderContainer isOpen={isMenuOpen}>
+      <AdaptiveWrapper isTablet>
+        <div className="template-container" />
+      </AdaptiveWrapper>
       <HeaderLogo isOpen={isMenuOpen} />
 
       <Menu />
+
+      <AdaptiveWrapper isTablet>
+        <div className="template-container" />
+      </AdaptiveWrapper>
+
+      <AdaptiveWrapper isTablet>
+        <Button className="authorization-btn">авторизация</Button>
+      </AdaptiveWrapper>
     </S.HeaderContainer>
   );
 };

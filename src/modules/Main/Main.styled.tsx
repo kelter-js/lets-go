@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { device } from "../../helpers";
 
 export const ContactsContainer = styled("section")`
   display: flex;
@@ -17,5 +18,11 @@ export const MainContainer = styled("main")`
   & .form-footer {
     position: relative;
     bottom: 0px;
+  }
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    padding: 0 40px;
+    padding-top: 40px;
+    background-color: var(--brand-color);
   }
 `;

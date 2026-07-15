@@ -38,6 +38,14 @@ export const Container = styled("div")`
 
     color: var(--white);
     z-index: 1;
+
+    @media ${device.tablet} and ${device.maxTablet} {
+      font-family: var(--font-family);
+      font-size: 60px;
+
+      line-height: 70px;
+      text-align: center;
+    }
   }
 `;
 

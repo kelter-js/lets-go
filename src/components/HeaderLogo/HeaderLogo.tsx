@@ -14,7 +14,10 @@ export const HeaderLogo: FC<HeaderLogoProps> = ({ isOpen }) => {
       </AdaptiveWrapper>
 
       <AdaptiveWrapper isTablet>
-        <Icon iconPath="/icons/logo_tablet.svg" />
+        <img
+          className="main-logo"
+          src={`/icons/logo_tablet_${isOpen ? "white" : "black"}.png`}
+        />
       </AdaptiveWrapper>
 
       <AdaptiveWrapper isDesktop>
