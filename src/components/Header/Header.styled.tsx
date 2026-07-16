@@ -29,6 +29,8 @@ export const HeaderContainer = styled("div").withConfig({
     justify-content: space-between;
 
     height: 50px;
+    background-color: ${(props) =>
+      props.isOpen ? "var(--white)" : "var(--main-color)"};
     width: ${(props) => (props.isOpen ? "calc(100% - 80px)" : "100%")};
 
     margin-bottom: 75px;

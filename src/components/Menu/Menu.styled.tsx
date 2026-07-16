@@ -83,7 +83,7 @@ export const NavContainer = styled("nav")`
     line-height: 35px;
     text-transform: uppercase;
     text-align: center;
-    color: #192144;
+    color: var(--sub-brand-color);
     cursor: pointer;
   }
 
@@ -101,7 +101,7 @@ export const NavContainer = styled("nav")`
   }
 
   @media ${device.tablet} and ${device.maxTablet} {
-    position: fixed;
+    position: absolute;
     top: 0px;
     left: 0px;
     margin-top: 0px;
@@ -111,6 +111,17 @@ export const NavContainer = styled("nav")`
 
     height: 910px;
     background-color: var(--white);
+
+    & ul {
+      margin-left: 97px;
+      margin-bottom: 144px;
+    }
+
+    & li {
+      text-align: start;
+      font-size: 60px;
+      line-height: 71px;
+    }
   }
 `;
 
@@ -320,6 +331,10 @@ export const ContactsContainer = styled("div")`
   display: flex;
   flex-direction: column;
   margin-bottom: 41px;
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    margin-bottom: 129px;
+  }
 `;
 
 export const ContactItem = styled("div")`
@@ -334,7 +349,17 @@ export const ContactItem = styled("div")`
 
     line-height: 18px;
     text-transform: uppercase;
-    color: #192144;
+    color: var(--sub-brand-color);
+  }
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    gap: 23px;
+    margin-left: 97px;
+
+    & .contact-info {
+      font-size: 28px;
+      line-height: 28px;
+    }
   }
 `;
 
@@ -346,6 +371,21 @@ export const IconContainer = styled("div")`
   width: 45px;
   border-radius: 50%;
   background-color: var(--icon-bg);
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    height: 68px;
+    width: 68px;
+
+    & .phone-icon {
+      width: 27px;
+      height: 26px;
+    }
+
+    & .email-icon {
+      width: 28px;
+      height: 19px;
+    }
+  }
 `;
 
 export const Socials = styled("div")`
@@ -372,5 +412,24 @@ export const Socials = styled("div")`
   & .insta {
     width: 18px;
     height: 18px;
+  }
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    margin-left: 123px;
+
+    & .fb {
+      width: 14px;
+      height: 28px;
+    }
+
+    & .vk {
+      width: 31px;
+      height: 16px;
+    }
+
+    & .insta {
+      width: 24px;
+      height: 24px;
+    }
   }
 `;

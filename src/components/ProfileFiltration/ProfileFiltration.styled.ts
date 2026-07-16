@@ -68,7 +68,7 @@ export const FiltrationContainer = styled("button").withConfig({
 
     line-height: 18px;
     text-transform: uppercase;
-    color: #192144;
+    color: var(--sub-brand-color);
     margin-right: 23px;
   }
 `;
@@ -346,7 +346,7 @@ export const CloseButton = styled("button")`
     line-height: 20px;
     letter-spacing: 0.05em;
     text-transform: uppercase;
-    color: #192144;
+    color: var(--sub-brand-color);
   }
 `;
 

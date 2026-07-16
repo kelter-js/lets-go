@@ -1,5 +1,3 @@
-import { Link } from "react-router-dom";
-
 import { AdaptiveWrapper } from "../common/AdaptiveWrapper";
 import { useApp } from "../../Context/AppContext";
 
@@ -33,12 +31,14 @@ export const Menu = () => {
             <li>попутчики</li>
           </ul>
 
-          <Button className="authorization-button">авторизация</Button>
+          <AdaptiveWrapper isMobile>
+            <Button className="authorization-button">авторизация</Button>
+          </AdaptiveWrapper>
 
           <S.ContactsContainer>
             <S.ContactItem>
               <S.IconContainer>
-                <Icon iconName="/icons/phone.svg" />
+                <Icon iconName="/icons/phone.svg" className="phone-icon" />
               </S.IconContainer>
 
               <Typography className="contact-info">8 800 555-86-28</Typography>
@@ -46,7 +46,7 @@ export const Menu = () => {
 
             <S.ContactItem>
               <S.IconContainer>
-                <Icon iconName="/icons/email.svg" />
+                <Icon iconName="/icons/email.svg" className="email-icon" />
               </S.IconContainer>
 
               <Typography className="contact-info">

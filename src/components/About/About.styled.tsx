@@ -27,6 +27,16 @@ export const Container = styled("div")`
     margin-top: 10px;
     margin-left: 80px;
     z-index: 1;
+
+    @media ${device.tablet} and ${device.maxTablet} {
+      margin-top: 32px;
+      margin-left: auto;
+      margin-right: 71px;
+    }
+  }
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    background-color: var(--main-color);
   }
 
   & .title {
@@ -54,10 +64,17 @@ export const Promo = styled("div")`
   z-index: 0;
   background-color: var(--icon-bg);
   width: 100%;
-  // mock
   height: 285px;
   padding-top: 48px;
   padding-left: 50px;
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    position: absolute;
+    top: 458px;
+    left: 72px;
+    background-color: unset;
+    padding: 0;
+  }
 `;
 
 export const IconContainer = styled("div").withConfig({
@@ -130,6 +147,21 @@ export const AboutText = styled("div")`
     color: var(--white);
     text-align: left;
   }
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    gap: 45px;
+    width: 264px;
+
+    & .annotation {
+      font-size: 28px;
+      line-height: 33px;
+    }
+
+    & .author {
+      font-size: 21px;
+      line-height: 25px;
+    }
+  }
 `;
 
 export const Guide = styled("div")`
@@ -140,6 +172,10 @@ export const Guide = styled("div")`
   height: 632px;
   border-bottom-left-radius: 20px;
   border-bottom-right-radius: 20px;
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    background-color: unset;
+  }
 `;
 
 export const StepsContainer = styled("div")`

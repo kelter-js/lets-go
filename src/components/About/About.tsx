@@ -68,15 +68,18 @@ export const About = () => {
         <S.StaticBackground src="/image/globe-back-desktop.png" />
       </AdaptiveWrapper>
 
-      <S.ContactSection>
-        <S.IconContainer color="var(--special-orange)">
-          <Icon iconName="/icons/call.svg" className="call" />
-        </S.IconContainer>
-        <S.IconContainer color="var(--special-yellow-dark)">
-          <Icon iconName="/icons/message.svg" className="message" />
-        </S.IconContainer>
-        <Button className="authorization-button">авторизация</Button>
-      </S.ContactSection>
+      <AdaptiveWrapper isMobile>
+        <S.ContactSection>
+          <S.IconContainer color="var(--special-orange)">
+            <Icon iconName="/icons/call.svg" className="call" />
+          </S.IconContainer>
+          <S.IconContainer color="var(--special-yellow-dark)">
+            <Icon iconName="/icons/message.svg" className="message" />
+          </S.IconContainer>
+          <Button className="authorization-button">авторизация</Button>
+        </S.ContactSection>
+      </AdaptiveWrapper>
+
       <S.Promo>
         <S.AboutText>
           <Typography className="annotation">
@@ -87,6 +90,7 @@ export const About = () => {
           </Typography>
         </S.AboutText>
       </S.Promo>
+
       <S.Guide>
         <S.StepsContainer>
           {STEPS.map((step, index, self) => (
