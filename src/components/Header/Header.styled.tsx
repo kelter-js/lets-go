@@ -26,12 +26,13 @@ export const HeaderContainer = styled("div").withConfig({
   }
 
   @media ${device.tablet} and ${device.maxTablet} {
+    margin: 0 40px;
     justify-content: space-between;
 
     height: 50px;
     background-color: ${(props) =>
       props.isOpen ? "var(--white)" : "var(--main-color)"};
-    width: ${(props) => (props.isOpen ? "calc(100% - 80px)" : "100%")};
+    width: calc(100% - 80px);
 
     margin-bottom: 75px;
 

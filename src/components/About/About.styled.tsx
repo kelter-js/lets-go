@@ -20,6 +20,7 @@ export const StaticBackground = styled("img")`
 export const Container = styled("div")`
   background-color: var(--icon-bg);
   text-align: center;
+  margin: 0 40px;
   margin-bottom: 113px;
 
   & .promo-image {
@@ -36,7 +37,25 @@ export const Container = styled("div")`
   }
 
   @media ${device.tablet} and ${device.maxTablet} {
+    height: 1789px;
     background-color: var(--main-color);
+    margin-bottom: 0px;
+
+    z-index: 999;
+    position: relative;
+
+    &::before {
+      content: "";
+      display: block;
+      width: 100vw;
+      height: 100%;
+      position: absolute;
+      top: 5px;
+      left: -40px;
+      background-color: var(--main-color);
+      border-bottom-left-radius: 65px;
+      border-bottom-right-radius: 65px;
+    }
   }
 
   & .title {
@@ -72,6 +91,7 @@ export const Promo = styled("div")`
     position: absolute;
     top: 458px;
     left: 72px;
+    width: calc(100% - 72px);
     background-color: unset;
     padding: 0;
   }
@@ -185,6 +205,12 @@ export const StepsContainer = styled("div")`
   width: 100%;
   display: flex;
   flex-direction: column;
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    top: 0px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
 `;
 
 export const ServiceDetails = styled("div")`
@@ -248,5 +274,24 @@ export const ServiceDetails = styled("div")`
     line-height: 22px;
     color: var(--white);
     text-align: left;
+  }
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    top: 380px;
+
+    &::before {
+      content: "";
+      position: absolute;
+
+      left: -49px;
+      width: 89.6vw;
+      height: 212px;
+      border-radius: 20px;
+    }
+
+    & .sub-promo {
+      height: 548px;
+      width: 376px;
+    }
   }
 `;

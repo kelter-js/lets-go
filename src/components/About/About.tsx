@@ -7,6 +7,7 @@ import { Icon } from "../Icon";
 import { Button } from "../common/Button";
 import { Step } from "./components/step";
 import { AdaptiveWrapper } from "../common/AdaptiveWrapper";
+import { useMemo } from "react";
 
 const STEPS = [
   {
@@ -27,6 +28,43 @@ const STEPS = [
   },
 ];
 
+const STEPS_TABLET = [
+  {
+    color: "var(--special-orange)",
+    text: (
+      <>
+        Выберите
+        <br />
+        направление
+      </>
+    ),
+  },
+  {
+    color: "var(--darker-yellow)",
+    text: "Изучите идеи путешественников",
+  },
+  {
+    color: "var(--special-yellow-dark)",
+    text: (
+      <>
+        Находите тех,
+        <br />
+        кто похож на вас
+      </>
+    ),
+  },
+  {
+    color: "var(--basic-yellow)",
+    text: (
+      <>
+        Путешествуйте
+        <br />
+        вместе!
+      </>
+    ),
+  },
+];
+
 export const About = () => {
   const { tablet } = useGetResolution();
 
@@ -37,6 +75,14 @@ export const About = () => {
 
     return "/image/globe-back-desktop.png";
   };
+
+  const steps = useMemo(() => {
+    if (tablet) {
+      return STEPS_TABLET;
+    }
+
+    return STEPS;
+  }, [tablet]);
 
   return (
     <S.Container>
@@ -93,7 +139,7 @@ export const About = () => {
 
       <S.Guide>
         <S.StepsContainer>
-          {STEPS.map((step, index, self) => (
+          {steps.map((step, index, self) => (
             <Step
               key={index}
               color={step.color}
@@ -103,6 +149,7 @@ export const About = () => {
             />
           ))}
         </S.StepsContainer>
+
         <S.ServiceDetails>
           <Typography className="promo-title">О сервисе</Typography>
           <Typography className="promo-description">
@@ -114,7 +161,14 @@ export const About = () => {
             А если найдете кого-то близкого по духу — скорее зовите в совместный
             трип!
           </Typography>
-          <img src="/image/promo-mobile.jpg" className="sub-promo" />
+
+          <AdaptiveWrapper isMobile>
+            <img src="/image/promo-mobile.jpg" className="sub-promo" />
+          </AdaptiveWrapper>
+
+          <AdaptiveWrapper isTablet>
+            <img src="/image/promo-tablet.png" className="sub-promo" />
+          </AdaptiveWrapper>
         </S.ServiceDetails>
       </S.Guide>
     </S.Container>

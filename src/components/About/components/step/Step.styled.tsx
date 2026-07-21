@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { device } from "../../../../helpers";
 
 export const StepContainer = styled("div").withConfig({
   shouldForwardProp: (prop) =>
@@ -37,5 +38,42 @@ export const StepContainer = styled("div").withConfig({
 
     line-height: 18px;
     color: var(--white);
+  }
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    top: 0px;
+    height: 140px;
+    width: ${({ number }) => (number % 2 !== 0 ? "53px" : "50%")};
+    min-width: ${({ number }) => (number % 2 !== 0 ? "365px" : "344px")};
+    margin: 0px;
+    flex-direction: column;
+    gap: 9px;
+    justify-content: initial;
+
+    left: ${({ number }) => (number % 2 !== 0 ? "0px" : "-25px")};
+    border-bottom-left-radius: ${({ number }) =>
+      number <= 2 ? "0px" : "15px"};
+    border-bottom-right-radius: ${({ number }) =>
+      number <= 2 ? "0px" : "15px"};
+    border-top-left-radius: ${({ number }) => (number > 2 ? "0px" : "15px")};
+    border-top-right-radius: ${({ number }) => (number > 2 ? "0px" : "15px")};
+
+    & .step-text {
+      font-family: var(--font-family);
+      font-weight: 700;
+      font-size: 24px;
+
+      line-height: 24px;
+      color: var(--basic-blue);
+      width: auto;
+    }
+
+    & .step-number {
+      font-family: var(--font-family);
+      font-weight: 700;
+      font-size: 30px;
+
+      line-height: 30px;
+    }
   }
 `;

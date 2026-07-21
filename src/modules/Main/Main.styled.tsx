@@ -21,7 +21,6 @@ export const MainContainer = styled("main")`
   }
 
   @media ${device.tablet} and ${device.maxTablet} {
-    padding: 0 40px;
     padding-top: 40px;
     background-color: var(--main-color);
   }
