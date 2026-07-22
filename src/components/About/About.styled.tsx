@@ -37,7 +37,7 @@ export const Container = styled("div")`
   }
 
   @media ${device.tablet} and ${device.maxTablet} {
-    height: 1789px;
+    height: 1695px;
     background-color: var(--main-color);
     margin-bottom: 0px;
 
@@ -50,7 +50,7 @@ export const Container = styled("div")`
       width: 100vw;
       height: 100%;
       position: absolute;
-      top: 5px;
+      top: 65px;
       left: -40px;
       background-color: var(--main-color);
       border-bottom-left-radius: 65px;
@@ -278,12 +278,45 @@ export const ServiceDetails = styled("div")`
 
   @media ${device.tablet} and ${device.maxTablet} {
     top: 380px;
+    margin-left: 34px;
+    margin-right: 0px;
+    padding-top: 41px;
+
+    & .service-details-btn {
+      position: relative;
+      width: 276px;
+      height: 80px;
+      padding-left: 33px;
+      margin-top: 52px;
+      font-family: var(--font-family);
+      font-weight: 700;
+      font-size: 24px;
+
+      line-height: : 24px;
+      color: var(--basic-blue-light);
+      border-radius: 20px;
+      text-transform: initial;
+      text-align: start;
+
+      &::before {
+        content: '';
+        position: absolute;
+        top: 33px;
+        right:36px;
+        display: block;
+        width: 14px;
+        height: 14px;
+        background-image: url("data:image/svg+xml,%3Csvg width='11' height='13' viewBox='0 0 11 13' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M10.1328 6.06213L-4.95911e-05 12.1243V-4.3869e-05L10.1328 6.06213Z' fill='%231D2E5B'/%3E%3C/svg%3E%0A");
+        background-repeat: no-repeat;
+        background-position: center;
+      }
+    }
 
     &::before {
       content: "";
       position: absolute;
 
-      left: -49px;
+      left: -33px;
       width: 89.6vw;
       height: 212px;
       border-radius: 20px;
@@ -292,6 +325,33 @@ export const ServiceDetails = styled("div")`
     & .sub-promo {
       height: 548px;
       width: 376px;
+      left: auto;
+      top: 48px;
+      right: -19%;
+    }
+
+    & .promo-title {
+      font-size: 45px;
+
+      line-height: 45px;
+    }
+
+    & .promo-description {
+      width: 308px;
+      margin-top: 40px;
+
+      font-size: 28px;
+
+      line-height: 33px;
+    }
+
+    & .promo-annotation {
+      margin-top: 31px;
+      width: 265px;
+
+      font-size: 21px;
+
+      line-height: 25px;
     }
   }
 `;

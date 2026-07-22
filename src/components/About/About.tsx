@@ -169,6 +169,10 @@ export const About = () => {
           <AdaptiveWrapper isTablet>
             <img src="/image/promo-tablet.png" className="sub-promo" />
           </AdaptiveWrapper>
+
+          <AdaptiveWrapper isTablet>
+            <Button className="service-details-btn">Подробнее</Button>
+          </AdaptiveWrapper>
         </S.ServiceDetails>
       </S.Guide>
     </S.Container>

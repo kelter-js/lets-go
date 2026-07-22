@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { device } from "../../helpers";
 
 export const Container = styled("div")`
   position: relative;
@@ -21,6 +22,11 @@ export const Container = styled("div")`
 
     line-height: 18px;
     color: var(--basic-blue-light);
+  }
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    position: static;
+    padding-top: 138px;
   }
 `;
 
