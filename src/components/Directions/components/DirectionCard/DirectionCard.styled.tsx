@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { device } from "../../../../helpers";
 
 export const CardContainer = styled("div")`
   position: relative;
@@ -9,6 +10,18 @@ export const CardContainer = styled("div")`
 
   & img {
     display: block;
+  }
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    display: flex;
+    justify-content: space-between;
+    height: 140px;
+    width: 618px;
+
+    & img {
+      order: 2;
+      width: 320px;
+    }
   }
 `;
 
@@ -32,6 +45,24 @@ export const CardInfo = styled("div")`
     height: 24px;
     width: 35px;
   }
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    position: static;
+    height: 140px;
+    border-radius: 0px;
+
+    border-top-left-radius: 20px;
+    border-bottom-left-radius: 20px;
+
+    & .flag-direction {
+      position: absolute;
+      top: 17px;
+      left: unset;
+      right: 170px;
+      width: 70px;
+      height: 47px;
+    }
+  }
 `;
 
 export const TitleContainer = styled("div")`
@@ -45,7 +76,7 @@ export const TitleContainer = styled("div")`
     font-size: 21px;
 
     line-height: 21px;
-    color: #000;
+    color: var(--black);
   }
 
   & .direction-description {
@@ -56,6 +87,20 @@ export const TitleContainer = styled("div")`
     line-height: 18px;
     color: var(--special-grey);
     opacity: 0.3;
+  }
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    & .direction-title {
+      font-size: 24px;
+
+      line-height: 24px;
+    }
+
+    & .direction-description {
+      font-size: 20px;
+
+      line-height: 20px;
+    }
   }
 `;
 
@@ -78,5 +123,22 @@ export const ViewsCounter = styled("div")`
   & img {
     width: 14px;
     height: 14px;
+  }
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    margin-top: 19px;
+    gap: 11px;
+    justify-content: flex-end;
+
+    flex-direction: row-reverse;
+
+    & .counter {
+      font-size: 20px;
+      line-height: 20px;
+    }
+
+    & img {
+      order: 1;
+    }
   }
 `;

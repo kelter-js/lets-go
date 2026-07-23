@@ -8,6 +8,7 @@ import {
   TitleContainer,
   ViewsCounter,
 } from "./DirectionCard.styled";
+import { AdaptiveWrapper } from "../../../common/AdaptiveWrapper";
 
 export const DirectionCard: FC<DirectionCardProps> = ({
   countryName,
@@ -20,18 +21,27 @@ export const DirectionCard: FC<DirectionCardProps> = ({
     <img alt="direction-card" src={countryPictureSrc} />
 
     <CardInfo>
-      <img src={flagSrc} />
+      <img className="flag-direction" src={flagSrc} />
       <TitleContainer>
         <Typography className="direction-title">{countryName}</Typography>
         <Typography className="direction-description">
           {countryDescription}
         </Typography>
+
+        <AdaptiveWrapper isTablet>
+          <ViewsCounter>
+            <img src="/icons/user.svg" />
+            <Typography className="counter">{views}</Typography>
+          </ViewsCounter>
+        </AdaptiveWrapper>
       </TitleContainer>
 
-      <ViewsCounter>
-        <img src="/icons/user.svg" />
-        <Typography className="counter">{views}</Typography>
-      </ViewsCounter>
+      <AdaptiveWrapper isMobile>
+        <ViewsCounter>
+          <img src="/icons/user.svg" />
+          <Typography className="counter">{views}</Typography>
+        </ViewsCounter>
+      </AdaptiveWrapper>
     </CardInfo>
   </CardContainer>
 );

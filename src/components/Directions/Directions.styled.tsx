@@ -25,8 +25,18 @@ export const Container = styled("div")`
   }
 
   @media ${device.tablet} and ${device.maxTablet} {
-    position: static;
+    position: relative;
+    top: unset;
+    height: 1169px;
+
     padding-top: 138px;
+
+    & .static-bg-directions {
+      position: absolute;
+      top: 147px;
+      right: 40px;
+      z-index: -1;
+    }
   }
 `;
 
@@ -55,6 +65,24 @@ export const Label = styled("div")`
     line-height: 22px;
     color: var(--special-grey);
   }
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    gap: 57px;
+    width: auto;
+    margin-left: 50px;
+    margin-bottom: 104px;
+
+    & .directions-title {
+      font-size: 45px;
+      line-height: 45px;
+    }
+
+    & .directions-text {
+      font-size: 28px;
+      line-height: 33px;
+      width: 378px;
+    }
+  }
 `;
 
 export const CardsContainer = styled("div")`
@@ -62,4 +90,21 @@ export const CardsContainer = styled("div")`
   flex-direction: column;
   gap: 11px;
   margin-bottom: 27px;
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    position: relative;
+    margin-left: 35px;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: -38px;
+      left: -36px;
+      display: block;
+      height: 141px;
+      width: 141px;
+      border-radius: 20px;
+      background-color: var(--special-light-grey);
+    }
+  }
 `;
