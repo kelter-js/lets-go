@@ -27,7 +27,7 @@ export const Container = styled("div")`
   @media ${device.tablet} and ${device.maxTablet} {
     position: relative;
     top: unset;
-    height: 1169px;
+    height: 1120px;
 
     padding-top: 138px;
 

@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { device } from "../../helpers";
 
 export const Container = styled("div")`
   position: relative;
@@ -65,6 +66,38 @@ export const Container = styled("div")`
 
     line-height: 18px;
     color: var(--basic-blue-light);
+  }
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    top: 0px;
+    padding-top: 141px;
+
+    &::after {
+      height: 212px;
+      width: 212px;
+      position: absolute;
+      top: 71px;
+      left: 40px;
+      border-radius: 30px;
+    }
+
+    & .placeholder-2 {
+      top: 80px;
+      left: unset;
+      right: 74px;
+
+      height: 285px;
+      width: 285px;
+    }
+
+    & .placeholder-1 {
+      top: 426px;
+      right: unset;
+      left: 40px;
+
+      height: 143px;
+      width: 143px;
+    }
   }
 `;
 

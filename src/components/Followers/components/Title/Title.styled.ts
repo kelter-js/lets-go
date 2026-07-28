@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { device } from "../../../../helpers";
 
 export const Container = styled("div")`
   position: relative;
@@ -36,5 +37,30 @@ export const Container = styled("div")`
 
     line-height: 22px;
     color: var(--white);
+  }
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    width: 460px;
+    margin-bottom: 59px;
+    padding-left: 33px;
+
+    & .title-header {
+      font-size: 45px;
+
+      line-height: 45px;
+      margin-bottom: 55px;
+    }
+
+    & .title-description {
+      font-size: 28px;
+
+      line-height: 34px;
+      margin-bottom: 39px;
+    }
+
+    & .title-resume {
+      font-size: 21px;
+      line-height: 24px;
+    }
   }
 `;
