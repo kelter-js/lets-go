@@ -1,5 +1,6 @@
 import styled from "styled-components";
 import type { TransportTypes } from "./types";
+import { device } from "../../helpers";
 
 export const Container = styled("div")`
   position: relative;
@@ -29,6 +30,19 @@ export const Container = styled("div")`
     color: var(--special-grey);
     text-align: center;
   }
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    width: 285px;
+
+    & > img {
+      width: 100%;
+    }
+
+    & .tags {
+      font-size: 20px;
+      line-height: 23px;
+    }
+  }
 `;
 
 export const TransportsContainer = styled("div").withConfig({
@@ -39,19 +53,19 @@ export const TransportsContainer = styled("div").withConfig({
   justify-content: center;
 
   & .air {
-    opacity: ${({ transportTypes }) => (transportTypes.air ? "1" : "0.15")};
+    opacity: ${({ transportTypes }) => (transportTypes.Air ? "1" : "0.15")};
   }
 
   & .bus {
-    opacity: ${({ transportTypes }) => (transportTypes.bus ? "1" : "0.15")};
+    opacity: ${({ transportTypes }) => (transportTypes.Bus ? "1" : "0.15")};
   }
 
   & .bicycle {
-    opacity: ${({ transportTypes }) => (transportTypes.bicycle ? "1" : "0.15")};
+    opacity: ${({ transportTypes }) => (transportTypes.Bicycle ? "1" : "0.15")};
   }
 
   & .run {
-    opacity: ${({ transportTypes }) => (transportTypes.run ? "1" : "0.15")};
+    opacity: ${({ transportTypes }) => (transportTypes.Run ? "1" : "0.15")};
   }
 
   & img {
@@ -66,6 +80,10 @@ export const DescriptionBlock = styled("div")`
   border-bottom-right-radius: 15px;
   border-bottom-left-radius: 15px;
   background: var(--white);
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    padding: 31px 31px 27px 31px;
+  }
 `;
 
 export const FlagsContainer = styled("div")`
@@ -106,5 +124,11 @@ export const Status = styled("div").withConfig({
     height: 6px;
     background-color: ${({ status }) =>
       status === "online" ? "var(--status-online)" : "var(--status-offline)"};
+  }
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    margin-left: 20px;
+    margin-bottom: 23px;
+    padding-left: 22px;
   }
 `;

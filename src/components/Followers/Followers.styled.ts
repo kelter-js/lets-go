@@ -70,6 +70,7 @@ export const Container = styled("div")`
 
   @media ${device.tablet} and ${device.maxTablet} {
     top: 0px;
+    height: 1245px;
     padding-top: 141px;
 
     &::after {
@@ -106,4 +107,11 @@ export const FollowersContainer = styled("div")`
   flex-direction: column;
   gap: 9px;
   margin-bottom: 20px;
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    flex-direction: row;
+    gap: 50px;
+    justify-content: center;
+    margin-bottom: 81px;
+  }
 `;

@@ -11,7 +11,7 @@ export const DEFAULT_FOLLOWERS_LIST: FollowerCardProps[] = [
     ],
     name: "Таня Фирсова",
     tags: ["#ЗОЖ", "#ПП", "#Фитнес", "#пляж", "#авокадо", "#смузи"],
-    transportTypes: { air: true, bus: false, run: false, bicycle: false },
+    transportTypes: { Air: true, Bus: false, Run: false, Bicycle: false },
   },
   {
     level: 80,
@@ -19,6 +19,6 @@ export const DEFAULT_FOLLOWERS_LIST: FollowerCardProps[] = [
     flags: ["/icons/belgium.svg", "/icons/czech.svg"],
     name: "Петя Демин",
     tags: ["#бургер", "#бар", "#футбол", "#концерт", "#крафт"],
-    transportTypes: { air: true, bus: true, run: true, bicycle: false },
+    transportTypes: { Air: true, Bus: true, Run: true, Bicycle: false },
   },
 ];

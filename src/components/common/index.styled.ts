@@ -313,6 +313,19 @@ export const ButtonExpand = styled("button")`
     border: 7px solid transparent;
     border-left: 10px solid var(--basic-blue-light);
   }
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    left: 50%;
+    transform: translate(-50%, 0);
+    height: 80px;
+    max-width: 616px;
+    margin: 0 auto;
+
+    &::before {
+      top: 33px;
+      right: 35px;
+    }
+  }
 `;
 
 export const Badge = styled("div")<{
