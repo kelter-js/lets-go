@@ -9,13 +9,15 @@ export const TarificationTerm: FC<TarificationTermProps> = ({
   index,
   price,
   isLast,
-}) => (
-  <Term isLast={isLast}>
-    <DescriptionContainer>
-      <Typography className="term-text">{description}</Typography>
-      <Typography className="term-text">{price}</Typography>
-    </DescriptionContainer>
+}) => {
+  return (
+    <Term isLast={isLast}>
+      <DescriptionContainer>
+        <Typography className="term-text">{description}</Typography>
+        <Typography className="term-text">{price}</Typography>
+      </DescriptionContainer>
 
-    <Counter color={color}>{index}</Counter>
-  </Term>
-);
+      <Counter color={color}>{index}</Counter>
+    </Term>
+  );
+};

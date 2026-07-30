@@ -7,28 +7,39 @@ import { Icon } from "../Icon";
 import { Typography } from "../common/Typography";
 import { TarificationTerm } from "./components/TarificationTerm/TarificationTerm";
 import { TARIFFICATION_TERMS_LIST } from "./constants";
+import { useGetResolution } from "../../hooks/useGetResolutions";
 
-export const Tarification = () => (
-  <Container>
-    <ProfileData>
-      <Typography className="profile-data">Добавьте свой профиль</Typography>
-      <Icon iconName="/icons/rates.svg" className="rates" />
-    </ProfileData>
+export const Tarification = () => {
+  const { mobile } = useGetResolution();
 
-    <TarificationTermsContainer>
-      {TARIFFICATION_TERMS_LIST.map((tariffication, index, self) => (
-        <TarificationTerm
-          {...tariffication}
-          index={index + 1}
-          isLast={self.length - 1 === index}
-        />
-      ))}
-    </TarificationTermsContainer>
+  return (
+    <Container>
+      <ProfileData>
+        <Typography className="profile-data">Добавьте свой профиль</Typography>
+        {mobile && <Icon iconName="/icons/rates.svg" className="rates" />}
+      </ProfileData>
 
-    <button className="show-tariffs-btn">
-      <Typography className="show-tariffs">
-        Показать тарифы для бизнеса
-      </Typography>
-    </button>
-  </Container>
-);
+      <TarificationTermsContainer>
+        {TARIFFICATION_TERMS_LIST.map((tariffication, index, self) => (
+          <TarificationTerm
+            {...tariffication}
+            index={index + 1}
+            isLast={self.length - 1 === index}
+          />
+        ))}
+
+        {!mobile && <Icon iconName="/icons/rates.svg" className="rates" />}
+      </TarificationTermsContainer>
+
+      <button className="show-tariffs-btn">
+        {!mobile && (
+          <Icon iconName="/icons/busines_rates.svg" className="rates" />
+        )}
+
+        <Typography className="show-tariffs">
+          Показать тарифы для бизнеса
+        </Typography>
+      </button>
+    </Container>
+  );
+};

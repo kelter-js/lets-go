@@ -319,7 +319,6 @@ export const ButtonExpand = styled("button")`
     transform: translate(-50%, 0);
     height: 80px;
     max-width: 616px;
-    margin: 0 auto;
 
     &::before {
       top: 33px;

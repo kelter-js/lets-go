@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { device } from "../../../../helpers";
 
 export const Term = styled("div").withConfig({
   shouldForwardProp: (prop) => prop !== "isLast",
@@ -29,6 +30,20 @@ export const Term = styled("div").withConfig({
     width: 84%;
     background-color: var(--term-border);
   }
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    gap: 24px;
+    flex-direction: row-reverse;
+    padding-bottom: 0px;
+
+    &::before {
+      left: 92px;
+    }
+
+    &::after {
+      left: 92px;
+    }
+  }
 `;
 
 export const Counter = styled("div").withConfig({
@@ -49,6 +64,13 @@ export const Counter = styled("div").withConfig({
 
   line-height: 16px;
   color: var(--white);
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    margin-top: 0px;
+    flex-shrink: 0;
+    width: 68px;
+    height: 68px;
+  }
 `;
 
 export const DescriptionContainer = styled("div")`
@@ -65,5 +87,17 @@ export const DescriptionContainer = styled("div")`
 
     line-height: 16px;
     color: var(--special-grey);
+  }
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 0px;
+
+    & .term-text {
+      font-size: 28px;
+      line-height: 28px;
+    }
   }
 `;
