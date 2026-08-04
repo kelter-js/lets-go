@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { device } from "../../helpers";
 
 export const Container = styled("div")`
   position: relative;
@@ -53,6 +54,33 @@ export const Container = styled("div")`
     text-align: center;
     color: var(--white);
   }
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    top: -60px;
+    height: 743px;
+    padding-bottom: 60px;
+
+    & .interest-title {
+      margin-bottom: 59px;
+      font-size: 45px;
+
+      line-height: 45px;
+    }
+
+    & .interest-description {
+      margin-bottom: 65px;
+      font-size: 28px;
+
+      line-height: 32px;
+    }
+
+    & .interest-help {
+      margin-bottom: 40px;
+      font-size: 28px;
+
+      line-height: 30px;
+    }
+  }
 `;
 
 export const InputContainer = styled("div")`
@@ -91,12 +119,47 @@ export const InputContainer = styled("div")`
       opacity: 0.3;
     }
   }
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    margin-bottom: 60px;
+
+    & input {
+      width: 75%;
+      margin-left: 51px;
+
+      border: none;
+      height: 80px;
+      border-top-left-radius: 20px;
+      border-bottom-left-radius: 20px;
+    }
+
+    & .interest-send {
+      border-radius: 0px;
+      border-top-right-radius: 10px;
+      border-bottom-right-radius: 10px;
+      position: absolute;
+      top: 0;
+      left: unset;
+      right: 8px;
+      width: 80px;
+    }
+
+    &::placeholder {
+      font-size: 24px;
+
+      line-height: 24px;
+    }
+  }
 `;
 
 export const ContactsContainer = styled("div")`
   display: flex;
   flex-direction: column;
   margin-bottom: 41px;
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    margin-left: 50px;
+  }
 `;
 
 export const ContactItem = styled("div")`
@@ -113,6 +176,14 @@ export const ContactItem = styled("div")`
     text-transform: uppercase;
     color: var(--basic-yellow);
   }
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    & .contact-info {
+      font-size: 28px;
+
+      line-height: 28px;
+    }
+  }
 `;
 
 export const IconContainer = styled("div")`
@@ -123,4 +194,14 @@ export const IconContainer = styled("div")`
   width: 45px;
   border-radius: 50%;
   background-color: var(--icon-bg);
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    height: 68px;
+    width: 68px;
+
+    & > img {
+      width: 27px;
+      height: 23px;
+    }
+  }
 `;

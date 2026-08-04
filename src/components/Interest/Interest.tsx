@@ -3,10 +3,12 @@ import { ButtonExpand } from "../common/index.styled";
 import { Typography } from "../common/Typography";
 import * as S from "./Interest.styled";
 import { Icon } from "../Icon";
+import { useGetResolution } from "../../hooks/useGetResolutions";
 
 export const Interest = () => {
   const methods = useForm<{ email: string }>({ defaultValues: { email: "" } });
   const { control } = methods;
+  const { mobile } = useGetResolution();
 
   return (
     <S.Container>
@@ -15,9 +17,10 @@ export const Interest = () => {
       </Typography>
       <Typography className="interest-description" variant="h2">
         Зарегистрируйтесь,
-        <br /> это быстро и бесплатно!
-        <br /> Уже зарегистрированы? Тогда
-        <br /> скорее <span className="interest-link">авторизуйтесь</span>.
+        {mobile && <br />} это быстро и бесплатно!{!mobile && <br />}
+        {mobile && <br />} Уже зарегистрированы? Тогда
+        {mobile && <br />} скорее{" "}
+        <span className="interest-link">авторизуйтесь</span>.
       </Typography>
 
       <S.InputContainer>
@@ -33,7 +36,7 @@ export const Interest = () => {
 
       <Typography className="interest-help">
         Остались вопросы?
-        <br /> Мы с радостью на них ответим!
+        {mobile && <br />} Мы с радостью на них ответим!
       </Typography>
 
       <S.ContactsContainer>
