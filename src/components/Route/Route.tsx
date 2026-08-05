@@ -1,9 +1,12 @@
+import { useGetResolution } from "../../hooks/useGetResolutions";
 import { ButtonExpand } from "../common/index.styled";
 import { Typography } from "../common/Typography";
 import { Icon } from "../Icon";
 import * as S from "./Route.styled";
 
 export const Route = () => {
+  const { mobile } = useGetResolution();
+
   return (
     <S.Container>
       {/* FIXME: выдели в отдельный common компонент и переиспользуй минимум на текущий момент в 3-х местах */}
@@ -14,7 +17,7 @@ export const Route = () => {
 
         <Typography className="route-info">
           ул. Большая
-          <br /> Конюшенная, 19/8
+          {mobile && <br />} Конюшенная, 19/8
         </Typography>
       </S.ContactItem>
 

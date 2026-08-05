@@ -69,9 +69,9 @@ export const Container = styled("div")`
   }
 
   @media ${device.tablet} and ${device.maxTablet} {
-    top: 0px;
-    height: 1245px;
-    padding-top: 141px;
+    top: 63px;
+    height: 1104px;
+    padding-top: 0px;
 
     &::after {
       height: 212px;

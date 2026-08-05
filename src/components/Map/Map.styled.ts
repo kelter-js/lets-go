@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { device } from "../../helpers";
 
 export const Container = styled("div")`
   position: absolute;
@@ -7,10 +8,22 @@ export const Container = styled("div")`
   height: 424px;
   width: 100%;
   z-index: -1;
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    position: relative;
+    height: 581px;
+    bottom: -35px;
+  }
 `;
 
 export const MapImageContainer = styled("div")`
   position: relative;
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    position: absolute;
+    height: 581px;
+    bottom: -210px;
+  }
 `;
 
 export const MapPin = styled("div")`
@@ -33,5 +46,11 @@ export const MapPin = styled("div")`
     width: 17.5px;
     border-radius: 50%;
     background-color: var(--main-color);
+  }
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    position: absolute;
+    height: 581px;
+    bottom: -210px;
   }
 `;

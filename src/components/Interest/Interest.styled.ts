@@ -56,9 +56,10 @@ export const Container = styled("div")`
   }
 
   @media ${device.tablet} and ${device.maxTablet} {
-    top: -60px;
+    top: 105px;
     height: 743px;
     padding-bottom: 60px;
+    padding-top: 0px;
 
     & .interest-title {
       margin-bottom: 59px;

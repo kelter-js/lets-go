@@ -32,8 +32,8 @@ export const Container = styled("div")`
 
   @media ${device.tablet} and ${device.maxTablet} {
     background-color: var(--second-main-color);
-    top: -31px;
-    padding-top: 105px;
+    top: 29px;
+    padding-top: 108px;
     height: 589px;
 
     & .show-tariffs-btn {

@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { device } from "../../helpers";
 
 export const Container = styled("div")`
   position: relative;
@@ -31,6 +32,19 @@ export const Container = styled("div")`
   & .route-continue-btn::before {
     top: 20px;
   }
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    top: 67px;
+    height: 321px;
+    padding: 86px 75px 84px 75px;
+
+    & .route-continue-btn::before {
+      top: 25px;
+      font-size: 24px;
+
+      line-height: 24px;
+    }
+  }
 `;
 
 export const ContactItem = styled("div")`
@@ -47,6 +61,14 @@ export const ContactItem = styled("div")`
     line-height: 18px;
     text-transform: uppercase;
     color: var(--basic-blue-light);
+  }
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    & .route-info {
+      font-size: 28px;
+
+      line-height: 28px;
+    }
   }
 `;
 

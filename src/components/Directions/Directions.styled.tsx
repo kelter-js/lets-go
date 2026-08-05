@@ -26,10 +26,9 @@ export const Container = styled("div")`
 
   @media ${device.tablet} and ${device.maxTablet} {
     position: relative;
-    top: unset;
+    top: -8px;
     height: 1120px;
-
-    padding-top: 138px;
+    padding-top: 146px;
 
     & .static-bg-directions {
       position: absolute;

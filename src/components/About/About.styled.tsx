@@ -11,9 +11,9 @@ export const StaticBackground = styled("img")`
 
   @media ${device.tablet} {
     position: absolute;
-    top: 382px;
-    left: 0;
-    width: 100%;
+    top: 221px;
+    left: -40px;
+    width: 100vw;
   }
 `;
 
@@ -40,6 +40,9 @@ export const Container = styled("div")`
     height: 1695px;
     background-color: var(--main-color);
     margin-bottom: 0px;
+
+    border-bottom-left-radius: 35px;
+    border-bottom-right-radius: 35px;
 
     z-index: 999;
     position: relative;
