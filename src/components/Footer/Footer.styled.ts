@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { device } from "../../helpers";
 
 export const Container = styled("div")`
   height: 239px;
@@ -11,6 +12,18 @@ export const Container = styled("div")`
   background-color: var(--white);
   border-top-left-radius: 35px;
   border-top-right-radius: 35px;
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    height: 140px;
+    padding: 46px 40px 32px 38px;
+    display: flex;
+    align-items: center;
+
+    & > img {
+      height: 42px;
+      width: 164px;
+    }
+  }
 `;
 
 export const SocialsContainer = styled("div")`
@@ -35,6 +48,16 @@ export const SocialItem = styled("div")`
   height: 45px;
   cursor: pointer;
   background-color: var(--basic-yellow);
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    height: 62px;
+    width: 62px;
+
+    & > img {
+      width: 28px;
+      height: 22px;
+    }
+  }
 `;
 
 export const SocialItemsContainer = styled("div")`
@@ -60,5 +83,15 @@ export const CopyrightSection = styled("div")`
     font-size: 16px;
     line-height: 100%;
     color: var(--special-grey);
+  }
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    gap: 23px;
+    margin-top: 0px;
+
+    & .developed-by {
+      font-size: 20px;
+      line-height: 20px;
+    }
   }
 `;
