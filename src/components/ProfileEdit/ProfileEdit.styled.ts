@@ -1,5 +1,6 @@
 import styled from "styled-components";
 import type { TransportTypes } from "../FollowerCard/types";
+import { device } from "../../helpers";
 
 export const Container = styled("div")`
   position: relative;
@@ -12,6 +13,13 @@ export const Container = styled("div")`
     font-size: 36px;
     line-height: 100%;
     color: var(--white);
+  }
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    & .header-text {
+      font-size: 60px;
+      line-height: 60px;
+    }
   }
 `;
 
@@ -39,6 +47,20 @@ export const ProfilePattern = styled("div")`
     border-radius: 4px;
     height: 5px;
     width: 67%;
+  }
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    height: 185px;
+    padding-top: 59px;
+    padding-left: 75px;
+    border-bottom-left-radius: 45px;
+    border-bottom-right-radius: 45px;
+
+    &::after {
+      bottom: -4px;
+      height: 8px;
+      width: 47%;
+    }
   }
 `;
 
@@ -72,6 +94,10 @@ export const ProfileContainer = styled("div")`
     text-transform: uppercase;
     text-align: center;
     color: var(--basic-blue);
+  }
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    margin-top: 202px;
   }
 `;
 
@@ -160,19 +186,19 @@ export const TransportContainer = styled("div").withConfig({
   display: flex;
   justify-content: center;
   & .air {
-    opacity: ${({ transportTypes }) => (transportTypes.air ? "1" : "0.15")};
+    opacity: ${({ transportTypes }) => (transportTypes.Air ? "1" : "0.15")};
   }
 
   & .bus {
-    opacity: ${({ transportTypes }) => (transportTypes.bus ? "1" : "0.15")};
+    opacity: ${({ transportTypes }) => (transportTypes.Bus ? "1" : "0.15")};
   }
 
   & .bicycle {
-    opacity: ${({ transportTypes }) => (transportTypes.bicycle ? "1" : "0.15")};
+    opacity: ${({ transportTypes }) => (transportTypes.Bicycle ? "1" : "0.15")};
   }
 
   & .run {
-    opacity: ${({ transportTypes }) => (transportTypes.run ? "1" : "0.15")};
+    opacity: ${({ transportTypes }) => (transportTypes.Run ? "1" : "0.15")};
   }
 
   & img {

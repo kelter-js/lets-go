@@ -7,6 +7,8 @@ import { ProfilePlans } from "../../components/ProfilePlans";
 import { MainContainer } from "../Main/Main.styled";
 import { COUNTRIES } from "../../components/AddPlan/constants";
 import { v4 } from "uuid";
+import { useApp } from "../../Context/AppContext";
+import { usePreventScroll } from "../../hooks/usePreventScroll";
 
 const DEFAULT_VALUES = {
   followers: 2,
@@ -33,14 +35,21 @@ export interface FormValues {
 
 export const Form = () => {
   const methods = useForm<FormValues>({ defaultValues: DEFAULT_VALUES });
+  const { isMenuOpen } = useApp();
+  usePreventScroll(isMenuOpen);
+
+  const formBackgroundColor = "var(--brand-color)";
 
   return (
     <FormProvider {...methods}>
-      <MainContainer>
+      <MainContainer
+        isMenuOpen={isMenuOpen}
+        backgroundColor={formBackgroundColor}
+      >
         <h1 className="visually-hidden">
           Проект "Погнали!" для поиска попутчиков
         </h1>
-        <Header />
+        <Header backgroundColor={formBackgroundColor} />
         <ProfileEdit />
         <ProfilePlans />
         <AddPlan />

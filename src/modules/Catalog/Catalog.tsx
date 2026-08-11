@@ -3,6 +3,8 @@ import { Footer } from "../../components/Footer";
 import { Header } from "../../components/Header";
 import { ProfileFiltration } from "../../components/ProfileFiltration";
 import { MainContainer } from "./Catalog.styled";
+import { useApp } from "../../Context/AppContext";
+import { usePreventScroll } from "../../hooks/usePreventScroll";
 
 export enum Hobby {
   Music = "Music",
@@ -79,6 +81,8 @@ export interface FormValues {
 
 export const Catalog = () => {
   const methods = useForm<FormValues>({ defaultValues: DEFAULT_VALUES });
+  const { isMenuOpen } = useApp();
+  usePreventScroll(isMenuOpen);
 
   return (
     <FormProvider {...methods}>

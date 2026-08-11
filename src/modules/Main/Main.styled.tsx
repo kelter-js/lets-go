@@ -12,7 +12,10 @@ export const ContactsContainer = styled("section")`
   padding-bottom: 105px;
 `;
 
-export const MainContainer = styled("main")`
+export const MainContainer = styled("main").withConfig({
+  shouldForwardProp: (prop) =>
+    prop !== "isMenuOpen" && prop !== "backgroundColor",
+})<{ isMenuOpen?: boolean; backgroundColor?: string }>`
   position: relative;
 
   & .form-footer {
@@ -21,8 +24,10 @@ export const MainContainer = styled("main")`
   }
 
   @media ${device.tablet} and ${device.maxTablet} {
+    position: ${({ isMenuOpen }) => (isMenuOpen ? "static" : "relative")};
     padding-top: 40px;
-    background-color: var(--main-color);
-    z-index: -1;
+    background-color: ${({ backgroundColor }) =>
+      backgroundColor ?? "var(--main-color)"};
+    z-index: 0;
   }
 `;

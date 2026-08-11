@@ -74,7 +74,13 @@ export const Menu = () => {
     <>
       <AdaptiveWrapper isMobile isTablet>
         <S.Menu isOpen={isMenuOpen}>
-          <button className="toggle-button" onClick={toggleMenu} />
+          <button
+            className="toggle-button 123"
+            onClick={() => {
+              toggleMenu();
+              console.log("123");
+            }}
+          />
         </S.Menu>
 
         {renderMenu()}

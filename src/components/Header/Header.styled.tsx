@@ -2,8 +2,8 @@ import styled from "styled-components";
 import { device } from "../../helpers";
 
 export const HeaderContainer = styled("div").withConfig({
-  shouldForwardProp: (prop) => prop !== "isOpen",
-})<{ isOpen: boolean }>`
+  shouldForwardProp: (prop) => prop !== "isOpen" && prop !== "backgroundColor",
+})<{ isOpen: boolean; backgroundColor?: string }>`
   position: ${(props) => (props.isOpen ? "absolute" : "relative")};
   display: flex;
   align-items: flex-start;
@@ -31,7 +31,9 @@ export const HeaderContainer = styled("div").withConfig({
 
     height: 50px;
     background-color: ${(props) =>
-      props.isOpen ? "var(--white)" : "var(--main-color)"};
+      props.isOpen
+        ? "var(--white)"
+        : (props?.backgroundColor ?? "var(--main-color)")};
     width: calc(100% - 80px);
 
     margin-bottom: 75px;
@@ -53,6 +55,9 @@ export const HeaderContainer = styled("div").withConfig({
     & .authorization-btn {
       width: 188px;
       border-radius: 25px;
+      font-size: 20px;
+
+      line-height: 20px;
     }
   }
 `;

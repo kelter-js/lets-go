@@ -9,19 +9,28 @@ import { Map } from "../../components/Map";
 
 import { MainContainer } from "./Main.styled";
 import { Footer } from "../../components/Footer";
+import { useApp } from "../../Context/AppContext";
+import { usePreventScroll } from "../../hooks/usePreventScroll";
 
-export const Main = () => (
-  <MainContainer>
-    <h1 className="visually-hidden">Проект "Погнали!" для поиска попутчиков</h1>
-    <Header />
-    <About />
-    <Directions />
-    <Followers />
-    <Tarification />
-    <Interest />
-    <Route />
-    <Map />
+export const Main = () => {
+  const { isMenuOpen } = useApp();
+  usePreventScroll(isMenuOpen);
 
-    <Footer />
-  </MainContainer>
-);
+  return (
+    <MainContainer isMenuOpen={isMenuOpen}>
+      <h1 className="visually-hidden">
+        Проект "Погнали!" для поиска попутчиков
+      </h1>
+      <Header />
+      <About />
+      <Directions />
+      <Followers />
+      <Tarification />
+      <Interest />
+      <Route />
+      <Map />
+
+      <Footer />
+    </MainContainer>
+  );
+};
