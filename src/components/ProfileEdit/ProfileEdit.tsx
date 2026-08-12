@@ -1,62 +1,95 @@
+import { useMemo } from "react";
+import { useGetResolution } from "../../hooks/useGetResolutions";
 import { Badge } from "../common/Badge";
 import { Typography } from "../common/Typography";
 import { Icon } from "../Icon";
 import { TAGS, TRANSPORT_TYPES } from "./constants";
 import * as S from "./ProfileEdit.styled";
 
-export const ProfileEdit = () => (
-  <S.Container>
-    <S.PatternContainer>
-      <S.ProfilePattern>
-        <Typography className="header-text" variant="h2">
-          Направления
-        </Typography>
-      </S.ProfilePattern>
-      <S.YellowPattern />
-    </S.PatternContainer>
+export const ProfileEdit = () => {
+  const { mobile, tablet } = useGetResolution();
 
-    <S.ProfileContainer>
-      <S.ProfileStatus>
-        <Badge
-          level={80}
-          size={100}
-          textSize="medium"
-          strokeWidth={3}
-          isEmpty
-        />
-        <img
-          className="profile-picture"
-          alt="profile picture"
-          src="/image/form-mobile-asset.jpg"
-        />
-      </S.ProfileStatus>
+  const avatar = useMemo(() => {
+    if (tablet) {
+      return "/image/form-tablet-asset.jpg";
+    }
 
-      <button className="change-photo-btn">сменить фото</button>
+    return "/image/form-mobile-asset.jpg";
+  }, [mobile, tablet]);
 
-      <S.EntityContainer>
-        <Typography className="title">ТЭГИ</Typography>
-        <S.EntityList>
-          <Typography className="tags">{TAGS.join(" ")}</Typography>
-        </S.EntityList>
-      </S.EntityContainer>
+  return (
+    <S.Container>
+      <S.PatternContainer>
+        <S.ProfilePattern>
+          <Typography className="header-text" variant="h2">
+            Направления
+          </Typography>
+        </S.ProfilePattern>
+        <S.YellowPattern />
+      </S.PatternContainer>
 
-      <S.TransportTypesList>
-        <S.EntityContainerTags>
-          <Typography className="title">ТРАНСПОРТ</Typography>
-          <S.EntityListTransport>
-            <S.TransportContainer transportTypes={TRANSPORT_TYPES}>
-              {Object.keys(TRANSPORT_TYPES).map((type) => (
-                <S.TransportType key={type}>
-                  <Icon
-                    iconName={`/icons/${type.toLowerCase()}.svg`}
-                    className={type}
-                  />
-                </S.TransportType>
-              ))}
-            </S.TransportContainer>
-          </S.EntityListTransport>
-        </S.EntityContainerTags>
-      </S.TransportTypesList>
-    </S.ProfileContainer>
-  </S.Container>
-);
+      <S.ProfileContainer>
+        <S.ProfileStatus>
+          <Badge
+            level={80}
+            size={100}
+            textSize="medium"
+            strokeWidth={3}
+            isEmpty
+          />
+
+          {tablet && (
+            <S.TransportTypesList>
+              <S.EntityContainerTags>
+                <Typography className="title">ТРАНСПОРТ</Typography>
+                <S.EntityListTransport>
+                  <S.TransportContainer transportTypes={TRANSPORT_TYPES}>
+                    {Object.keys(TRANSPORT_TYPES).map((type) => (
+                      <S.TransportType key={type}>
+                        <Icon
+                          iconName={`/icons/${type.toLowerCase()}.svg`}
+                          className={type}
+                        />
+                      </S.TransportType>
+                    ))}
+                  </S.TransportContainer>
+                </S.EntityListTransport>
+              </S.EntityContainerTags>
+            </S.TransportTypesList>
+          )}
+
+          <img className="profile-picture" alt="profile picture" src={avatar} />
+        </S.ProfileStatus>
+
+        <button className="change-photo-btn">сменить фото</button>
+
+        <S.EntityContainer>
+          <Typography className="title">ТЭГИ</Typography>
+          <S.EntityList>
+            <Typography className="tags">{TAGS.join(" ")}</Typography>
+          </S.EntityList>
+        </S.EntityContainer>
+
+        {mobile && (
+          <S.TransportTypesList>
+            <S.EntityContainerTags>
+              <Typography className="title">ТРАНСПОРТ</Typography>
+              <S.EntityListTransport>
+                <S.TransportContainer transportTypes={TRANSPORT_TYPES}>
+                  {Object.keys(TRANSPORT_TYPES).map((type) => (
+                    <S.TransportType key={type}>
+                      <Icon
+                        iconName={`/icons/${type.toLowerCase()}.svg`}
+                        className={type}
+                      />
+                    </S.TransportType>
+                  ))}
+                </S.TransportContainer>
+              </S.EntityListTransport>
+            </S.EntityContainerTags>
+          </S.TransportTypesList>
+        )}
+      </S.ProfileContainer>
+    </S.Container>
+  );
+};

@@ -92,7 +92,7 @@ export const Promo = styled("div")`
 
   @media ${device.tablet} and ${device.maxTablet} {
     position: absolute;
-    top: 458px;
+    top: 297px;
     left: 72px;
     width: calc(100% - 72px);
     background-color: unset;

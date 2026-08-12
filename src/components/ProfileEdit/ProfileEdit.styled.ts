@@ -97,7 +97,15 @@ export const ProfileContainer = styled("div")`
   }
 
   @media ${device.tablet} and ${device.maxTablet} {
+    margin: 0 50px;
     margin-top: 202px;
+    padding-bottom: 90.5px;
+
+    & .change-photo-btn {
+      height: 60px;
+      margin-bottom: 52px;
+      border-radius: 10px;
+    }
   }
 `;
 
@@ -109,6 +117,19 @@ export const ProfileStatus = styled("div")`
 
   & .profile-picture {
     border-radius: 50%;
+  }
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    margin: 0px;
+    gap: 0px;
+    justify-content: space-between;
+
+    align-items: center;
+    margin-bottom: 40px;
+
+    & .profile-picture {
+      border-radius: 7px;
+    }
   }
 `;
 
@@ -129,6 +150,16 @@ export const EntityList = styled("div")`
     color: var(--special-grey);
     opacity: 0.6;
   }
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    padding: 35.7px 40px 35.7px 40px;
+
+    & .tags {
+      font-size: 20px;
+
+      line-height: 22px;
+    }
+  }
 `;
 
 export const EntityListTransport = styled(EntityList)`
@@ -144,7 +175,7 @@ export const EntityContainer = styled("div")`
     top: -11px;
     left: 50%;
     width: 70px;
-      background-color: var(--second-main-color);
+    background-color: var(--second-main-color);
     transform: translate(-50%, 0);
 
     font-family: var(--font-family);
@@ -157,11 +188,33 @@ export const EntityContainer = styled("div")`
     color: var(--basic-blue-light);
     z-index: 3;
   }
+
+   @media ${device.tablet} and ${device.maxTablet} {
+   & .title {
+   top:84px;
+    font-weight: 500;
+    font-size: 20px;
+
+    line-height: 20px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--basic-blue-light);
+  }
+   }
 `;
 
 export const EntityContainerTags = styled(EntityContainer)`
   & .title {
     width: 110px;
+  }
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    width: 308px;
+
+    & .title {
+      top: 65px;
+      width: 152px;
+    }
   }
 `;
 
@@ -173,11 +226,20 @@ export const TransportType = styled("div")`
   background-color: var(--white);
   width: 32px;
   height: 32px;
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    width: 43px;
+    height: 43px;
+  }
 `;
 
 export const TransportTypesList = styled("div")`
   margin-top: 25px;
   margin-bottom: 61px;
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    margin: 0;
+  }
 `;
 
 export const TransportContainer = styled("div").withConfig({
@@ -185,24 +247,32 @@ export const TransportContainer = styled("div").withConfig({
 })<{ transportTypes: TransportTypes }>`
   display: flex;
   justify-content: center;
-  & .air {
+
+  & .Air {
     opacity: ${({ transportTypes }) => (transportTypes.Air ? "1" : "0.15")};
   }
 
-  & .bus {
+  & .Bus {
     opacity: ${({ transportTypes }) => (transportTypes.Bus ? "1" : "0.15")};
   }
 
-  & .bicycle {
+  & .Bicycle {
     opacity: ${({ transportTypes }) => (transportTypes.Bicycle ? "1" : "0.15")};
   }
 
-  & .run {
+  & .Run {
     opacity: ${({ transportTypes }) => (transportTypes.Run ? "1" : "0.15")};
   }
 
   & img {
     width: 17px;
     height: 17px;
+  }
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    & img {
+      width: 23px;
+      height: 22px;
+    }
   }
 `;
