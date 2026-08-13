@@ -19,7 +19,7 @@ export const Content = styled("div")`
   border-top-right-radius: 35px;
   background-color: var(--special-blue-light);
 
-  .title {
+  & .title {
     margin-bottom: 29px;
     font-family: var(--font-family);
     font-weight: 700;
@@ -31,7 +31,15 @@ export const Content = styled("div")`
   }
 
   @media ${device.tablet} and ${device.maxTablet} {
-    top: -32px;
+    top: -36px;
+    height: 574px;
+    padding: 57px 75px 76px 75px;
+
+    & .title {
+      margin-bottom: 48px;
+      font-size: 36px;
+      line-height: 36px;
+    }
   }
 `;
 
@@ -39,4 +47,8 @@ export const PlansContainer = styled("div")`
   display: flex;
   flex-direction: column;
   gap: 10px;
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    gap: 11px;
+  }
 `;

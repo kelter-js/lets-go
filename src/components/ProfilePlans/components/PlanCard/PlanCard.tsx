@@ -1,11 +1,12 @@
 import { type FC } from "react";
 
 import type { PlanCardProps } from "./types";
-import { Container, Destination, MainInfo } from "./PlanCard.styled";
+import { Container, Destination, MainInfo, Divider } from "./PlanCard.styled";
 
 import { Typography } from "../../../common/Typography";
 import { getNoun } from "../../../../helpers";
 import { FOLLOWER_NOUNS } from "./constants";
+import { useGetResolution } from "../../../../hooks/useGetResolutions";
 
 export const PlanCard: FC<PlanCardProps> = ({
   index,
@@ -13,25 +14,39 @@ export const PlanCard: FC<PlanCardProps> = ({
   dateFrom,
   dateTo,
   destination,
-}) => (
-  <Container>
-    <Destination>
-      <Typography className="destination">{index + 1}.</Typography>
+}) => {
+  const { mobile, tablet } = useGetResolution();
 
-      <Typography className="destination">{destination}</Typography>
-    </Destination>
+  return (
+    <Container>
+      <Destination>
+        <Typography className="destination">{index + 1}.</Typography>
 
-    <MainInfo>
-      <Typography className="info">
-        {followersAmount} {getNoun(followersAmount, FOLLOWER_NOUNS)}
-      </Typography>
-      <Typography className="info">
-        {dateFrom} — {dateTo}
-      </Typography>
-    </MainInfo>
+        <Typography className="destination">{destination}</Typography>
+      </Destination>
 
-    <button>
-      <Typography className="change">Изменить</Typography>
-    </button>
-  </Container>
-);
+      {tablet && <Divider />}
+
+      <MainInfo>
+        <Typography className="info">
+          {followersAmount} {getNoun(followersAmount, FOLLOWER_NOUNS)}
+        </Typography>
+        <Typography className="info">
+          {dateFrom} — {dateTo}
+        </Typography>
+
+        {tablet && (
+          <button>
+            <Typography className="change">Изменить</Typography>
+          </button>
+        )}
+      </MainInfo>
+
+      {mobile && (
+        <button>
+          <Typography className="change">Изменить</Typography>
+        </button>
+      )}
+    </Container>
+  );
+};

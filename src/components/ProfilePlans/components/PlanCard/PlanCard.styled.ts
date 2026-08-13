@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { device } from "../../../../helpers";
 
 export const Container = styled("div")`
   display: flex;
@@ -18,12 +19,24 @@ export const Container = styled("div")`
     letter-spacing: 0.03em;
     text-transform: uppercase;
     text-align: start;
-    color: #000;
+    color: var(--black);
     opacity: 0.3;
   }
 
   & button {
     width: min-content;
+  }
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    height: 152px;
+    padding: 0px;
+
+    & .change {
+      font-size: 20px;
+
+      line-height: 20px;
+      letter-spacing: 0.1em;
+    }
   }
 `;
 
@@ -40,6 +53,21 @@ export const Destination = styled("div")`
     line-height: 16px;
     text-align: center;
     color: var(--basic-blue-light);
+  }
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    padding-left: 40px;
+    padding-top: 40px;
+    padding-right: 32px;
+    margin-bottom: 0px;
+    justify-content: space-between;
+    flex-direction: row-reverse;
+
+    & .destination {
+      font-size: 24px;
+
+      line-height: 24px;
+    }
   }
 `;
 
@@ -61,4 +89,30 @@ export const MainInfo = styled("div")`
     text-align: start;
     color: var(--basic-blue-light);
   }
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    height: 35px;
+    flex-direction: row;
+    justify-content: space-between;
+    width: 100%;
+    padding-left: 40px;
+    padding-bottom: 15px;
+    padding-right: 40px;
+    margin-bottom: 0px;
+
+    & .info {
+      font-size: 20px;
+      line-height: 20px;
+      letter-spacing: 0.06em;
+    }
+  }
+`;
+
+export const Divider = styled("div")`
+  width: 100%;
+  min-height: 1px;
+  background-color: var(--grey-border);
+  margin-bottom: 18px;
+  margin-top: 34px;
+  opacity: 0.3;
 `;

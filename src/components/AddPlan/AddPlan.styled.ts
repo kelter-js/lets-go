@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { device } from "../../helpers";
 
 export const Container = styled("div")`
   position: relative;
@@ -26,6 +27,10 @@ export const Content = styled("div")`
 
     line-height: 24px;
     color: var(--basic-blue-light);
+  }
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    top: -34px;
   }
 `;
 
@@ -69,7 +74,7 @@ export const CheckboxContainer = styled("div")`
 `;
 
 export const Checkbox = styled("input")`
-  border: 1px solid #cbced9;
+  border: 1px solid var(--grey-border);
   border-radius: 4px;
   width: 26px;
   height: 26px;
@@ -207,7 +212,7 @@ export const FieldInput = styled("input")`
   }
 
   padding: 16px 14px 13px 14px;
-  border: 1px solid #cbced9;
+  border: 1px solid var(--grey-border);
   border-radius: 4px;
 
   height: 43px;
