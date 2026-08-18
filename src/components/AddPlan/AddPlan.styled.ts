@@ -31,6 +31,12 @@ export const Content = styled("div")`
 
   @media ${device.tablet} and ${device.maxTablet} {
     top: -34px;
+    padding: 53px 73px 59px 74px;
+
+    & .title {
+      font-size: 36px;
+      line-height: 36px;
+    }
   }
 `;
 
@@ -39,12 +45,22 @@ export const TitleContainer = styled("div")`
   gap: 36px;
   align-items: center;
   margin-bottom: 29px;
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    gap: 0;
+    justify-content: space-between;
+    margin-bottom: 56px;
+  }
 `;
 
 export const OrnamentContainer = styled("div")`
   display: flex;
   align-items: center;
   gap: 16px;
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    gap: 29px;
+  }
 `;
 
 export const OrnamentDot = styled("div").withConfig({
@@ -55,6 +71,11 @@ export const OrnamentDot = styled("div").withConfig({
   border-radius: 50%;
   background-color: var(--basic-blue-light);
   opacity: ${({ selected }) => (selected ? 1 : 0.3)};
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    height: 6px;
+    width: 6px;
+  }
 `;
 
 export const CheckboxContainer = styled("div")`
@@ -71,6 +92,17 @@ export const CheckboxContainer = styled("div")`
     line-height: 15px;
     color: var(--basic-blue-light);
   }
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    margin-bottom: 27px;
+    gap: 22px;
+
+    & .title {
+      font-weight: 500;
+      font-size: 20px;
+      line-height: 20px;
+    }
+  }
 `;
 
 export const Checkbox = styled("input")`
@@ -84,6 +116,11 @@ export const Checkbox = styled("input")`
   appearance: none;
   -webkit-appearance: none;
   -moz-appearance: none;
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    height: 36px;
+    width: 36px;
+  }
 `;
 
 export const CheckboxWrapper = styled("div").withConfig({
@@ -106,6 +143,17 @@ export const CheckboxWrapper = styled("div").withConfig({
     background-repeat: no-repeat;
     background-position: center;
     background-size: contain;
+  }
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    height: 36px;
+    width: 36px;
+
+    &::before {
+      width: 18px;
+      height: 17px;
+      background-image: url("data:image/svg+xml,%3Csvg width='18' height='17' viewBox='0 0 18 17' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M7.38673 14.1809L3.99994 10.5V10V9C3.99994 8.95907 3.99994 9.04093 3.99994 9C3.99994 8.78516 4.00001 8.5 4.00001 8.5V7.5L7.3773 10.7561C7.49308 10.8776 7.68155 10.8761 7.79732 10.7547L15 3V5.07271V6C15 6.5 15 6.5 15 6.5L8.80833 13.1208L8.80968 13.1222L7.80675 14.1795C7.69097 14.3009 7.5025 14.3009 7.38673 14.1809Z' fill='%23161C35'/%3E%3C/svg%3E%0A");
+    }
   }
 `;
 
@@ -137,6 +185,27 @@ export const FirstStepContainer = styled("div")`
     line-height: 22px;
     color: var(--special-grey);
   }
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    padding: 48px 40px 56px 40px;
+
+    & .description {
+      margin-bottom: 38px;
+      font-size: 20px;
+
+      line-height: 24px;
+    }
+  }
+`;
+
+export const Divider = styled("div").withConfig({
+  shouldForwardProp: (prop) => prop !== "marginBottom",
+})<{ marginBottom?: string }>`
+  border: 1px solid var(--term-border);
+  width: 100%;
+  height: 1px;
+
+  margin-bottom: ${({ marginBottom }) => marginBottom};
 `;
 
 export const FieldsContainer = styled("div")`
@@ -144,12 +213,21 @@ export const FieldsContainer = styled("div")`
   flex-direction: column;
   gap: 20px;
   margin-bottom: 24px;
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    gap: 25px;
+    margin-bottom: 60px;
+  }
 `;
 
 export const FieldSet = styled("div")`
   display: flex;
   flex-direction: column;
   gap: 8px;
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    gap: 24px;
+  }
 `;
 
 export const FieldValueContainer = styled("div")`
@@ -179,6 +257,22 @@ export const FieldValueContainer = styled("div")`
     font-size: 16px;
     height: 2px;
     width: 14px;
+  }
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    & .inc {
+      top: 25px;
+      right: 23px;
+      width: 20px;
+      height: 20px;
+    }
+
+    & .decr {
+      top: 34px;
+      left: 23px;
+      height: 2px;
+      width: 20px;
+    }
   }
 `;
 
@@ -216,6 +310,14 @@ export const FieldInput = styled("input")`
   border-radius: 4px;
 
   height: 43px;
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    height: 70px;
+
+    font-size: 20px;
+
+    line-height: 20px;
+  }
 `;
 
 export const FieldTitle = styled("div")`
@@ -245,6 +347,21 @@ export const FieldTitle = styled("div")`
     color: var(--basic-blue-light);
     opacity: 0.3;
   }
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    & .field-title {
+      font-size: 20px;
+
+      line-height: 18px;
+      letter-spacing: 0.1em;
+    }
+
+    & .field-entity {
+      font-size: 20px;
+      line-height: 18px;
+      letter-spacing: 0.08em;
+    }
+  }
 `;
 
 export const StepTitle = styled("div")`
@@ -259,6 +376,15 @@ export const StepTitle = styled("div")`
 
     line-height: 20px;
     color: var(--basic-blue-light);
+  }
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    margin-bottom: 35px;
+
+    & .step-title {
+      font-size: 36px;
+      line-height: 36px;
+    }
   }
 `;
 

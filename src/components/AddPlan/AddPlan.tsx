@@ -18,6 +18,7 @@ import {
   AddCountryButton,
   CountriesListContainer,
   CountriesActivitiesContainer,
+  Divider,
 } from "./AddPlan.styled";
 import { Typography } from "../common/Typography";
 import { COUNTRIES, ORNAMENT } from "./constants";
@@ -29,6 +30,7 @@ import { CountrySelector } from "./components/CountrySelector";
 import { v4 } from "uuid";
 import { useState, useRef, useMemo } from "react";
 import { PlanArea } from "./components/PlanArea";
+import { useGetResolution } from "../../hooks/useGetResolutions";
 
 export const AddPlan = () => {
   const [selectedField, setSelectedField] = useState<null | string>(null);
@@ -38,6 +40,8 @@ export const AddPlan = () => {
   const firstStepElementRef = useRef<HTMLDivElement | null>(null);
   const secondStepElementRef = useRef<HTMLDivElement | null>(null);
   const thirdStepElementRef = useRef<HTMLDivElement | null>(null);
+
+  const { mobile, tablet } = useGetResolution();
 
   const handleMoveToSecondStep = () => {
     if (secondStepElementRef.current) {
@@ -102,12 +106,16 @@ export const AddPlan = () => {
             позвать в поездку, и ее предполагаемую длительность.
           </Typography>
 
+          {tablet && <Divider marginBottom="26px" />}
+
           <FieldsContainer>
             <FieldSet>
               <FieldTitle>
                 <Typography className="field-title">ищу попутчиков:</Typography>
+
                 <Typography className="field-entity">чел.</Typography>
               </FieldTitle>
+
               <Controller
                 control={control}
                 name="followers"
@@ -134,11 +142,38 @@ export const AddPlan = () => {
                 )}
               />
             </FieldSet>
+
+            {tablet && (
+              <div>
+                <CheckboxContainer>
+                  <Controller
+                    control={control}
+                    name="childrensAllowed"
+                    render={({ field: { value: fieldValue, ...field } }) => (
+                      <CheckboxWrapper selected={fieldValue}>
+                        <Checkbox
+                          {...field}
+                          type="checkbox"
+                          id="childrensAllowed"
+                        />
+                      </CheckboxWrapper>
+                    )}
+                  />
+
+                  <label htmlFor="childrensAllowed">
+                    <Typography className="title">Можно с детьми</Typography>
+                  </label>
+                </CheckboxContainer>
+                <Divider />
+              </div>
+            )}
+
             <FieldSet>
               <FieldTitle>
                 <Typography className="field-title">длительность:</Typography>
                 <Typography className="field-entity">дн.</Typography>
               </FieldTitle>
+
               <Controller
                 control={control}
                 name="duration"
@@ -166,25 +201,27 @@ export const AddPlan = () => {
               />
             </FieldSet>
 
-            <CheckboxContainer>
-              <Controller
-                control={control}
-                name="childrensAllowed"
-                render={({ field: { value: fieldValue, ...field } }) => (
-                  <CheckboxWrapper selected={fieldValue}>
-                    <Checkbox
-                      {...field}
-                      type="checkbox"
-                      id="childrensAllowed"
-                    />
-                  </CheckboxWrapper>
-                )}
-              />
+            {mobile && (
+              <CheckboxContainer>
+                <Controller
+                  control={control}
+                  name="childrensAllowed"
+                  render={({ field: { value: fieldValue, ...field } }) => (
+                    <CheckboxWrapper selected={fieldValue}>
+                      <Checkbox
+                        {...field}
+                        type="checkbox"
+                        id="childrensAllowed"
+                      />
+                    </CheckboxWrapper>
+                  )}
+                />
 
-              <label htmlFor="childrensAllowed">
-                <Typography className="title">Можно с детьми</Typography>
-              </label>
-            </CheckboxContainer>
+                <label htmlFor="childrensAllowed">
+                  <Typography className="title">Можно с детьми</Typography>
+                </label>
+              </CheckboxContainer>
+            )}
           </FieldsContainer>
 
           <Calendar />
