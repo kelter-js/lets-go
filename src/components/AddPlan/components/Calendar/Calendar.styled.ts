@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { device } from "../../../../helpers";
 
 export const DateContainer = styled("div")`
   display: flex;
@@ -32,6 +33,30 @@ export const DateContainer = styled("div")`
     background-image: url("data:image/svg+xml,%3Csvg width='15' height='21' viewBox='0 0 15 21' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cg opacity='0.3'%3E%3Cpath d='M11.8116 1.40061C11.713 1.28894 11.5958 1.20035 11.4668 1.1399C11.3378 1.07945 11.1994 1.04834 11.0598 1.04834C10.9201 1.04834 10.7818 1.07945 10.6528 1.1399C10.5238 1.20035 10.4066 1.28894 10.3079 1.40061L3.24844 9.37194C3.16968 9.46069 3.1072 9.5661 3.06457 9.68214C3.02194 9.79818 3 9.92258 3 10.0482C3 10.1738 3.02194 10.2982 3.06457 10.4143C3.1072 10.5303 3.16968 10.6357 3.24844 10.7245L10.3079 18.6958C10.7242 19.1658 11.3953 19.1658 11.8116 18.6958C12.2279 18.2258 11.883 17.7322 11.4668 17.2622L7.74854 13.0836L5.12914 10.0172L11.8207 2.30298C11.8207 2.30298 12.2279 1.86105 11.8116 1.40061Z' fill='black'/%3E%3C/g%3E%3C/svg%3E%0A");
     transform: rotate(180deg);
   }
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    margin-bottom: 39px;
+    padding-top: 26px;
+    padding-bottom: 26px;
+
+    & .backward {
+      width: 19px;
+      height: 34px;
+      background-image: url("data:image/svg+xml,%3Csvg width='30' height='36' viewBox='0 0 30 36' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cg opacity='0.3'%3E%3Cpath d='M21.781 1.90905C21.5747 1.69813 21.3296 1.53078 21.0597 1.4166C20.7898 1.30243 20.5005 1.24365 20.2083 1.24365C19.9162 1.24365 19.6269 1.30243 19.357 1.4166C19.0871 1.53078 18.842 1.69813 18.6357 1.90905L3.86869 16.966C3.70396 17.1336 3.57326 17.3328 3.48409 17.5519C3.39491 17.7711 3.34901 18.0061 3.34901 18.2434C3.34901 18.4807 3.39491 18.7157 3.48409 18.9349C3.57326 19.1541 3.70396 19.3532 3.86869 19.5208L18.6357 34.5778C19.5064 35.4656 20.9103 35.4656 21.781 34.5778C22.6517 33.6899 22.1075 32.7144 21.2367 31.8266L8.177 18.2434L21.2367 4.59045C21.739 4.07657 22.6517 2.77876 21.781 1.90905Z' fill='black'/%3E%3C/g%3E%3C/svg%3E%0A");
+    }
+
+    & .forward {
+      width: 19px;
+      height: 34px;
+      background-image: url("data:image/svg+xml,%3Csvg width='30' height='36' viewBox='0 0 30 36' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cg opacity='0.3'%3E%3Cpath d='M21.781 1.90905C21.5747 1.69813 21.3296 1.53078 21.0597 1.4166C20.7898 1.30243 20.5005 1.24365 20.2083 1.24365C19.9162 1.24365 19.6269 1.30243 19.357 1.4166C19.0871 1.53078 18.842 1.69813 18.6357 1.90905L3.86869 16.966C3.70396 17.1336 3.57326 17.3328 3.48409 17.5519C3.39491 17.7711 3.34901 18.0061 3.34901 18.2434C3.34901 18.4807 3.39491 18.7157 3.48409 18.9349C3.57326 19.1541 3.70396 19.3532 3.86869 19.5208L18.6357 34.5778C19.5064 35.4656 20.9103 35.4656 21.781 34.5778C22.6517 33.6899 22.1075 32.7144 21.2367 31.8266L8.177 18.2434L21.2367 4.59045C21.739 4.07657 22.6517 2.77876 21.781 1.90905Z' fill='black'/%3E%3C/g%3E%3C/svg%3E%0A");
+    }
+
+    & .date {
+      font-size: 36px;
+
+      line-height: 36px;
+    }
+  }
 `;
 
 export const WeekDatesContainer = styled("div")`
@@ -52,6 +77,17 @@ export const WeekDatesContainer = styled("div")`
   & .dayoff {
     color: var(--special-bright-orange);
   }
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    gap: 60px;
+    margin-bottom: 9px;
+
+    & .weekday {
+      font-size: 18px;
+
+      line-height: 18px;
+    }
+  }
 `;
 export const DatesList = styled("div")`
   display: grid;
@@ -59,8 +95,13 @@ export const DatesList = styled("div")`
   grid-auto-rows: 31px;
   gap: 1px;
   background: #d6d9e6;
-  box-shadow: 0 0 0 1px #d6d9e6; /* вместо border */
+  box-shadow: 0 0 0 1px #d6d9e6;
   width: fit-content;
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    grid-template-columns: repeat(7, 77px);
+    grid-auto-rows: 69px;
+  }
 `;
 
 export const DateCell = styled("div")`
@@ -129,6 +170,37 @@ export const DateCell = styled("div")`
       z-index: -1;
     }
   }
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    & .date {
+      font-size: 18px;
+      line-height: 18px;
+    }
+
+    & .available {
+      &::before {
+        width: 78px;
+        height: 69px;
+      }
+    }
+
+    & .future {
+      &::before {
+        width: 77px;
+        height: 69px;
+      }
+    }
+
+    & .today {
+      &::before {
+        left: 4px;
+        top: 3px;
+        width: 70px;
+        height: 62px;
+        outline: 4px solid var(--special-bright-orange);
+      }
+    }
+  }
 `;
 
 export const Container = styled("div")`
@@ -136,4 +208,9 @@ export const Container = styled("div")`
   flex-direction: column;
   gap: 22px;
   margin-bottom: 22px;
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    gap: 0px;
+    margin-bottom: 47px;
+  }
 `;

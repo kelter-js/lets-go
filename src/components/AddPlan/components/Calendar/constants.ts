@@ -1,4 +1,5 @@
 export const CALENDAR_DATES = ["П", "В", "С", "Ч", "П", "С", "В"];
+export const CALENDAR_TABLET_DATES = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"];
 
 export const PREFAB_MONTHS = [
   "Январь",

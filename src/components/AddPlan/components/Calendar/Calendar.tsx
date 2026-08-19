@@ -1,6 +1,10 @@
 import { useMemo, useState } from "react";
 import { getDaysInMonth } from "./utils";
-import { CALENDAR_DATES, PREFAB_MONTHS } from "./constants";
+import {
+  CALENDAR_DATES,
+  CALENDAR_TABLET_DATES,
+  PREFAB_MONTHS,
+} from "./constants";
 import {
   Container,
   DateCell,
@@ -11,6 +15,7 @@ import {
 import { Typography } from "../../../common/Typography";
 import type { FormValues } from "../../../../modules/Form/Form";
 import { useFormContext } from "react-hook-form";
+import { useGetResolution } from "../../../../hooks/useGetResolutions";
 
 export const Calendar = () => {
   const { watch } = useFormContext<FormValues>();
@@ -22,12 +27,15 @@ export const Calendar = () => {
       newDate.setMonth(state.getMonth() + 1);
       return newDate;
     });
+
   const handleDecrementMonth = () =>
     setNewDate((state) => {
       const newDate = new Date();
       newDate.setMonth(state.getMonth() - 1);
       return newDate;
     });
+
+  const { mobile } = useGetResolution();
 
   const durationWatcher = watch("duration");
 
@@ -72,14 +80,16 @@ export const Calendar = () => {
       </DateContainer>
 
       <WeekDatesContainer>
-        {CALENDAR_DATES.map((item, index) => (
-          <Typography
-            key={index}
-            className={`weekday ${index > 4 ? "dayoff" : ""}`}
-          >
-            {item}
-          </Typography>
-        ))}
+        {(mobile ? CALENDAR_DATES : CALENDAR_TABLET_DATES).map(
+          (item, index) => (
+            <Typography
+              key={index}
+              className={`weekday ${index > 4 ? "dayoff" : ""}`}
+            >
+              {item}
+            </Typography>
+          ),
+        )}
       </WeekDatesContainer>
 
       <DatesList>
