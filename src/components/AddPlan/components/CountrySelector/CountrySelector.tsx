@@ -43,7 +43,7 @@ export const CountrySelector: FC<CountrySelectorProps> = ({
       ref={selectorListContainer}
     >
       <FieldSelector onClick={onSelectCountry}>
-        <Typography className="title">
+        <Typography className="country-selector-title">
           {translatedName ?? DEFAULT_TITLE}
         </Typography>
       </FieldSelector>
@@ -57,6 +57,8 @@ export const CountrySelector: FC<CountrySelectorProps> = ({
           )}
         </FlagContainer>
       )}
+
+      {!country.countryName && <FlagContainer></FlagContainer>}
 
       <CountryPickerContainer>
         {isChangingCountry && (

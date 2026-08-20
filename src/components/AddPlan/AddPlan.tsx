@@ -19,6 +19,7 @@ import {
   CountriesListContainer,
   CountriesActivitiesContainer,
   Divider,
+  SecondStepContainer,
 } from "./AddPlan.styled";
 import { Typography } from "../common/Typography";
 import { COUNTRIES, ORNAMENT } from "./constants";
@@ -231,7 +232,7 @@ export const AddPlan = () => {
           </Button>
         </FirstStepContainer>
 
-        <FirstStepContainer ref={secondStepElementRef}>
+        <SecondStepContainer ref={secondStepElementRef}>
           <StepTitle>
             <Typography className="step-title">Шаг 2.</Typography>
             <Typography className="step-title">Маршрут</Typography>
@@ -241,6 +242,8 @@ export const AddPlan = () => {
             Укажите страны, которые вы хотели бы посетить. Это может быть одна
             или сразу несколько.
           </Typography>
+
+          <Divider className="second-step-divider" />
 
           <CountriesListContainer>
             {countriesListWatcher.map((item) => (
@@ -283,7 +286,7 @@ export const AddPlan = () => {
               на шаг назад
             </button>
           </ControlsContainer>
-        </FirstStepContainer>
+        </SecondStepContainer>
 
         <FirstStepContainer ref={thirdStepElementRef}>
           <StepTitle>

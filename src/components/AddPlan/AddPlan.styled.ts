@@ -6,6 +6,10 @@ export const Container = styled("div")`
   height: 2213px;
   top: 80px;
   background-color: var(--special-blue-dark);
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    height: 3100px;
+  }
 `;
 
 export const Content = styled("div")`
@@ -226,10 +230,22 @@ export const FirstStepContainer = styled("div")`
   }
 `;
 
+export const SecondStepContainer = styled(FirstStepContainer)`
+  @media ${device.tablet} and ${device.maxTablet} {
+    & .description {
+      margin-bottom: 33px;
+    }
+
+    & .second-step-divider {
+      margin-bottom: 42px;
+    }
+  }
+`;
+
 export const Divider = styled("div").withConfig({
   shouldForwardProp: (prop) => prop !== "marginBottom",
 })<{ marginBottom?: string }>`
-  border: 1px solid var(--term-border);
+  border-top: 1px solid var(--term-border);
   width: 100%;
   height: 1px;
 
@@ -480,12 +496,50 @@ export const AddCountryButton = styled("button")`
     width: 14px;
     background-image: url("data:image/svg+xml,%3Csvg width='14' height='14' viewBox='0 0 14 14' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cline x1='7' x2='7' y2='14' stroke='%23C2C4C9' stroke-width='2'/%3E%3Cline y1='7' x2='14' y2='7' stroke='%23C2C4C9' stroke-width='2'/%3E%3C/svg%3E%0A");
   }
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    height: 70px;
+    width: 70%;
+    margin-bottom: 50px;
+
+    &::before {
+      top: 26px;
+      right: 25px;
+      height: 21px;
+      width: 21px;
+      background-image: url("data:image/svg+xml,%3Csvg width='21' height='21' viewBox='0 0 21 21' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cg opacity='0.3'%3E%3Cline y1='10' x2='20' y2='10' stroke='black' stroke-width='2'/%3E%3Cline x1='10' y1='20' x2='10' stroke='black' stroke-width='2'/%3E%3C/g%3E%3C/svg%3E%0A");
+    }
+
+    &::after {
+      top: 27px;
+      right: -35px;
+      background-color: var(--second-main-color);
+      width: 14px;
+      height: 14px;
+    }
+  }
 `;
 
 export const CountriesListContainer = styled("div")`
   display: flex;
   flex-direction: column;
   gap: 22px;
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    position: relative;
+    gap: 16px;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: -42px;
+      right: 134px;
+
+      height: calc(100% + 42px);
+      width: 1px;
+      background-color: var(--term-border);
+    }
+  }
 `;
 
 export const CountriesActivitiesContainer = styled("div")`
