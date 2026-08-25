@@ -84,14 +84,19 @@ export const Catalog = () => {
   const { isMenuOpen } = useApp();
   usePreventScroll(isMenuOpen);
 
+  const formBackgroundColor = "var(--brand-color)";
+
   return (
     <FormProvider {...methods}>
       <main>
-        <MainContainer>
+        <MainContainer
+          isMenuOpen={isMenuOpen}
+          backgroundColor={formBackgroundColor}
+        >
           <h1 className="visually-hidden">
             Проект "Погнали!" для поиска попутчиков
           </h1>
-          <Header />
+          <Header backgroundColor={formBackgroundColor} />
           <ProfileFiltration />
           <Footer className="catalog-footer" />
         </MainContainer>
