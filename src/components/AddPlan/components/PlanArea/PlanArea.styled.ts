@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { device } from "../../../../helpers";
 
 export const Container = styled("div").withConfig({
   shouldForwardProp: (prop) => prop !== "isLastOne",
@@ -29,6 +30,29 @@ export const Container = styled("div").withConfig({
     width: 2px;
     height: 287px;
     background-color: var(--basic-blue-light);
+  }
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    gap: 30px;
+
+    padding-right: 30px;
+
+    & .textarea {
+      width: 100%;
+      height: 142px;
+    }
+
+    & textarea {
+      padding: 18px 19px;
+    }
+
+    &::before {
+      top: 31px;
+      left: unset;
+      right: 6px;
+      width: 2px;
+      height: 248px;
+    }
   }
 `;
 
@@ -73,5 +97,34 @@ export const PlanTitleContainer = styled("div")`
   & .icon {
     width: 35px;
     height: 24px;
+  }
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    align-items: center;
+    padding-left: 0px;
+
+    & .icon {
+      width: 70px;
+      height: 47px;
+    }
+
+    & .title {
+      font-weight: 700;
+      font-size: 30px;
+
+      line-height: 30px;
+    }
+
+    &::after {
+      display: none;
+    }
+
+    &::before {
+      top: 18px;
+      right: -30px;
+      left: unset;
+      height: 14px;
+      width: 14px;
+    }
   }
 `;

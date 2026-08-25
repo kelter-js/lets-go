@@ -8,7 +8,7 @@ export const Container = styled("div")`
   background-color: var(--special-blue-dark);
 
   @media ${device.tablet} and ${device.maxTablet} {
-    height: 3100px;
+    height: 3468px;
   }
 `;
 
@@ -242,6 +242,18 @@ export const SecondStepContainer = styled(FirstStepContainer)`
   }
 `;
 
+export const ThirdStepContainer = styled(FirstStepContainer)`
+  @media ${device.tablet} and ${device.maxTablet} {
+    & .description {
+      margin-bottom: 34px;
+    }
+
+    & .third-step-divider {
+      margin-bottom: 27px;
+    }
+  }
+`;
+
 export const Divider = styled("div").withConfig({
   shouldForwardProp: (prop) => prop !== "marginBottom",
 })<{ marginBottom?: string }>`
@@ -447,6 +459,34 @@ export const ControlsContainer = styled("div")`
     text-transform: uppercase;
     color: var(--basic-blue-light);
   }
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    flex-direction: row;
+    gap: 0px;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 50px;
+
+    & .route-move-back-btn {
+      position: relative;
+      width: auto;
+      font-size: 24px;
+
+      line-height: 22px;
+
+      &::before {
+        content: "";
+        position: absolute;
+        top: 0px;
+        left: -33px;
+        width: 16px;
+        height: 16px;
+        background-image: url("data:image/svg+xml,%3Csvg width='12' height='14' viewBox='0 0 12 14' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 6.92822L12 1.90735e-05L12 13.8564L0 6.92822Z' fill='%231D2E5B' /%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: center;
+      }
+    }
+  }
 `;
 
 export const CountryFieldContainer = styled("div")`
@@ -547,4 +587,8 @@ export const CountriesActivitiesContainer = styled("div")`
   flex-direction: column;
   gap: 27px;
   margin-bottom: 22px;
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    gap: 42px;
+  }
 `;

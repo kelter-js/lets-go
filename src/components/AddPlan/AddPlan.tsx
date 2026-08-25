@@ -20,6 +20,7 @@ import {
   CountriesActivitiesContainer,
   Divider,
   SecondStepContainer,
+  ThirdStepContainer,
 } from "./AddPlan.styled";
 import { Typography } from "../common/Typography";
 import { COUNTRIES, ORNAMENT } from "./constants";
@@ -35,6 +36,7 @@ import { useGetResolution } from "../../hooks/useGetResolutions";
 
 export const AddPlan = () => {
   const [selectedField, setSelectedField] = useState<null | string>(null);
+  const containerElem = useRef<null | HTMLDivElement>(null);
   // передаем в дочерний элемент selectedFIeld - сравниваем с текущим айди - если текущий айди равен выбранному - значит там отображаем модалку выбора страны
   const { setValue, control, getValues, watch } = useFormContext<FormValues>();
 
@@ -64,6 +66,10 @@ export const AddPlan = () => {
 
   const countriesListWatcher = watch("countriesToVisitList") || [];
 
+  const containerHeight = useMemo(() => {
+    return containerElem?.current?.getBoundingClientRect().height ?? 0;
+  }, [countriesListWatcher]);
+
   const assignedCountries = useMemo(
     () =>
       countriesListWatcher.filter(({ countryName }) => Boolean(countryName)),
@@ -71,20 +77,31 @@ export const AddPlan = () => {
   );
 
   const addNewCountryToVisit = () => {
+    if (containerElem.current && tablet) {
+      containerElem.current.style.height = `${containerHeight + 87}px`;
+    }
+
     setValue("countriesToVisitList", [
       ...countriesListWatcher,
       { countryName: null, id: v4(), text: "" },
     ]);
   };
 
-  const handleDeleteCountryFromList = (id: string) => {
+  const handleDeleteCountryFromList = (
+    id: string,
+    countryData: COUNTRIES | null,
+  ) => {
+    if (containerElem.current) {
+      containerElem.current.style.height = `${containerHeight - (countryData ? 330 : 87)}px`;
+    }
+
     setValue("countriesToVisitList", [
       ...countriesListWatcher.filter((item) => item.id !== id),
     ]);
   };
 
   return (
-    <Container>
+    <Container ref={containerElem}>
       <Content>
         <TitleContainer>
           <Typography className="title">Добавить план:</Typography>
@@ -251,6 +268,10 @@ export const AddPlan = () => {
                 country={item}
                 onSelectCountry={() => setSelectedField(item.id)}
                 onApplyCountry={(newCountry: COUNTRIES) => {
+                  if (containerElem.current && tablet && !item.countryName) {
+                    containerElem.current.style.height = `${containerHeight + 243}px`;
+                  }
+
                   setValue(
                     "countriesToVisitList",
                     countriesListWatcher.map((country) => {
@@ -265,7 +286,9 @@ export const AddPlan = () => {
                 }}
                 selectedCountryId={selectedField}
                 onClear={() => setSelectedField(null)}
-                onDelete={() => handleDeleteCountryFromList(item.id)}
+                onDelete={() =>
+                  handleDeleteCountryFromList(item.id, item.countryName)
+                }
                 key={item.id}
               />
             ))}
@@ -288,16 +311,18 @@ export const AddPlan = () => {
           </ControlsContainer>
         </SecondStepContainer>
 
-        <FirstStepContainer ref={thirdStepElementRef}>
+        <ThirdStepContainer ref={thirdStepElementRef}>
           <StepTitle>
             <Typography className="step-title">Шаг 3.</Typography>
             <Typography className="step-title">Развлечения</Typography>
           </StepTitle>
 
           <Typography className="description">
-            Наконец, расскажите о своих планах времяпровождения. Можно писать в
-            свободной форме и ставить тэги.
+            Наконец, расскажите о своих планах времяпровождения.{" "}
+            {tablet && <br />}Можно писать в свободной форме и ставить тэги.
           </Typography>
+
+          {tablet && <Divider className="third-step-divider" />}
 
           <CountriesActivitiesContainer>
             {assignedCountries.map(({ countryName, id }, index, self) => (
@@ -321,7 +346,7 @@ export const AddPlan = () => {
               на шаг назад
             </button>
           </ControlsContainer>
-        </FirstStepContainer>
+        </ThirdStepContainer>
       </Content>
     </Container>
   );

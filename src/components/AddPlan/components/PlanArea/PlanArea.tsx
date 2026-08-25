@@ -23,6 +23,7 @@ export const PlanArea: FC<PlanAreaProps> = ({
         <Typography className="title">
           {TRANSLATED_COUNTRIES[countryName]}
         </Typography>
+
         {flag && <Icon className="icon" iconPath={flag} />}
       </PlanTitleContainer>
 
