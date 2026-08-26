@@ -16,7 +16,7 @@ export const MainContainer = styled("main").withConfig({
   @media ${device.tablet} and ${device.maxTablet} {
     position: ${({ isMenuOpen }) => (isMenuOpen ? "static" : "relative")};
     padding-top: 40px;
-    background-color: ${({ backgroundColor }) =>
+    background: ${({ backgroundColor }) =>
       backgroundColor ?? "var(--main-color)"};
     z-index: 0;
   }

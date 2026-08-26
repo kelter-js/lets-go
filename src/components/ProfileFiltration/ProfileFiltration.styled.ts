@@ -1,5 +1,7 @@
 import styled from "styled-components";
 import type { TransportTypes } from "../FollowerCard/types";
+import { device } from "../../helpers";
+import { Typography } from "../common/Typography";
 
 export const Container = styled("div")`
   position: relative;
@@ -12,12 +14,25 @@ export const Container = styled("div")`
     line-height: 100%;
     color: var(--white);
   }
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    padding-top: 50px;
+
+    & .header-text {
+      font-size: 60px;
+      line-height: 20px;
+    }
+  }
 `;
 
 export const PatternContainer = styled("div")`
   position: relative;
   min-height: 49px;
   background-color: var(--second-main-color);
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    min-height: 100px;
+  }
 `;
 
 export const ProfilePattern = styled("div")`
@@ -40,6 +55,46 @@ export const ProfilePattern = styled("div")`
     height: 5px;
     width: 55%;
   }
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    display: flex;
+    justify-content: space-between;
+
+    height: 100px;
+    padding: 0 74px;
+
+    &::after {
+      bottom: -4px;
+      height: 8px;
+      width: 37.5%;
+    }
+  }
+`;
+
+export const MoveBackContainer = styled("div")`
+  display: flex;
+  gap: 28px;
+  padding-top: 5px;
+  cursor: pointer;
+
+  & .move-back-text {
+    font-family: var(--font-family);
+    font-weight: 700;
+    font-size: 20px;
+
+    line-height: 20px;
+    text-transform: uppercase;
+    color: var(--white);
+  }
+`;
+
+export const MoveBackArrow = styled("div")`
+  display: block;
+  width: 32px;
+  height: 16px;
+  background-image: url("data:image/svg+xml,%3Csvg width='32' height='16' viewBox='0 0 32 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M4 16H28C30.2091 16 32 14.2091 32 12V7C32 4.79086 30.2091 3 28 3H4V5H28C29.1046 5 30 5.89543 30 7V12C30 13.1046 29.1046 14 28 14H4V16Z' fill='white'/%3E%3Cpath d='M0 4L9 0.535898V7.4641L0 4Z' fill='white'/%3E%3C/svg%3E%0A");
+  background-repeat: no-repeat;
+  background-position: center;
 `;
 
 export const FiltrationContainer = styled("button").withConfig({
@@ -71,6 +126,41 @@ export const FiltrationContainer = styled("button").withConfig({
     color: var(--sub-brand-color);
     margin-right: 23px;
   }
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    position: relative;
+    top: -15px;
+    height: 154px;
+    justify-content: space-between;
+    padding-left: 72px;
+    padding-right: 73px;
+    padding-top: 37px;
+    margin-bottom: 0px;
+    border-bottom-right-radius: 45px;
+    border-bottom-left-radius: 45px;
+
+    background-color: ${({ isCountryPickerOpen }) =>
+      "var(--special-light-grey)"};
+
+    & .title {
+      font-size: 20px;
+      line-height: 20px;
+      margin-right: 0px;
+    }
+  }
+`;
+
+export const RegionName = styled(Typography).withConfig({
+  shouldForwardProp: (prop) => prop !== "isSelected",
+})<{ isSelected: boolean }>`
+  opacity: ${({ isSelected }) => (isSelected ? 1 : 0.3)};
+  font-family: var(--font-family);
+  font-weight: 700;
+  font-size: 20px;
+
+  line-height: 20px;
+  text-transform: uppercase;
+  color: var(--sub-brand-color);
 `;
 
 export const FiltrationIcon = styled("div")`
@@ -96,6 +186,12 @@ export const ShowMoreButton = styled("div").withConfig({
       : `url(
           "data:image/svg+xml,%3Csvg width='17' height='3' viewBox='0 0 17 3' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='1.5' cy='1.5' r='1.5' fill='%23192144'/%3E%3Ccircle cx='8.5' cy='1.5' r='1.5' fill='%23192144'/%3E%3Ccircle cx='15.5' cy='1.5' r='1.5' fill='%23192144'/%3E%3C/svg%3E%0A"
         );`};
+`;
+
+export const ShowMoreContainer = styled("div")`
+  display: flex;
+  gap: 20px;
+  align-items: center;
 `;
 
 export const FiltersContainer = styled("div")`
@@ -135,6 +231,10 @@ export const FiltersContainer = styled("div")`
     text-transform: uppercase;
     text-align: center;
     color: var(--basic-blue);
+  }
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    margin-top: 28px;
   }
 `;
 
@@ -283,6 +383,17 @@ export const FieldInput = styled("input")`
   height: 13px;
 `;
 
+export const RegionsContainer = styled("div").withConfig({
+  shouldForwardProp: (prop) => prop !== "isCountryPickerOpen",
+})<{
+  isCountryPickerOpen?: boolean;
+}>`
+  display: flex;
+  visibility: ${({ isCountryPickerOpen }) =>
+    isCountryPickerOpen ? "hidden" : "visible"};
+  gap: 28px;
+`;
+
 export const CountryPickerContainer = styled("div")`
   position: absolute;
   top: 104px;
@@ -321,6 +432,67 @@ export const CountryPickerContainer = styled("div")`
     line-height: 22px;
     color: var(--special-grey);
   }
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    top: 123px;
+    height: 608px;
+    border-bottom-right-radius: 45px;
+    border-bottom-left-radius: 45px;
+    padding: 0px;
+
+    & .picker-container {
+      justify-content: space-between;
+      width: 615px;
+      margin: 0 auto;
+      box-shadow: none;
+
+      & .country-title {
+        text-transform: capitalize;
+      }
+    }
+
+    & .alphabet-container {
+      border-right: none;
+      padding: 0px;
+      padding-right: 100px;
+    }
+
+    & .region-picker-container {
+      position: absolute;
+      top: -46px;
+      left: 72px;
+      flex-direction: row;
+      margin: 0px;
+      gap: 28px;
+    }
+
+    & .selector-btn {
+      background: none;
+      border: none;
+
+      font-size: 60px;
+
+      line-height: 60px;
+      color: var(--sub-brand-color);
+      opacity: 0.3;
+    }
+
+    & .selected-btn {
+      opacity: 1;
+    }
+
+    & .countries-list {
+      padding: 0;
+      gap: 15px;
+      width: 122px;
+
+      & .country-title {
+        font-size: 20px;
+
+        line-height: 30px;
+      }
+    }
+  }
 `;
 
 export const CloseButton = styled("button")`
@@ -347,6 +519,13 @@ export const CloseButton = styled("button")`
     letter-spacing: 0.05em;
     text-transform: uppercase;
     color: var(--sub-brand-color);
+  }
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    height: 100px;
+    width: 615px;
+    margin: 0 auto;
+    margin-top: 78px;
   }
 `;
 

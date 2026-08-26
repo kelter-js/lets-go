@@ -33,6 +33,12 @@ export const Region = styled("button").withConfig({
   text-transform: uppercase;
   color: var(--sub-brand-color);
   opacity: ${({ isSelected }) => (isSelected ? "1" : "0.3")};
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    font-size: 20px;
+
+    line-height: 20px;
+  }
 `;
 
 export const AlphabetContainer = styled("div")`

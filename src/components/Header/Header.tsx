@@ -14,7 +14,11 @@ export const Header: FC<{ backgroundColor?: string }> = ({
   console.log("are we here?");
 
   return (
-    <S.HeaderContainer isOpen={isMenuOpen} backgroundColor={backgroundColor}>
+    <S.HeaderContainer
+      className="header-container"
+      isOpen={isMenuOpen}
+      backgroundColor={backgroundColor}
+    >
       <AdaptiveWrapper isTablet>
         <div className="template-container" />
       </AdaptiveWrapper>

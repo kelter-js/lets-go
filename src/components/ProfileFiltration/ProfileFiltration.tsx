@@ -22,6 +22,9 @@ import type { TransportTypes } from "../FollowerCard/types";
 import { SliderControls } from "./components/SliderControls";
 import { PickCountryList } from "../AddPlan/components/PickCountryList";
 import { FollowerCard } from "./components/FollowerCard";
+import { useNavigate } from "react-router-dom";
+import { useGetResolution } from "../../hooks/useGetResolutions";
+import { REGIONS, REGIONS_TRANSLATED } from "../AddPlan/constants";
 
 export const ProfileFiltration = () => {
   const { watch, setValue, getValues, control } = useFormContext<FormValues>();
@@ -46,12 +49,20 @@ export const ProfileFiltration = () => {
     }, {} as TransportTypes);
   }, [transportWatcher]);
 
-  console.log("getValues", getValues());
-  console.log("transportList", transportList);
-  console.log("transportMap", transportMap);
-  console.log("isCountryPickerOpen", isCountryPickerOpen);
-
   const handleToggleList = () => setCountryPickerOpen((state) => !state);
+
+  const { mobile, tablet } = useGetResolution();
+
+  const navigate = useNavigate();
+  const handleNavigateToMain = () => navigate("/");
+
+  const regionsList = useMemo(() => {
+    if (tablet) {
+      return Object.keys(REGIONS);
+    }
+
+    return [];
+  }, [tablet]);
 
   return (
     <S.Container>
@@ -60,6 +71,13 @@ export const ProfileFiltration = () => {
           <Typography className="header-text" variant="h2">
             Попутчики
           </Typography>
+
+          {tablet && (
+            <S.MoveBackContainer onClick={handleNavigateToMain}>
+              <Typography className="move-back-text">на главную</Typography>
+              <S.MoveBackArrow />
+            </S.MoveBackContainer>
+          )}
         </S.ProfilePattern>
       </S.PatternContainer>
 
@@ -67,9 +85,33 @@ export const ProfileFiltration = () => {
         isCountryPickerOpen={isCountryPickerOpen}
         onClick={handleToggleList}
       >
-        <S.FiltrationIcon />
-        <Typography className="title">Фильтрация по странам:</Typography>
-        <S.ShowMoreButton isCountryPickerOpen={isCountryPickerOpen} />
+        {mobile && <S.FiltrationIcon />}
+
+        {tablet && (
+          <S.RegionsContainer isCountryPickerOpen={isCountryPickerOpen}>
+            {regionsList.map((item, index) => (
+              <S.RegionName isSelected={index === 0} key={item}>
+                {REGIONS_TRANSLATED[item as keyof typeof REGIONS_TRANSLATED]}
+              </S.RegionName>
+            ))}
+          </S.RegionsContainer>
+        )}
+
+        <S.ShowMoreContainer>
+          <Typography className="title">
+            {mobile
+              ? "Фильтрация по странам:"
+              : isCountryPickerOpen
+                ? "Свернуть"
+                : "Показать всё"}
+          </Typography>
+
+          <S.ShowMoreButton isCountryPickerOpen={isCountryPickerOpen} />
+        </S.ShowMoreContainer>
+
+        {mobile && (
+          <S.ShowMoreButton isCountryPickerOpen={isCountryPickerOpen} />
+        )}
 
         {isCountryPickerOpen && (
           <S.CountryPickerContainer onClick={(e) => e.stopPropagation()}>

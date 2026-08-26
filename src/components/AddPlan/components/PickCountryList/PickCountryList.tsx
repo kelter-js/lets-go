@@ -36,7 +36,7 @@ export const PickCountryList: FC<PickCountryListProps> = ({
   return (
     <Container className="picker-container">
       {withList && (
-        <RegionsList>
+        <RegionsList className="region-picker-container">
           {regionsList.map((item) => (
             <Region
               key={item}
@@ -51,7 +51,7 @@ export const PickCountryList: FC<PickCountryListProps> = ({
         </RegionsList>
       )}
 
-      <AlphabetContainer>
+      <AlphabetContainer className="alphabet-container">
         {CYRILLIC_ALPHABET.map((item, index) => (
           <SelectDateButton
             key={index}

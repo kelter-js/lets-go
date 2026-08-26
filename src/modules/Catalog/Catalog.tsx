@@ -91,7 +91,9 @@ export const Catalog = () => {
       <main>
         <MainContainer
           isMenuOpen={isMenuOpen}
-          backgroundColor={formBackgroundColor}
+          backgroundColor={
+            "linear-gradient(to bottom, var(--brand-color) 350px, var(--second-main-color) 350px);"
+          }
         >
           <h1 className="visually-hidden">
             Проект "Погнали!" для поиска попутчиков
