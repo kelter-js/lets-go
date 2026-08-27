@@ -11,6 +11,10 @@ import {
   FoodTranslated,
   Food,
   Transport,
+  HobbyTablet,
+  FoodTablet,
+  HobbyTabletTranslated,
+  FoodTabletTranslated,
 } from "../../modules/Catalog/Catalog";
 import { Checkbox } from "../common/Checkbox";
 import * as S from "./ProfileFiltration.styled";
@@ -36,9 +40,11 @@ export const ProfileFiltration = () => {
   const foodWatcher = watch("food") || [];
   const transportWatcher = watch("transport") || [];
 
-  const hobbiesList = Object.keys(Hobby);
+  const { mobile, tablet } = useGetResolution();
+
+  const hobbiesList = Object.keys(tablet ? HobbyTablet : Hobby);
   const musicList = Object.keys(Music);
-  const foodList = Object.keys(Food);
+  const foodList = Object.keys(tablet ? FoodTablet : Food);
   const transportList = Object.keys(Transport);
 
   const transportMap = useMemo(() => {
@@ -50,8 +56,6 @@ export const ProfileFiltration = () => {
   }, [transportWatcher]);
 
   const handleToggleList = () => setCountryPickerOpen((state) => !state);
-
-  const { mobile, tablet } = useGetResolution();
 
   const navigate = useNavigate();
   const handleNavigateToMain = () => navigate("/");
@@ -132,14 +136,20 @@ export const ProfileFiltration = () => {
           Подберите идеального попутчика
         </Typography>
 
-        <FilterSection title="хобби">
+        {tablet && <S.Divider className="title-divider" />}
+
+        <FilterSection
+          title={tablet ? "хобби:" : "хобби"}
+          titleClassName="hobby"
+        >
           <S.CheckboxContainer>
             {hobbiesList.map((item, index) => {
-              const typedItem = item as keyof typeof HobbyTranslated;
+              const source = tablet ? HobbyTabletTranslated : HobbyTranslated;
+              const typedItem = item as keyof typeof source;
 
               return (
                 <Checkbox
-                  title={HobbyTranslated[typedItem]}
+                  title={source[typedItem]}
                   name=""
                   key={`${item}-${index}`}
                   isChecked={hobbiesWatcher?.includes(item as Hobby)}
@@ -159,7 +169,10 @@ export const ProfileFiltration = () => {
           </S.CheckboxContainer>
         </FilterSection>
 
-        <FilterSection title="музыка">
+        <FilterSection
+          title={tablet ? "музыка:" : "музыка"}
+          titleClassName="music"
+        >
           <S.CheckboxContainer>
             {musicList.map((item, index) => {
               const typedItem = item as keyof typeof MusicTranslated;
@@ -186,14 +199,15 @@ export const ProfileFiltration = () => {
           </S.CheckboxContainer>
         </FilterSection>
 
-        <FilterSection title="еда">
+        <FilterSection title={tablet ? "еда:" : "еда"} titleClassName="food">
           <S.CheckboxContainer>
             {foodList.map((item, index) => {
-              const typedItem = item as keyof typeof FoodTranslated;
+              const source = tablet ? FoodTabletTranslated : FoodTranslated;
+              const typedItem = item as keyof typeof source;
 
               return (
                 <Checkbox
-                  title={FoodTranslated[typedItem]}
+                  title={source[typedItem]}
                   name=""
                   key={`${item}-${index}`}
                   isChecked={foodWatcher?.includes(item as Food)}
@@ -213,7 +227,11 @@ export const ProfileFiltration = () => {
           </S.CheckboxContainer>
         </FilterSection>
 
-        <FilterSection title="транспорт">
+        <FilterSection
+          title={tablet ? "транспорт:" : "транспорт"}
+          titleClassName="transport"
+          containerClassName="transport-container"
+        >
           <S.CheckboxContainer>
             <S.EntityContainer>
               <S.EntityList>
@@ -250,8 +268,12 @@ export const ProfileFiltration = () => {
           </S.CheckboxContainer>
         </FilterSection>
 
-        <FilterSection title="Левел">
-          <S.CheckboxContainer>
+        <FilterSection
+          title={tablet ? "Левел:" : "Левел"}
+          titleClassName="level"
+          containerClassName="level-container"
+        >
+          <S.RangeContainer>
             <S.RangeInputContainer>
               <Controller
                 rules={{ min: 0, max: 100, maxLength: 3 }}
@@ -309,8 +331,10 @@ export const ProfileFiltration = () => {
             </S.RangeInputContainer>
 
             <SliderControls />
-          </S.CheckboxContainer>
+          </S.RangeContainer>
         </FilterSection>
+
+        {tablet && <S.Divider className="submit-divider" />}
 
         <button className="submit-filter">Показать</button>
       </S.FiltersContainer>

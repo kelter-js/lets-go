@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { device } from "../../../../helpers";
 
 export const Container = styled("div").withConfig({
   shouldForwardProp: (prop) => prop !== "isOpen",
@@ -28,6 +29,22 @@ export const Container = styled("div").withConfig({
     line-height: 18px;
     text-transform: uppercase;
     color: var(--basic-blue-light);
+  }
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    flex-direction: row;
+    border-top: none;
+    padding-top: 0px;
+    margin-bottom: 25px;
+
+    & .open-filter-field-btn {
+      background: none;
+    }
+
+    & .filter-section-title {
+      margin-right: 18px;
+      width: 104px;
+    }
   }
 `;
 

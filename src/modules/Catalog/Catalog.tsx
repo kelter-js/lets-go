@@ -13,11 +13,23 @@ export enum Hobby {
   Reading = "Reading",
 }
 
+export enum HobbyTablet {
+  Sport = "Sport",
+  Smoking = "Smoking",
+  Bed = "Bed",
+}
+
 export enum HobbyTranslated {
   Music = "Музыка",
   Sport = "Спорт",
   Travel = "Путешествия",
   Reading = "Чтение",
+}
+
+export enum HobbyTabletTranslated {
+  Sport = "Спортзал",
+  Smoking = "Кальян",
+  Bed = "Диван",
 }
 
 export enum Music {
@@ -39,11 +51,23 @@ export enum Food {
   FastFood = "FastFood",
 }
 
+export enum FoodTablet {
+  Meat = "Meat",
+  PP = "PP",
+  Vegan = "Vegan",
+}
+
 export enum FoodTranslated {
   Meat = "Мясо",
   Fish = "Рыба",
   Vegetables = "Овощи",
   FastFood = "Фастфуд",
+}
+
+export enum FoodTabletTranslated {
+  Meat = "Мясоед",
+  PP = "Сидит на ПП",
+  Vegan = "Веган-сыроед",
 }
 
 export enum Transport {

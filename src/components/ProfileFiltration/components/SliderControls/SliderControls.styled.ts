@@ -1,10 +1,15 @@
 import styled from "styled-components";
+import { device } from "../../../../helpers";
 
 export const Slider = styled("div")`
   background: var(--basic-blue-light);
   height: 2px;
   width: 100%;
   opacity: 0.2;
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    width: 281px;
+  }
 `;
 
 export const Container = styled("div")`

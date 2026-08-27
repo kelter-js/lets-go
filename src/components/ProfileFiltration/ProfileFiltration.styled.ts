@@ -234,8 +234,51 @@ export const FiltersContainer = styled("div")`
   }
 
   @media ${device.tablet} and ${device.maxTablet} {
+    min-height: 550px;
+    max-width: 688px;
+    width: 100%;
     margin-top: 28px;
+    margin-bottom: 40px;
+    padding: 37px 36px 37px 34px;
+
+    & .title {
+      font-size: 30px;
+      line-height: 30px;
+      margin-bottom: 38px;
+    }
+
+    & .title-divider {
+      margin-bottom: 35px;
+    }
+
+    & .submit-divider {
+      margin-top: 37px;
+      margin-bottom: 36px;
+    }
+
+    & .submit-filter {
+      margin: 0px;
+      max-width: unset;
+      height: 50px;
+      font-size: 20px;
+
+      line-height: 20px;
+    }
+
+    & .level-container {
+      margin-bottom: 0px;
+    }
+
+    & .transport-container {
+      margin-bottom: 14px;
+    }
   }
+`;
+
+export const Divider = styled("div")`
+  height: 1px;
+  width: 100%;
+  background-color: var(--secondary-orange);
 `;
 
 export const CheckboxContainer = styled("div")`
@@ -243,6 +286,25 @@ export const CheckboxContainer = styled("div")`
   flex-direction: column;
   gap: 12px;
   margin-top: 16px;
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    min-width: 491px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: 0px;
+  }
+`;
+
+export const RangeContainer = styled(CheckboxContainer)`
+  @media ${device.tablet} and ${device.maxTablet} {
+    min-width: auto;
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    flex-direction: row-reverse;
+    gap: 61px;
+  }
 `;
 
 export const EntityContainer = styled("div")`
@@ -289,8 +351,8 @@ export const TransportContainer = styled("div").withConfig({
   }
 
   & img {
-    width: 17px;
-    height: 17px;
+    width: 23px;
+    height: 22px;
   }
 `;
 
@@ -302,6 +364,11 @@ export const TransportType = styled("button")`
   background-color: var(--white);
   width: 32px;
   height: 32px;
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    width: 43px;
+    height: 43px;
+  }
 `;
 
 export const RangeInputContainer = styled("div")`
@@ -325,6 +392,13 @@ export const RangeInputContainer = styled("div")`
     left: 50%;
     top: 0px;
     transform: translate(-50%, 0);
+  }
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    height: 46px;
+    width: 148px;
+    margin-bottom: 0px;
+    padding: 15px 21px 11px 27px;
   }
 `;
 
@@ -381,6 +455,13 @@ export const FieldInput = styled("input")`
   }
   border: none;
   height: 13px;
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    height: 16px;
+    width: 36px;
+    line-height: 20px;
+    font-size: 20px;
+  }
 `;
 
 export const RegionsContainer = styled("div").withConfig({
@@ -439,6 +520,7 @@ export const CountryPickerContainer = styled("div")`
     border-bottom-right-radius: 45px;
     border-bottom-left-radius: 45px;
     padding: 0px;
+    z-index: 1000;
 
     & .picker-container {
       justify-content: space-between;
