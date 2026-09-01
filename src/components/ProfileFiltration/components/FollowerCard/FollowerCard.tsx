@@ -7,6 +7,7 @@ import {
   CountryItem,
   Header,
   ProfileFooterData,
+  SubmitTabletContainer,
   TagsList,
   TitleContainer,
   TitleContainerPattern,
@@ -22,6 +23,7 @@ import {
 } from "../../../AddPlan/constants";
 import { Badge } from "../../../common/Badge";
 import { TRANSPORT_TYPES } from "../../constants";
+import { useGetResolution } from "../../../../hooks/useGetResolutions";
 
 export const FollowerCard: FC<FollowerCardProps> = ({
   isLiked,
@@ -34,6 +36,8 @@ export const FollowerCard: FC<FollowerCardProps> = ({
   imgPath,
   amountOfLikes,
 }) => {
+  const { mobile, tablet } = useGetResolution();
+
   return (
     <Container isOnline={isOnline}>
       <Header>
@@ -42,19 +46,45 @@ export const FollowerCard: FC<FollowerCardProps> = ({
             <img className="avatar" src={imgPath} />
           </div>
 
-          <TitleContainer>
+          <TitleContainer isOnline={isOnline}>
             <Typography className="title">{name}</Typography>
-            <Typography className="amount-of-likes">{amountOfLikes}</Typography>
+            {mobile && (
+              <Typography className="amount-of-likes">
+                {amountOfLikes}
+              </Typography>
+            )}
+
+            {tablet && (
+              <TagsList>
+                {tags.map((item) => (
+                  <Typography className="tag-title" key={item}>
+                    {`#${item}`}
+                  </Typography>
+                ))}
+              </TagsList>
+            )}
+
+            {tablet && (
+              <SubmitTabletContainer isLiked={isLiked}>
+                <button className="follower-card-submit-btn">Позвать!</button>
+
+                <Typography className="amount-of-likes">
+                  {amountOfLikes}
+                </Typography>
+              </SubmitTabletContainer>
+            )}
           </TitleContainer>
         </AvatarContainer>
 
-        <TagsList>
-          {tags.map((item) => (
-            <Typography className="tag-title" key={item}>
-              {`#${item}`}
-            </Typography>
-          ))}
-        </TagsList>
+        {mobile && (
+          <TagsList>
+            {tags.map((item) => (
+              <Typography className="tag-title" key={item}>
+                {`#${item}`}
+              </Typography>
+            ))}
+          </TagsList>
+        )}
       </Header>
 
       <TitleSectionContainer>
@@ -83,11 +113,13 @@ export const FollowerCard: FC<FollowerCardProps> = ({
         ))}
       </CountriesList>
 
-      <TitleSectionContainer>
-        <TitleContainerPattern />
-        <Typography className="title-text">транспорт:</Typography>
-        <Typography className="title-text">левел:</Typography>
-      </TitleSectionContainer>
+      {mobile && (
+        <TitleSectionContainer>
+          <TitleContainerPattern />
+          <Typography className="title-text">транспорт:</Typography>
+          <Typography className="title-text">левел:</Typography>
+        </TitleSectionContainer>
+      )}
 
       <ProfileFooterData>
         <TransportContainer transportTypes={transport}>
@@ -100,16 +132,17 @@ export const FollowerCard: FC<FollowerCardProps> = ({
             </TransportType>
           ))}
         </TransportContainer>
+
         <Badge
           className="user-badge"
           level={level}
           isEmpty
-          minimalistic
-          size={45}
+          minimalistic={mobile}
+          size={60}
         />
       </ProfileFooterData>
 
-      <button className="follower-card-submit-btn">Позвать!</button>
+      {mobile && <button className="follower-card-submit-btn">Позвать!</button>}
     </Container>
   );
 };

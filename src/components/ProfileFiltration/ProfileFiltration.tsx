@@ -18,7 +18,7 @@ import {
 } from "../../modules/Catalog/Catalog";
 import { Checkbox } from "../common/Checkbox";
 import * as S from "./ProfileFiltration.styled";
-import { FOLLOWERS_LIST } from "./constants";
+import { FOLLOWERS_LIST, FOLLOWERS_LIST_TABLET } from "./constants";
 import { Icon } from "../Icon";
 import { useMemo, useState } from "react";
 import type { TransportTypes } from "../FollowerCard/types";
@@ -41,6 +41,18 @@ export const ProfileFiltration = () => {
   const transportWatcher = watch("transport") || [];
 
   const { mobile, tablet } = useGetResolution();
+
+  const followersList = useMemo(() => {
+    if (mobile) {
+      return FOLLOWERS_LIST;
+    }
+
+    if (tablet) {
+      return FOLLOWERS_LIST_TABLET;
+    }
+
+    return [];
+  }, [mobile, tablet]);
 
   const hobbiesList = Object.keys(tablet ? HobbyTablet : Hobby);
   const musicList = Object.keys(Music);
@@ -340,7 +352,7 @@ export const ProfileFiltration = () => {
       </S.FiltersContainer>
 
       <S.FollowerContainer>
-        {FOLLOWERS_LIST.map((item) => (
+        {followersList.map((item) => (
           <FollowerCard key={item.id} {...item} />
         ))}
       </S.FollowerContainer>

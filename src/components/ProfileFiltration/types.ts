@@ -3,7 +3,7 @@ import type { TransportTypes } from "../FollowerCard/types";
 
 export interface FollowerData {
   isLiked: boolean;
-  amountOfLikes: number;
+  amountOfLikes: number | string;
   tags: string[];
   destinations: Country[];
   transport: TransportTypes;

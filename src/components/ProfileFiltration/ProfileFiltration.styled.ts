@@ -626,6 +626,12 @@ export const FollowerContainer = styled("div")`
   gap: 10px;
   padding: 0 25px;
   margin-bottom: 20px;
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    gap: 39px;
+    padding: 0 40px;
+    margin-bottom: 46px;
+  }
 `;
 
 export const ShowMoreCardsButton = styled("button")`
@@ -649,6 +655,19 @@ export const ShowMoreCardsButton = styled("button")`
     height: 18px;
     width: 18px;
     background-image: url("data:image/svg+xml,%3Csvg width='18' height='18' viewBox='0 0 18 18' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Crect y='8.30762' width='18' height='1.38462' rx='0.692308' fill='%231D2E5B' /%3E%3Crect x='8.30774' y='18' width='18' height='1.38462' rx='0.692308' transform='rotate(-90 8.30774 18)' fill='%231D2E5B' /%3E%3C/svg%3E");
+  }
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    gap: 25px;
+    margin-bottom: 51px;
+    font-size: 20px;
+    line-height: 20px;
+
+    &::before {
+      height: 26px;
+      width: 26px;
+      background-image: url("data:image/svg+xml,%3Csvg width='26' height='26' viewBox='0 0 26 26' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Crect y='12' width='26' height='2' rx='1' fill='%231D2E5B'/%3E%3Crect x='12' y='26' width='26' height='2' rx='1' transform='rotate(-90 12 26)' fill='%231D2E5B'/%3E%3C/svg%3E%0A");
+    }
   }
 `;
 
