@@ -18,7 +18,11 @@ import {
 } from "../../modules/Catalog/Catalog";
 import { Checkbox } from "../common/Checkbox";
 import * as S from "./ProfileFiltration.styled";
-import { FOLLOWERS_LIST, FOLLOWERS_LIST_TABLET } from "./constants";
+import {
+  FOLLOWERS_LIST,
+  FOLLOWERS_LIST_TABLET,
+  TABLET_PAGINATION_DATA,
+} from "./constants";
 import { Icon } from "../Icon";
 import { useMemo, useState } from "react";
 import type { TransportTypes } from "../FollowerCard/types";
@@ -31,6 +35,7 @@ import { useGetResolution } from "../../hooks/useGetResolutions";
 import { REGIONS, REGIONS_TRANSLATED } from "../AddPlan/constants";
 
 export const ProfileFiltration = () => {
+  const [page, setPage] = useState(1);
   const { watch, setValue, getValues, control } = useFormContext<FormValues>();
 
   const [isCountryPickerOpen, setCountryPickerOpen] = useState(false);
@@ -53,6 +58,8 @@ export const ProfileFiltration = () => {
 
     return [];
   }, [mobile, tablet]);
+
+  console.log("page", page);
 
   const hobbiesList = Object.keys(tablet ? HobbyTablet : Hobby);
   const musicList = Object.keys(Music);
@@ -360,8 +367,47 @@ export const ProfileFiltration = () => {
       <S.ShowMoreCardsButton>Показать еще</S.ShowMoreCardsButton>
 
       <S.ControlsContainer>
-        <button className="control"></button>
-        <button className="control control-right"></button>
+        {tablet && (
+          <S.PaginationContainer>
+            {TABLET_PAGINATION_DATA.map((item) => (
+              <S.PaginationItem
+                isSelected={item === page}
+                key={item}
+                onClick={() => setPage(item)}
+              >
+                {item}
+              </S.PaginationItem>
+            ))}
+          </S.PaginationContainer>
+        )}
+
+        {tablet && (
+          <S.PaginationControlsContainer>
+            <button
+              className="control"
+              onClick={() =>
+                setPage((state) =>
+                  state === 1 ? TABLET_PAGINATION_DATA.length : state - 1,
+                )
+              }
+            ></button>
+            <button
+              className="control control-right"
+              onClick={() =>
+                setPage((state) =>
+                  state === TABLET_PAGINATION_DATA.length ? 1 : state + 1,
+                )
+              }
+            ></button>
+          </S.PaginationControlsContainer>
+        )}
+
+        {mobile && (
+          <>
+            <button className="control"></button>
+            <button className="control control-right"></button>
+          </>
+        )}
       </S.ControlsContainer>
     </S.Container>
   );

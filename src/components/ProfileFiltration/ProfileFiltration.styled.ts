@@ -17,6 +17,7 @@ export const Container = styled("div")`
 
   @media ${device.tablet} and ${device.maxTablet} {
     padding-top: 50px;
+    padding-bottom: 62px;
 
     & .header-text {
       font-size: 60px;
@@ -671,6 +672,46 @@ export const ShowMoreCardsButton = styled("button")`
   }
 `;
 
+export const PaginationContainer = styled("div")`
+  display: flex;
+  gap: 38px;
+`;
+
+export const PaginationControlsContainer = styled("div")`
+  display: flex;
+  gap: 27px;
+`;
+
+export const PaginationItem = styled(Typography).withConfig({
+  shouldForwardProp: (prop) => prop !== "isSelected",
+})<{
+  isSelected?: boolean;
+}>`
+  position: relative;
+  font-family: var(--font-family);
+  font-weight: 700;
+  font-size: 20px;
+
+  line-height: 20px;
+  text-transform: uppercase;
+  color: var(--basic-blue-light);
+  z-index: 3;
+  cursor: pointer;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: -15px;
+    left: -20px;
+    display: ${({ isSelected }) => (isSelected ? "block" : "none")};
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: var(--basic-yellow);
+    z-index: -1;
+  }
+`;
+
 export const ControlsContainer = styled("div")`
   position: relative;
   display: flex;
@@ -712,5 +753,15 @@ export const ControlsContainer = styled("div")`
 
   & .control-right {
     transform: rotate(180deg);
+  }
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    height: 100px;
+    width: calc(100% - 80px);
+    padding: 40px 35px 40px 48px;
+
+    &::before {
+      display: none;
+    }
   }
 `;

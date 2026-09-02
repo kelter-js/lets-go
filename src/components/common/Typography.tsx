@@ -7,8 +7,13 @@ export const Typography: FC<TypographyProps> = ({
   variant,
   children,
   className,
+  onClick,
 }) => {
   const TextElement = getTextComponent(variant);
 
-  return <TextElement className={className}>{children}</TextElement>;
+  return (
+    <TextElement onClick={onClick} className={className}>
+      {children}
+    </TextElement>
+  );
 };

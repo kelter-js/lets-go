@@ -22,6 +22,7 @@ export interface TypographyProps {
   variant?: TypographyVariants;
   children?: ReactNode;
   className?: string;
+  onClick?: VoidFunction;
 }
 
 export interface FieldsetHeaderProps {

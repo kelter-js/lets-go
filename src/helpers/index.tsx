@@ -6,38 +6,52 @@ export const getTextComponent = (
 ): FC<TypographyElementProps> => {
   switch (variant) {
     case "h1":
-      return ({ children, className }) => (
-        <h1 className={className}>{children}</h1>
+      return ({ children, className, onClick }) => (
+        <h1 onClick={onClick} className={className}>
+          {children}
+        </h1>
       );
 
     case "h2":
-      return ({ children, className }) => (
-        <h2 className={className}>{children}</h2>
+      return ({ children, className, onClick }) => (
+        <h2 onClick={onClick} className={className}>
+          {children}
+        </h2>
       );
 
     case "h3":
-      return ({ children, className }) => (
-        <h3 className={className}>{children}</h3>
+      return ({ children, className, onClick }) => (
+        <h3 onClick={onClick} className={className}>
+          {children}
+        </h3>
       );
 
     case "h4":
-      return ({ children, className }) => (
-        <h4 className={className}>{children}</h4>
+      return ({ children, className, onClick }) => (
+        <h4 onClick={onClick} className={className}>
+          {children}
+        </h4>
       );
 
     case "h5":
-      return ({ children, className }) => (
-        <h5 className={className}>{children}</h5>
+      return ({ children, className, onClick }) => (
+        <h5 onClick={onClick} className={className}>
+          {children}
+        </h5>
       );
 
     case "h6":
-      return ({ children, className }) => (
-        <h6 className={className}>{children}</h6>
+      return ({ children, className, onClick }) => (
+        <h6 onClick={onClick} className={className}>
+          {children}
+        </h6>
       );
 
     default:
-      return ({ children, className }) => (
-        <span className={className}>{children}</span>
+      return ({ children, className, onClick }) => (
+        <span onClick={onClick} className={className}>
+          {children}
+        </span>
       );
   }
 };
