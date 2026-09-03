@@ -36,6 +36,12 @@ export const Container = styled("div")`
     }
   }
 
+  @media ${device.desktop} {
+    background-color: var(--brand-main-color-desktop);
+    margin: 0px;
+    padding: 0 60px;
+  }
+
   @media ${device.tablet} and ${device.maxTablet} {
     height: 1695px;
     background-color: var(--main-color);
@@ -191,12 +197,15 @@ export const Guide = styled("div")`
   position: relative;
   z-index: 5;
   background-color: var(--sub-brand-color);
-  width: 100%;
+  width: 100vw;
+  left: -40px;
   height: 632px;
   border-bottom-left-radius: 20px;
   border-bottom-right-radius: 20px;
 
   @media ${device.tablet} and ${device.maxTablet} {
+    left: unset;
+    width: 100%;
     background-color: unset;
   }
 `;

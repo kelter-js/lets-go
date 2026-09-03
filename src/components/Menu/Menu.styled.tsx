@@ -67,6 +67,11 @@ export const NavContainer = styled("nav")`
   padding: 0 25px;
   padding-bottom: 41px;
 
+  & a {
+    text-decoration: none;
+    color: inherit;
+  }
+
   & ul {
     margin: 0;
     margin-bottom: 51px;

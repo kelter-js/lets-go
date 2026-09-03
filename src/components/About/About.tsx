@@ -150,7 +150,7 @@ export const About = () => {
           ))}
         </S.StepsContainer>
 
-        <S.ServiceDetails>
+        <S.ServiceDetails id="about-service">
           <Typography className="promo-title">О сервисе</Typography>
           <Typography className="promo-description">
             Любое путешествие веселее с попутчиками, которые на одной волне с

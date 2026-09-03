@@ -1,9 +1,98 @@
 import styled from "styled-components";
 import { device } from "../../helpers";
 
+export const DesktopPattern = styled("div").withConfig({
+  shouldForwardProp: (prop) => prop !== "isScrolledViewPort",
+})<{ isScrolledViewPort: boolean }>`
+  position: relative;
+  top: ${(props) => (props.isScrolledViewPort ? "0px" : "27px")};
+
+  background-color: ${(props) =>
+    props.isScrolledViewPort ? "var(--sub-brand-color)" : "var(--white)"};
+  height: 2px;
+  width: 60px;
+  margin-right: 45px;
+`;
+
+export const IconContainer = styled("div").withConfig({
+  shouldForwardProp: (prop) => prop !== "backgroundColor",
+})<{ backgroundColor?: string }>`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 50px;
+  width: 50px;
+  border-radius: 50%;
+  background-color: ${({ backgroundColor }) => backgroundColor};
+
+  & .phone-icon,
+  & .email-icon {
+    color: var(--basic-blue);
+  }
+`;
+
+export const SocialContainer = styled("div")`
+  display: flex;
+  width: 288px;
+  margin-left: auto;
+
+  & .authorization-btn {
+    width: 100%;
+    max-width: 188px;
+    border-radius: 25px;
+    font-family: var(--font-family);
+    font-weight: 700;
+    font-size: 20px;
+
+    line-height: 20px;
+    text-align: center;
+    text-transform: uppercase;
+    color: var(--basic-blue);
+  }
+`;
+
+export const MenuList = styled("div").withConfig({
+  shouldForwardProp: (prop) => prop !== "isScrolledViewPort",
+})<{ isScrolledViewPort: boolean }>`
+  & ul {
+    display: flex;
+    align-items: center;
+    gap: 34px;
+    flex-direction: row;
+    height: 52px;
+    min-width: 400px;
+
+    margin: 0;
+    margin-right: auto;
+    padding: 0;
+    list-style: none;
+  }
+
+  & a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  & li {
+    text-transform: capitalize;
+    font-family: var(--font-family);
+    font-weight: 500;
+    font-size: 20px;
+
+    line-height: 20px;
+    text-transform: uppercase;
+    color: ${({ isScrolledViewPort }) =>
+      isScrolledViewPort ? "var(--sub-brand-color)" : "var(--white)"};
+    cursor: pointer;
+  }
+`;
+
 export const HeaderContainer = styled("div").withConfig({
-  shouldForwardProp: (prop) => prop !== "isOpen" && prop !== "backgroundColor",
-})<{ isOpen: boolean; backgroundColor?: string }>`
+  shouldForwardProp: (prop) =>
+    prop !== "isOpen" &&
+    prop !== "backgroundColor" &&
+    prop !== "isScrolledViewPort",
+})<{ isOpen: boolean; isScrolledViewPort: boolean; backgroundColor?: string }>`
   position: ${(props) => (props.isOpen ? "absolute" : "relative")};
   display: flex;
   align-items: flex-start;
@@ -23,6 +112,23 @@ export const HeaderContainer = styled("div").withConfig({
     top: 23px;
     left: 26px;
     z-index: 100;
+  }
+
+  @media ${device.desktop} {
+    position: ${(props) => (props.isScrolledViewPort ? "fixed" : "static")};
+    align-items: ${(props) =>
+      props.isScrolledViewPort ? "center" : "flex-start"};
+    background-color: ${(props) =>
+      props.isScrolledViewPort ? "var(--white)" : "var(--brand-color)"};
+    padding: 0 60px;
+    height: ${(props) => (props.isScrolledViewPort ? "90px" : "auto")};
+    padding-top: ${(props) => (props.isScrolledViewPort ? "17px" : "46px")};
+    padding-bottom: ${(props) => (props.isScrolledViewPort ? "13px" : "0px")};
+
+    & .main-logo {
+      position: static;
+      margin-right: 40px;
+    }
   }
 
   @media ${device.tablet} and ${device.maxTablet} {
