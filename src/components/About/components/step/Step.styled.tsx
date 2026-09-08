@@ -76,4 +76,29 @@ export const StepContainer = styled("div").withConfig({
       line-height: 30px;
     }
   }
+
+  @media ${device.desktop} {
+    top: 0px;
+    left: ${(props) =>
+      props.number === 1 ? "0px" : (props.number - 1) * -30 + "px"};
+    height: 107px;
+    min-width: ${({ number }) =>
+      number === 1 ? "345px" : number === 4 ? "315px" : "375px"};
+    margin: 0px;
+    padding: 29px 64px 30px 34px;
+
+    & .step-text {
+      width: 191px;
+      font-size: 24px;
+
+      line-height: 24px;
+      color: var(--basic-blue);
+    }
+
+    & .step-number {
+      font-size: 24px;
+
+      line-height: 24px;
+    }
+  }
 `;

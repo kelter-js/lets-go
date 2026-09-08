@@ -15,6 +15,13 @@ export const StaticBackground = styled("img")`
     left: -40px;
     width: 100vw;
   }
+
+  @media ${device.desktop} {
+    position: absolute;
+    top: -98px;
+    left: 0px;
+    z-index: 0;
+  }
 `;
 
 export const Container = styled("div")`
@@ -34,12 +41,26 @@ export const Container = styled("div")`
       margin-left: auto;
       margin-right: 71px;
     }
+
+    @media ${device.desktop} {
+      position: absolute;
+      top: 12px;
+      right: 28.2%;
+      margin: 0px;
+      z-index: 8;
+    }
   }
 
   @media ${device.desktop} {
-    background-color: var(--brand-main-color-desktop);
+    position: relative;
+    background-color: var(--sub-brand-color);
     margin: 0px;
     padding: 0 60px;
+    padding-top: 11px;
+    z-index: 20;
+
+    border-bottom-left-radius: 35px;
+    border-bottom-right-radius: 35px;
   }
 
   @media ${device.tablet} and ${device.maxTablet} {
@@ -84,6 +105,16 @@ export const Container = styled("div")`
       line-height: 70px;
       text-align: center;
     }
+
+    @media ${device.desktop} {
+      display: block;
+      width: 418px;
+      margin-top: 99px;
+      margin-left: 67px;
+      font-size: 60px;
+      line-height: 70px;
+      text-align: start;
+    }
   }
 `;
 
@@ -103,6 +134,17 @@ export const Promo = styled("div")`
     width: calc(100% - 72px);
     background-color: unset;
     padding: 0;
+  }
+
+  @media ${device.desktop} {
+    position: absolute;
+    top: 122px;
+    left: unset;
+    right: 83px;
+    width: 264px;
+    padding: 0px;
+
+    background-color: unset;
   }
 `;
 
@@ -191,6 +233,21 @@ export const AboutText = styled("div")`
       line-height: 25px;
     }
   }
+
+  @media ${device.desktop} {
+    gap: 45px;
+    width: 264px;
+
+    & .annotation {
+      font-size: 28px;
+      line-height: 32px;
+    }
+
+    & .author {
+      font-size: 21px;
+      line-height: 24px;
+    }
+  }
 `;
 
 export const Guide = styled("div")`
@@ -208,6 +265,12 @@ export const Guide = styled("div")`
     width: 100%;
     background-color: unset;
   }
+
+  @media ${device.desktop} {
+    height: 620px;
+    position: static;
+    background-color: unset;
+  }
 `;
 
 export const StepsContainer = styled("div")`
@@ -222,6 +285,14 @@ export const StepsContainer = styled("div")`
     top: 0px;
     display: grid;
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media ${device.desktop} {
+    top: 421px;
+    left: 60px;
+    width: calc(100% - 120px);
+    flex-direction: row;
+    z-index: 10;
   }
 `;
 
@@ -364,6 +435,25 @@ export const ServiceDetails = styled("div")`
       font-size: 21px;
 
       line-height: 25px;
+    }
+  }
+
+  @media ${device.desktop} {
+    position: relative;
+    top: unset;
+    left: unset;
+    height: auto;
+    margin-left: 70px;
+    margin-top: 463px;
+    margin-right: 0px;
+    padding-top: 0px;
+
+    &::before {
+      top:-62px;
+      left: -70px;
+      height: 212px;
+      width: 212px;
+      border-radius: 20px;
     }
   }
 `;

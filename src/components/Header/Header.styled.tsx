@@ -115,7 +115,7 @@ export const HeaderContainer = styled("div").withConfig({
   }
 
   @media ${device.desktop} {
-    position: ${(props) => (props.isScrolledViewPort ? "fixed" : "static")};
+    position: ${(props) => (props.isScrolledViewPort ? "fixed" : "relative")};
     align-items: ${(props) =>
       props.isScrolledViewPort ? "center" : "flex-start"};
     background-color: ${(props) =>
@@ -124,6 +124,7 @@ export const HeaderContainer = styled("div").withConfig({
     height: ${(props) => (props.isScrolledViewPort ? "90px" : "auto")};
     padding-top: ${(props) => (props.isScrolledViewPort ? "17px" : "46px")};
     padding-bottom: ${(props) => (props.isScrolledViewPort ? "13px" : "0px")};
+    z-index: 22;
 
     & .main-logo {
       position: static;

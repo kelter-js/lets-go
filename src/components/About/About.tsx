@@ -66,7 +66,7 @@ const STEPS_TABLET = [
 ];
 
 export const About = () => {
-  const { tablet } = useGetResolution();
+  const { tablet, desktop } = useGetResolution();
 
   const getBackgroundSource = () => {
     if (tablet) {
@@ -132,7 +132,8 @@ export const About = () => {
             «Лучшее приложение, что я видел в жизни!»
           </Typography>
           <Typography className="author">
-            Мурат Эльтазин главный редактор газеты «гаджетлайф»
+            Мурат Эльтазин{desktop && <br />} главный редактор газеты
+            «гаджетлайф»
           </Typography>
         </S.AboutText>
       </S.Promo>
