@@ -267,7 +267,7 @@ export const Guide = styled("div")`
   }
 
   @media ${device.desktop} {
-    height: 620px;
+    height: 584px;
     position: static;
     background-color: unset;
   }
@@ -454,6 +454,65 @@ export const ServiceDetails = styled("div")`
       height: 212px;
       width: 212px;
       border-radius: 20px;
+    }
+
+     & .promo-title {
+      font-size: 45px;
+      line-height: 45px;
+      margin-bottom: 57px;
+    }
+
+    & .promo-description {
+      width: 619px;
+      margin-top: 0px;
+      margin-bottom: 38px;
+      font-size: 28px;
+      line-height: 34px;
+    }
+
+    & .promo-annotation {
+      width: 425px;
+      margin-top: 0px;
+      margin-bottom: 85px;
+      font-size: 21px;
+      line-height: 24px;
+    }
+
+    & .sub-promo {
+      height: 630px;
+      width: 665px;
+      left: auto;
+      top: unset;
+      bottom: -129px;
+      right: 60px;
+    }
+
+    & .service-details-btn {
+      position: relative;
+      width: 274px;
+      height: 80px;
+      font-weight: 700;
+      font-size: 24px;
+      padding-left: 33px;
+
+      line-height: : 24px;
+      color: var(--basic-blue-light);
+      border-radius: 20px;
+      text-transform: initial;
+      text-align: start;
+
+      &::before {
+        content: '';
+        position: absolute;
+        top: 33px;
+        right: 36px;
+        display: block;
+        width: 14px;
+        height: 14px;
+        background-image: url("data:image/svg+xml,%3Csvg width='11' height='13' viewBox='0 0 11 13' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M10.1328 6.06213L-4.95911e-05 12.1243V-4.3869e-05L10.1328 6.06213Z' fill='%231D2E5B'/%3E%3C/svg%3E%0A");
+        background-repeat: no-repeat;
+        background-position: center;
+      }
     }
   }
 `;

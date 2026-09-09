@@ -37,6 +37,11 @@ export const Container = styled("div")`
       z-index: -1;
     }
   }
+
+  @media ${device.desktop} {
+    top: 0px;
+    padding: 161px 200px 138px 130px;
+  }
 `;
 
 export const Label = styled("div")`
