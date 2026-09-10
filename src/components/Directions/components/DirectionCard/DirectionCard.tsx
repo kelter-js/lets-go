@@ -28,7 +28,7 @@ export const DirectionCard: FC<DirectionCardProps> = ({
           {countryDescription}
         </Typography>
 
-        <AdaptiveWrapper isTablet>
+        <AdaptiveWrapper isTablet isDesktop>
           <ViewsCounter>
             <img src="/icons/user.svg" />
             <Typography className="counter">{views}</Typography>

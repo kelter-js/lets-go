@@ -23,6 +23,18 @@ export const CardContainer = styled("div")`
       width: 320px;
     }
   }
+
+  @media ${device.desktop} {
+    display: flex;
+    justify-content: space-between;
+    height: 140px;
+    width: 559px;
+
+    & img {
+      order: 2;
+      width: 295px;
+    }
+  }
 `;
 
 export const CardInfo = styled("div")`
@@ -59,6 +71,24 @@ export const CardInfo = styled("div")`
       top: 17px;
       left: unset;
       right: 170px;
+      width: 70px;
+      height: 47px;
+    }
+  }
+
+  @media ${device.desktop} {
+    position: static;
+    height: 140px;
+    border-radius: 0px;
+    border-top-left-radius: 20px;
+    border-bottom-left-radius: 20px;
+    padding: 24px 24px 23px 29px;
+
+    & .flag-direction {
+      position: absolute;
+      top: 17px;
+      left: unset;
+      right: 150px;
       width: 70px;
       height: 47px;
     }
@@ -102,6 +132,23 @@ export const TitleContainer = styled("div")`
       line-height: 20px;
     }
   }
+
+  @media ${device.desktop} {
+    gap: 0px;
+    & .direction-title {
+      font-size: 24px;
+
+      line-height: 24px;
+      margin-bottom: 5px;
+    }
+
+    & .direction-description {
+      font-size: 20px;
+
+      line-height: 20px;
+      margin-bottom: 20px;
+    }
+  }
 `;
 
 export const ViewsCounter = styled("div")`
@@ -139,6 +186,24 @@ export const ViewsCounter = styled("div")`
 
     & img {
       order: 1;
+    }
+  }
+
+  @media ${device.desktop} {
+    gap: 11px;
+    justify-content: flex-end;
+
+    flex-direction: row-reverse;
+
+    & .counter {
+      font-size: 20px;
+      line-height: 20px;
+    }
+
+    & img {
+      order: 1;
+      width: 18px;
+      height: 20px;
     }
   }
 `;

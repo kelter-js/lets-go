@@ -8,15 +8,15 @@ import { useGetResolution } from "../../hooks/useGetResolutions";
 import { useMemo } from "react";
 
 export const Directions = () => {
-  const { tablet } = useGetResolution();
+  const { tablet, desktop } = useGetResolution();
 
   const directionsList = useMemo(() => {
-    if (tablet) {
+    if (tablet || desktop) {
       return DIRECTIONS_LIST_TABLET;
     }
 
     return DIRECTIONS_LIST;
-  }, [tablet]);
+  }, [tablet, desktop]);
 
   return (
     <Container>
@@ -24,10 +24,19 @@ export const Directions = () => {
         <Typography className="directions-title">Направления</Typography>
 
         <Typography className="directions-text">
-          Мы не продаем туры{tablet && <br />} и ничего не рекламируем.
+          Мы не продаем туры{(tablet || desktop) && <br />} и ничего не
+          рекламируем.
           {tablet && <br />} Люди сами пишут о странах, куда хотели бы
-          отправиться{tablet && <br />} и чем можно там заняться.
+          отправиться{(tablet || desktop) && <br />} и чем можно там заняться.
         </Typography>
+
+        <AdaptiveWrapper isDesktop>
+          <ButtonExpand>
+            <Typography className="expand-btn-directions">
+              Показать все
+            </Typography>
+          </ButtonExpand>
+        </AdaptiveWrapper>
       </Label>
 
       <CardsContainer>
@@ -36,16 +45,20 @@ export const Directions = () => {
         ))}
       </CardsContainer>
 
-      <AdaptiveWrapper isTablet>
+      <AdaptiveWrapper isTablet isDesktop>
         <img
           src="/image/direction-static.png"
           className="static-bg-directions"
         />
       </AdaptiveWrapper>
 
-      <ButtonExpand>
-        <Typography className="expand-btn-directions">Показать все</Typography>
-      </ButtonExpand>
+      <AdaptiveWrapper isTablet isMobile>
+        <ButtonExpand>
+          <Typography className="expand-btn-directions">
+            Показать все
+          </Typography>
+        </ButtonExpand>
+      </AdaptiveWrapper>
     </Container>
   );
 };

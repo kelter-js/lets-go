@@ -348,6 +348,20 @@ export const ButtonExpand = styled("button")`
       right: 35px;
     }
   }
+
+  @media ${device.desktop} {
+    height: 80px;
+    width: 275px;
+    padding-left: 33px;
+    border-radius: 20px;
+    font-size: 24px;
+    line-height: 24px;
+
+    &::before {
+      top: 33px;
+      right: 35px;
+    }
+  }
 `;
 
 export const Badge = styled("div")<{
