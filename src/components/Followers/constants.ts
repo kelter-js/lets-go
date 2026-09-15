@@ -12,6 +12,7 @@ export const DEFAULT_FOLLOWERS_LIST: FollowerCardProps[] = [
     name: "Таня Фирсова",
     tags: ["#ЗОЖ", "#ПП", "#Фитнес", "#пляж", "#авокадо", "#смузи"],
     transportTypes: { Air: true, Bus: false, Run: false, Bicycle: false },
+    isOnline: false,
   },
   {
     level: 80,
@@ -20,5 +21,6 @@ export const DEFAULT_FOLLOWERS_LIST: FollowerCardProps[] = [
     name: "Петя Демин",
     tags: ["#бургер", "#бар", "#футбол", "#концерт", "#крафт"],
     transportTypes: { Air: true, Bus: true, Run: true, Bicycle: false },
+    isOnline: true,
   },
 ];

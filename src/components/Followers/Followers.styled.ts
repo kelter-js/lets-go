@@ -100,6 +100,40 @@ export const Container = styled("div")`
       width: 143px;
     }
   }
+
+  @media ${device.desktop} {
+    top: -31px;
+    display: flex;
+    justify-content: space-between;
+    height: 748px;
+    padding: 130px 60px 134px 129px;
+
+    &::after {
+      position: absolute;
+      top: 70px;
+      left: 60px;
+      height: 212px;
+      width: 212px;
+      border-radius: 30px;
+    }
+
+    & .placeholder-2 {
+      top: 386px;
+      left: 190px;
+
+      height: 285px;
+      width: 285px;
+    }
+
+    & .placeholder-1 {
+      top: 134px;
+      right: unset;
+      left: 38%;
+
+      height: 143px;
+      width: 143px;
+    }
+  }
 `;
 
 export const FollowersContainer = styled("div")`
@@ -113,5 +147,32 @@ export const FollowersContainer = styled("div")`
     gap: 50px;
     justify-content: center;
     margin-bottom: 81px;
+  }
+
+  @media ${device.desktop} {
+    flex-direction: row;
+    gap: 60px;
+    height: 483px;
+    margin-bottom: 0px;
+  }
+`;
+
+export const DescriptionContainer = styled("div")`
+  @media ${device.desktop} {
+    display: flex;
+    flex-direction: column;
+    gap: 85px;
+
+    & > button {
+      z-index: 9;
+    }
+
+    & .expand-btn-followers {
+      font-weight: 700;
+      font-size: 24px;
+
+      line-height: 24px;
+      color: var(--basic-blue-light);
+    }
   }
 `;

@@ -13,6 +13,7 @@ export const FollowerCard: FC<FollowerCardProps> = ({
   name,
   tags,
   transportTypes,
+  isOnline,
 }) => (
   <S.Container>
     <Badge className="user-badge" level={level} />
@@ -26,17 +27,17 @@ export const FollowerCard: FC<FollowerCardProps> = ({
         ))}
       </S.FlagsContainer>
 
-      <S.Status status="offline">
+      <S.Status status={isOnline ? "online" : "offline"}>
         <Typography className="follower-name">{name}</Typography>
       </S.Status>
 
       <Typography className="tags">{tags.join(" ")}</Typography>
 
       <S.TransportsContainer transportTypes={transportTypes}>
-        <Icon iconName="/icons/air.svg" className="air" />
-        <Icon iconName="/icons/bus.svg" className="bus" />
-        <Icon iconName="/icons/bicycle.svg" className="bicycle" />
-        <Icon iconName="/icons/run.svg" className="run" />
+        <Icon iconName="/icons/air.svg" className="Air" />
+        <Icon iconName="/icons/bus.svg" className="Bus" />
+        <Icon iconName="/icons/bicycle.svg" className="Bicycle" />
+        <Icon iconName="/icons/run.svg" className="Run" />
       </S.TransportsContainer>
     </S.DescriptionBlock>
   </S.Container>

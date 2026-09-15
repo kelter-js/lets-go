@@ -4,6 +4,7 @@ export interface FollowerCardProps {
   avatar: string;
   flags: string[];
   tags: string[];
+  isOnline: boolean;
   transportTypes: TransportTypes;
 }
 

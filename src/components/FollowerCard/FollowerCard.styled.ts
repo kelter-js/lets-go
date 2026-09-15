@@ -43,6 +43,21 @@ export const Container = styled("div")`
       line-height: 23px;
     }
   }
+
+  @media ${device.desktop} {
+    height: 483px;
+    width: 285px;
+
+    & > img {
+      width: 100%;
+    }
+
+    & .tags {
+      font-size: 20px;
+      line-height: 23px;
+      margin-bottom: 24px;
+    }
+  }
 `;
 
 export const TransportsContainer = styled("div").withConfig({
@@ -82,6 +97,10 @@ export const DescriptionBlock = styled("div")`
   background: var(--white);
 
   @media ${device.tablet} and ${device.maxTablet} {
+    padding: 31px 31px 27px 31px;
+  }
+
+  @media ${device.desktop} {
     padding: 31px 31px 27px 31px;
   }
 `;
@@ -130,5 +149,36 @@ export const Status = styled("div").withConfig({
     margin-left: 20px;
     margin-bottom: 23px;
     padding-left: 22px;
+  }
+
+  @media ${device.desktop} {
+    display: flex;
+    justify-content: center;
+    margin-left: 0px;
+    margin-bottom: 23px;
+    padding-left: 14px;
+
+    &::before {
+      display: none;
+    }
+
+    & .follower-name {
+      position: relative;
+
+      &::before {
+        content: "";
+        display: block;
+        position: absolute;
+        top: 7.5px;
+        left: -14px;
+        border-radius: 50%;
+        width: 6px;
+        height: 6px;
+        background-color: ${({ status }) =>
+          status === "online"
+            ? "var(--status-online)"
+            : "var(--status-offline)"};
+      }
+    }
   }
 `;

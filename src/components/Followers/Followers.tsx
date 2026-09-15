@@ -7,11 +7,21 @@ import { DEFAULT_FOLLOWERS_LIST } from "./constants";
 import * as S from "./Followers.styled";
 
 export const Followers = () => {
-  const { mobile } = useGetResolution();
+  const { mobile, desktop } = useGetResolution();
 
   return (
     <S.Container>
-      <Title />
+      <S.DescriptionContainer>
+        <Title />
+
+        {desktop && (
+          <ButtonExpand>
+            <Typography className="expand-btn-followers">
+              Показать все
+            </Typography>
+          </ButtonExpand>
+        )}
+      </S.DescriptionContainer>
 
       <img className="placeholder-1" src="/image/follower-placeholder-1.jpg" />
       <img
@@ -29,9 +39,11 @@ export const Followers = () => {
         ))}
       </S.FollowersContainer>
 
-      <ButtonExpand>
-        <Typography className="expand-btn-followers">Показать все</Typography>
-      </ButtonExpand>
+      {!desktop && (
+        <ButtonExpand>
+          <Typography className="expand-btn-followers">Показать все</Typography>
+        </ButtonExpand>
+      )}
     </S.Container>
   );
 };
