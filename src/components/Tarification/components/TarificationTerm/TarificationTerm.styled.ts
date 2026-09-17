@@ -44,6 +44,21 @@ export const Term = styled("div").withConfig({
       left: 92px;
     }
   }
+
+  @media ${device.desktop} {
+    height: 68px;
+    padding-bottom: 0px;
+
+    &::before {
+      left: 92px;
+      width: calc(100% - 92px);
+    }
+
+    &::after {
+      left: 92px;
+      width: calc(100% - 92px);
+    }
+  }
 `;
 
 export const Counter = styled("div").withConfig({
@@ -66,6 +81,17 @@ export const Counter = styled("div").withConfig({
   color: var(--white);
 
   @media ${device.tablet} and ${device.maxTablet} {
+    margin-top: 0px;
+    flex-shrink: 0;
+    width: 68px;
+    height: 68px;
+  }
+
+  @media ${device.desktop} {
+    position: absolute;
+    top: 0px;
+    left: 0px;
+
     margin-top: 0px;
     flex-shrink: 0;
     width: 68px;
@@ -94,6 +120,19 @@ export const DescriptionContainer = styled("div")`
     justify-content: space-between;
     align-items: center;
     margin-top: 0px;
+
+    & .term-text {
+      font-size: 28px;
+      line-height: 28px;
+    }
+  }
+
+  @media ${device.desktop} {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 0px;
+    padding-left: 92px;
 
     & .term-text {
       font-size: 28px;

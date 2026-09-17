@@ -10,7 +10,7 @@ import { TARIFFICATION_TERMS_LIST } from "./constants";
 import { useGetResolution } from "../../hooks/useGetResolutions";
 
 export const Tarification = () => {
-  const { mobile } = useGetResolution();
+  const { mobile, tablet, desktop } = useGetResolution();
 
   return (
     <Container>
@@ -28,12 +28,14 @@ export const Tarification = () => {
           />
         ))}
 
-        {!mobile && <Icon iconName="/icons/rates.svg" className="rates" />}
+        {tablet && <Icon iconName="/icons/rates.svg" className="rates" />}
       </TarificationTermsContainer>
+
+      {desktop && <Icon iconName="/icons/rates.svg" className="rates" />}
 
       <button className="show-tariffs-btn">
         {!mobile && (
-          <Icon iconName="/icons/busines_rates.svg" className="rates" />
+          <Icon iconName="/icons/busines_rates.svg" className="busines-rates" />
         )}
 
         <Typography className="show-tariffs">

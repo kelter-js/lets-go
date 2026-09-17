@@ -42,6 +42,48 @@ export const Container = styled("div")`
       align-items: center;
     }
   }
+
+  @media ${device.desktop} {
+    top: -62px;
+    padding: 138px 184px 165px 70px;
+    height: 734px;
+    background-color: var(--second-main-color);
+
+    & .show-tariffs-btn {
+      position: relative;
+      display: flex;
+      gap: 21px;
+      align-items: center;
+      height: 68px;
+      margin-top: 30px;
+    }
+
+    & .show-tariffs {
+      font-size: 20px;
+      line-height: 20px;
+    }
+
+    & .rates {
+      position: absolute;
+      top: 267px;
+      right: 133px;
+      bottom: unset;
+      width: 198px;
+      height: 198px;
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 215px;
+      right: 244px;
+      display: block;
+      height: 300px;
+      width: 446px;
+      border-radius: 20px;
+      background-color: var(--special-light-grey);
+    }
+  }
 `;
 
 export const ProfileData = styled("div")`
@@ -61,6 +103,15 @@ export const ProfileData = styled("div")`
 
   @media ${device.tablet} and ${device.maxTablet} {
     margin-bottom: 71px;
+
+    & .profile-data {
+      font-size: 45px;
+      line-height: 45px;
+    }
+  }
+
+  @media ${device.desktop} {
+    margin-bottom: 83px;
 
     & .profile-data {
       font-size: 45px;
@@ -100,5 +151,11 @@ export const TarificationTermsContainer = styled("div")`
       width: 100px;
       height: 100px;
     }
+  }
+
+  @media ${device.desktop} {
+    gap: 0px;
+    width: 76.4%;
+    margin-bottom: 0px;
   }
 `;
