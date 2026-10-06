@@ -159,3 +159,78 @@ export const TarificationTermsContainer = styled("div")`
     margin-bottom: 0px;
   }
 `;
+
+export const ModalContainer = styled("div")`
+  position: absolute;
+  top: 129px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  height: 526px;
+  width: 750px;
+  padding-top: 54px;
+  background-color: var(--white);
+  box-shadow: 0 4px 22px 0 rgba(29, 46, 91, 0.18);
+  border-radius: 30px;
+  transform: translate(-50%, 0);
+  z-index: 9999999;
+
+  & .modal-title {
+    margin-bottom: 46px;
+    font-family: "Blogger Sans", sans-serif;
+    font-weight: 700;
+    font-size: 45px;
+
+    line-height: 45px;
+    color: var(--special-orange);
+  }
+
+  & .close-modal-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 108px;
+    width: 100%;
+    background-color: var(--modal-button);
+    border-bottom-left-radius: 30px;
+    border-bottom-right-radius: 30px;
+
+    & > span {
+      font-family: "Blogger Sans", sans-serif;
+      font-weight: 700;
+      font-size: 24px;
+
+      line-height: 26px;
+      color: var(--basic-blue-light);
+    }
+  }
+`;
+
+export const ServiceListContainer = styled("div")`
+  display: flex;
+  flex-direction: column;
+  width: 630px;
+  margin-bottom: 53px;
+`;
+
+export const ServiceItem = styled("div").withConfig({
+  shouldForwardProp: (prop) => prop !== "isLast",
+})<{ isLast?: boolean }>`
+  display: flex;
+  justify-content: space-between;
+  padding-top: 12px;
+  padding-bottom: 15px;
+  border-bottom: ${({ isLast }) =>
+    isLast ? "1px solid rgba(0, 0, 0, 0.05)" : "none"};
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+
+  & .modal-point-description {
+    font-family: "Blogger Sans", sans-serif;
+    font-weight: 300;
+    font-size: 22px;
+
+    line-height: 28px;
+    color: var(--special-grey);
+  }
+`;

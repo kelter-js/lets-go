@@ -20,3 +20,22 @@ export const TARIFFICATION_TERMS_LIST: Omit<
     color: "var(--basic-yellow)",
   },
 ];
+
+export const SERVICES = [
+  {
+    title: "Реклама у блоггера",
+    price: "300 000 руб./пост",
+  },
+  {
+    title: "Накрутка подписчиков",
+    price: "от 1 руб./шт.",
+  },
+  {
+    title: "Лайки от ботов",
+    price: "от 20 коп./лайк",
+  },
+  {
+    title: "Ваш продакт-плейсмент",
+    price: "Индивидуально",
+  },
+];

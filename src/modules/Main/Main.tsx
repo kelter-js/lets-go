@@ -15,6 +15,7 @@ import { usePreventScroll } from "../../hooks/usePreventScroll";
 export const Main = () => {
   const { isMenuOpen } = useApp();
   usePreventScroll(isMenuOpen);
+  alert("модалку для тарифов");
 
   return (
     <MainContainer isMenuOpen={isMenuOpen}>
