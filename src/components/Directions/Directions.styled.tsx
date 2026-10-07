@@ -42,6 +42,7 @@ export const Container = styled("div")`
     position: relative;
     top: -32px;
     height: auto;
+    width: 100%;
     flex-direction: row-reverse;
     justify-content: space-between;
     padding: 161px 200px 138px 130px;

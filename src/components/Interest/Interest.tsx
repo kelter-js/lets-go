@@ -8,7 +8,7 @@ import { useGetResolution } from "../../hooks/useGetResolutions";
 export const Interest = () => {
   const methods = useForm<{ email: string }>({ defaultValues: { email: "" } });
   const { control } = methods;
-  const { mobile } = useGetResolution();
+  const { mobile, desktop } = useGetResolution();
 
   return (
     <S.Container>
@@ -31,7 +31,11 @@ export const Interest = () => {
             <input type="text" {...field} placeholder="E-mail" />
           )}
         />
-        <ButtonExpand className="interest-send" />
+        <ButtonExpand className="interest-send">
+          {desktop && (
+            <Typography className="registration-btn">Регистрация</Typography>
+          )}
+        </ButtonExpand>
       </S.InputContainer>
 
       <Typography className="interest-help">

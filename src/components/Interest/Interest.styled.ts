@@ -82,6 +82,43 @@ export const Container = styled("div")`
       line-height: 30px;
     }
   }
+
+  @media ${device.desktop} {
+    top: -93px;
+    height: 762px;
+    padding: 140px 133px 103px 133px;
+
+    & .interest-title {
+      margin-bottom: 57px;
+      font-family: "Blogger Sans", sans-serif;
+      font-weight: 700;
+      font-size: 45px;
+
+      line-height: 45px;
+      color: var(--special-orange);
+    }
+
+    & .interest-description {
+      margin-bottom: 60px;
+      font-family: "Blogger Sans", sans-serif;
+      font-weight: 300;
+      font-size: 28px;
+
+      line-height: 31px;
+      text-align: center;
+    }
+
+    & .interest-help {
+      margin-bottom: 43px;
+      font-family: "Blogger Sans", sans-serif;
+      font-weight: 300;
+      font-size: 28px;
+
+      line-height: 30px;
+      letter-spacing: 0.01em;
+      text-align: center;
+    }
+  }
 `;
 
 export const InputContainer = styled("div")`
@@ -151,6 +188,38 @@ export const InputContainer = styled("div")`
       line-height: 24px;
     }
   }
+
+  @media ${device.desktop} {
+    margin-bottom: 70px;
+
+    & input {
+      width: 72.5%;
+      border: none;
+      height: 80px;
+      border-top-left-radius: 20px;
+      border-bottom-left-radius: 20px;
+    }
+
+    & .interest-send {
+      border-radius: 0px;
+      border-top-right-radius: 10px;
+      border-bottom-right-radius: 10px;
+      position: absolute;
+      top: 0;
+      left: unset;
+      right: 0px;
+      width: 330px;
+    }
+
+    & .registration-btn {
+      font-family: "Blogger Sans", sans-serif;
+      font-weight: 700;
+      font-size: 24px;
+
+      line-height: 24px;
+      color: var(--basic-blue-light);
+    }
+  }
 `;
 
 export const ContactsContainer = styled("div")`
@@ -160,6 +229,13 @@ export const ContactsContainer = styled("div")`
 
   @media ${device.tablet} and ${device.maxTablet} {
     margin-left: 50px;
+  }
+
+  @media ${device.desktop} {
+    flex-direction: row;
+    gap: 110px;
+    justify-content: center;
+    margin-bottom: 0px;
   }
 `;
 
@@ -185,6 +261,14 @@ export const ContactItem = styled("div")`
       line-height: 28px;
     }
   }
+
+  @media ${device.desktop} {
+    & .contact-info {
+      font-size: 28px;
+
+      line-height: 28px;
+    }
+  }
 `;
 
 export const IconContainer = styled("div")`
@@ -203,6 +287,16 @@ export const IconContainer = styled("div")`
     & > img {
       width: 27px;
       height: 23px;
+    }
+  }
+
+  @media ${device.desktop} {
+    height: 90px;
+    width: 90px;
+
+    & > img {
+      width: 36.5px;
+      height: 30px;
     }
   }
 `;

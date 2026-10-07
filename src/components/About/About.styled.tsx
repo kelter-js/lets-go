@@ -20,6 +20,7 @@ export const StaticBackground = styled("img")`
     position: absolute;
     top: -98px;
     left: 0px;
+    width: 100%;
     z-index: 0;
   }
 `;
@@ -268,6 +269,7 @@ export const Guide = styled("div")`
 
   @media ${device.desktop} {
     height: 584px;
+    width: 100%;
     position: static;
     background-color: unset;
   }
