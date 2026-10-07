@@ -45,6 +45,27 @@ export const Container = styled("div")`
       line-height: 24px;
     }
   }
+
+  @media ${device.desktop} {
+    top: -122px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    height: 230px;
+    padding: 84px 135px 56px 283px;
+
+    & .route-continue-btn {
+      width: 324px;
+      font-size: 24px;
+
+      line-height: 24px;
+    }
+
+    & .route-continue-btn::before {
+      top: 32px;
+    }
+  }
 `;
 
 export const ContactItem = styled("div")`
@@ -70,6 +91,17 @@ export const ContactItem = styled("div")`
       line-height: 28px;
     }
   }
+
+  @media ${device.desktop} {
+    gap: 31px;
+    margin-bottom: 0px;
+
+    & .route-info {
+      font-size: 28px;
+
+      line-height: 28px;
+    }
+  }
 `;
 
 export const IconContainer = styled("div")`
@@ -80,4 +112,14 @@ export const IconContainer = styled("div")`
   width: 45px;
   border-radius: 50%;
   background-color: var(--icon-bg);
+
+  @media ${device.desktop} {
+    height: 90px;
+    width: 90px;
+
+    & > img {
+      height: 42px;
+      width: 42px;
+    }
+  }
 `;
