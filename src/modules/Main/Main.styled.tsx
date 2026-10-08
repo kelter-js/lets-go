@@ -34,4 +34,10 @@ export const MainContainer = styled("main").withConfig({
   @media ${device.mobile} and ${device.maxMobile} {
     background-color: var(--basic-blue);
   }
+
+  @media ${device.desktop} {
+    & .main-footer {
+      margin-top: -175px;
+    }
+  }
 `;

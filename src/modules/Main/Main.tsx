@@ -30,7 +30,7 @@ export const Main = () => {
       <Route />
       <Map />
 
-      <Footer />
+      <Footer className="main-footer" />
     </MainContainer>
   );
 };

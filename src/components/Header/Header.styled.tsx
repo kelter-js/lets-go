@@ -117,7 +117,7 @@ export const HeaderContainer = styled("div").withConfig({
   @media ${device.desktop} {
     position: ${(props) => (props.isScrolledViewPort ? "fixed" : "relative")};
     width: ${(props) =>
-      props.isScrolledViewPort ? "calc(100% - 60px)" : "100%"};
+      props.isScrolledViewPort ? "calc(100% - 30px)" : "100%"};
     align-items: ${(props) =>
       props.isScrolledViewPort ? "center" : "flex-start"};
     background-color: ${(props) =>

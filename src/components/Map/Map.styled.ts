@@ -14,6 +14,13 @@ export const Container = styled("div")`
     height: 581px;
     bottom: -35px;
   }
+
+  @media ${device.desktop} {
+    position: relative;
+    height: 581px;
+    top: -150px;
+    bottom: unset;
+  }
 `;
 
 export const MapImageContainer = styled("div")`

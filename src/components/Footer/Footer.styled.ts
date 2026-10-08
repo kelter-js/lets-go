@@ -24,6 +24,17 @@ export const Container = styled("div")`
       width: 164px;
     }
   }
+
+  @media ${device.desktop} {
+    display: flex;
+    align-items: center;
+    height: 152px;
+
+    & > img {
+      height: 55px;
+      width: 200px;
+    }
+  }
 `;
 
 export const SocialsContainer = styled("div")`
@@ -87,6 +98,16 @@ export const CopyrightSection = styled("div")`
 
   @media ${device.tablet} and ${device.maxTablet} {
     gap: 23px;
+    margin-top: 0px;
+
+    & .developed-by {
+      font-size: 20px;
+      line-height: 20px;
+    }
+  }
+
+  @media ${device.desktop} {
+    gap: 24px;
     margin-top: 0px;
 
     & .developed-by {

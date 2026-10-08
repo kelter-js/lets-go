@@ -7,11 +7,14 @@ import * as S from "./Footer.styled";
 import { useGetResolution } from "../../hooks/useGetResolutions";
 
 export const Footer: FC<FooterProps> = ({ className }) => {
-  const { mobile, tablet } = useGetResolution();
+  const { mobile, tablet, desktop } = useGetResolution();
 
   return (
     <S.Container className={className}>
-      {tablet && <img alt="footer-logo" src="/icons/logo_tablet_white.png" />}
+      {(tablet || desktop) && (
+        <img alt="footer-logo" src="/icons/logo_tablet_white.png" />
+      )}
+
       <S.SocialsContainer>
         {mobile && <img alt="footer-logo" src="/icons/logo_mobile_black.png" />}
 

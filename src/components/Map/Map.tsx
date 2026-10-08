@@ -16,7 +16,9 @@ export const Map = () => {
     if (tablet) {
       return "/image/map-tablet.png";
     }
-  }, [mobile]);
+
+    return "/image/map-desktop.png";
+  }, [mobile, tablet]);
 
   return (
     <Container>
