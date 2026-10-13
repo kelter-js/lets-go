@@ -24,6 +24,15 @@ export const Container = styled("div")`
       line-height: 20px;
     }
   }
+
+  @media ${device.desktop} {
+    padding-top: 130px;
+
+    & .header-text {
+      font-size: 60px;
+      line-height: 20px;
+    }
+  }
 `;
 
 export const PatternContainer = styled("div")`
@@ -70,6 +79,20 @@ export const ProfilePattern = styled("div")`
       width: 37.5%;
     }
   }
+
+  @media ${device.desktop} {
+    display: flex;
+    justify-content: space-between;
+
+    height: 74px;
+    padding: 0 126px;
+
+    &::after {
+      bottom: -4px;
+      height: 8px;
+      width: 20%;
+    }
+  }
 `;
 
 export const MoveBackContainer = styled("div")`
@@ -96,6 +119,10 @@ export const MoveBackArrow = styled("div")`
   background-image: url("data:image/svg+xml,%3Csvg width='32' height='16' viewBox='0 0 32 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M4 16H28C30.2091 16 32 14.2091 32 12V7C32 4.79086 30.2091 3 28 3H4V5H28C29.1046 5 30 5.89543 30 7V12C30 13.1046 29.1046 14 28 14H4V16Z' fill='white'/%3E%3Cpath d='M0 4L9 0.535898V7.4641L0 4Z' fill='white'/%3E%3C/svg%3E%0A");
   background-repeat: no-repeat;
   background-position: center;
+
+  @media ${device.desktop} {
+    margin-top: 2px;
+  }
 `;
 
 export const FiltrationContainer = styled("button").withConfig({
@@ -142,6 +169,28 @@ export const FiltrationContainer = styled("button").withConfig({
 
     background-color: ${({ isCountryPickerOpen }) =>
       "var(--special-light-grey)"};
+
+    & .title {
+      font-size: 20px;
+      line-height: 20px;
+      margin-right: 0px;
+    }
+  }
+
+  @media ${device.desktop} {
+    padding-top: 92px;
+
+    position: relative;
+    justify-content: space-between;
+    padding-left: 72px;
+    padding-right: 73px;
+    padding-bottom: 57px;
+    margin-bottom: 43px;
+
+    border-bottom-right-radius: 45px;
+    border-bottom-left-radius: 45px;
+
+    background-color: var(--special-light-grey);
 
     & .title {
       font-size: 20px;
@@ -474,6 +523,31 @@ export const RegionsContainer = styled("div").withConfig({
   visibility: ${({ isCountryPickerOpen }) =>
     isCountryPickerOpen ? "hidden" : "visible"};
   gap: 28px;
+
+  & .filter-title-name {
+    position: relative;
+    padding-left: 45px;
+
+    font-family: "Blogger Sans", sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+
+    line-height: 20px;
+    text-transform: uppercase;
+    color: var(--sub-brand-color);
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 0px;
+      display: block;
+      width: 23px;
+      height: 15px;
+
+      background-image: url("data:image/svg+xml,%3Csvg width='23' height='15' viewBox='0 0 23 15' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='11' width='12' height='3' fill='%23192144' /%3E%3Crect x='11' y='12' width='12' height='3' fill='%23192144' /%3E%3Crect y='6' width='12' height='3' fill='%23192144' /%3E%3Crect x='6' width='3' height='3' fill='%23192144' /%3E%3Crect x='6' y='12' width='3' height='3' fill='%23192144' /%3E%3Crect x='14' y='6' width='3' height='3' fill='%23192144' /%3E%3Crect width='4' height='3' fill='%23192144' /%3E%3Crect y='12' width='4' height='3' fill='%23192144' /%3E%3Crect x='19' y='6' width='4' height='3' fill='%23192144' /%3E%3C/svg%3E");
+    }
+  }
 `;
 
 export const CountryPickerContainer = styled("div")`
@@ -576,6 +650,66 @@ export const CountryPickerContainer = styled("div")`
       }
     }
   }
+
+  @media ${device.desktop} {
+    height: auto;
+    top: 149px;
+    padding: 0px;
+    z-index: 1000;
+    background-color: var(--second-main-color);
+
+    & .picker-container {
+      justify-content: space-between;
+      width: 1171px;
+      margin: 0 auto;
+      box-shadow: none;
+
+      & .country-title {
+        text-transform: capitalize;
+      }
+    }
+
+    & .alphabet-container {
+      border-right: none;
+      padding: 0px;
+    }
+
+    & .region-picker-container {
+      position: absolute;
+      top: -66px;
+      left: 72px;
+      flex-direction: row;
+      margin: 0px;
+      gap: 28px;
+    }
+
+    & .selector-btn {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+      background: none;
+      border: none;
+
+      font-size: 60px;
+
+      line-height: 60px;
+      color: var(--sub-brand-color);
+      text-align: start;
+      opacity: 1;
+    }
+
+    & .countries-list {
+      padding: 0;
+      gap: 14px;
+      width: 122px;
+
+      & .country-title {
+        font-size: 20px;
+
+        line-height: 30px;
+      }
+    }
+  }
 `;
 
 export const CloseButton = styled("button")`
@@ -609,6 +743,14 @@ export const CloseButton = styled("button")`
     width: 615px;
     margin: 0 auto;
     margin-top: 78px;
+  }
+
+  @media ${device.desktop} {
+    height: 100px;
+    width: calc(100% - 120px);
+    margin: 0 auto;
+    margin-top: 49px;
+    margin-bottom: 30px;
   }
 `;
 

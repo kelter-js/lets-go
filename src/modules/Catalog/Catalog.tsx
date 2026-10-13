@@ -5,6 +5,7 @@ import { ProfileFiltration } from "../../components/ProfileFiltration";
 import { MainContainer } from "./Catalog.styled";
 import { useApp } from "../../Context/AppContext";
 import { usePreventScroll } from "../../hooks/usePreventScroll";
+import { useGetResolution } from "../../hooks/useGetResolutions";
 
 export enum Hobby {
   Music = "Music",
@@ -108,7 +109,11 @@ export const Catalog = () => {
   const { isMenuOpen } = useApp();
   usePreventScroll(isMenuOpen);
 
-  const formBackgroundColor = "var(--brand-color)";
+  const { desktop } = useGetResolution();
+
+  const formBackgroundColor = desktop
+    ? "var(--sub-brand-color)"
+    : "var(--brand-color)";
 
   return (
     <FormProvider {...methods}>

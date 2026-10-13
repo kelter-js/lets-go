@@ -20,4 +20,11 @@ export const MainContainer = styled("main").withConfig({
       backgroundColor ?? "var(--main-color)"};
     z-index: 0;
   }
+
+  @media ${device.desktop} {
+    position: ${({ isMenuOpen }) => (isMenuOpen ? "static" : "relative")};
+    background: ${({ backgroundColor }) =>
+      backgroundColor ?? "var(--main-color)"};
+    z-index: 0;
+  }
 `;

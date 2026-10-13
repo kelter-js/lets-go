@@ -20,6 +20,32 @@ export const RegionsList = styled("div")`
   justify-content: flex-start;
   margin-bottom: 21px;
   gap: 9px;
+
+  & .filter-title-name {
+    position: relative;
+    padding-left: 45px;
+    min-width: 295px;
+
+    font-family: "Blogger Sans", sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+
+    line-height: 20px;
+    text-transform: uppercase;
+    color: var(--sub-brand-color);
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 0px;
+      display: block;
+      width: 23px;
+      height: 15px;
+
+      background-image: url("data:image/svg+xml,%3Csvg width='23' height='15' viewBox='0 0 23 15' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='11' width='12' height='3' fill='%23192144' /%3E%3Crect x='11' y='12' width='12' height='3' fill='%23192144' /%3E%3Crect y='6' width='12' height='3' fill='%23192144' /%3E%3Crect x='6' width='3' height='3' fill='%23192144' /%3E%3Crect x='6' y='12' width='3' height='3' fill='%23192144' /%3E%3Crect x='14' y='6' width='3' height='3' fill='%23192144' /%3E%3Crect width='4' height='3' fill='%23192144' /%3E%3Crect y='12' width='4' height='3' fill='%23192144' /%3E%3Crect x='19' y='6' width='4' height='3' fill='%23192144' /%3E%3C/svg%3E");
+    }
+  }
 `;
 
 export const Region = styled("button").withConfig({
@@ -39,6 +65,12 @@ export const Region = styled("button").withConfig({
 
     line-height: 20px;
   }
+
+  @media ${device.desktop} {
+    font-size: 20px;
+
+    line-height: 20px;
+  }
 `;
 
 export const AlphabetContainer = styled("div")`
@@ -52,6 +84,13 @@ export const AlphabetContainer = styled("div")`
 
     grid-template-columns: repeat(5, minmax(55px, 1fr));
     grid-template-rows: repeat(5, minmax(70px, 1fr));
+  }
+
+  @media ${device.desktop} {
+    margin-top: 17px;
+    gap: 51px 70px;
+    grid-template-columns: repeat(5, 212px);
+    grid-template-rows: repeat(5, minmax(auto, 1fr));
   }
 `;
 

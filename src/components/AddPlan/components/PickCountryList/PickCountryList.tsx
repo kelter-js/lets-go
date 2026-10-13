@@ -17,6 +17,7 @@ import {
   Region,
 } from "./PickCountryList.styled";
 import { Typography } from "../../../common/Typography";
+import { useGetResolution } from "../../../../hooks/useGetResolutions";
 
 export const PickCountryList: FC<PickCountryListProps> = ({
   onApplyCountry,
@@ -33,10 +34,18 @@ export const PickCountryList: FC<PickCountryListProps> = ({
     );
   }, [selectedCountry, selectedRegion]);
 
+  const { desktop } = useGetResolution();
+
   return (
     <Container className="picker-container">
       {withList && (
         <RegionsList className="region-picker-container">
+          {desktop && (
+            <Typography className="filter-title-name">
+              Фильтрация по странам:
+            </Typography>
+          )}
+
           {regionsList.map((item) => (
             <Region
               key={item}
@@ -60,6 +69,26 @@ export const PickCountryList: FC<PickCountryListProps> = ({
             onClick={() => setSelectedCountry(item)}
           >
             <Typography>{item.toUpperCase()}</Typography>
+
+            <FullCountriesList
+              isSelected={Boolean(withList)}
+              className="countries-list"
+            >
+              {COUNTRIES_BY_LETTER[item]
+                .filter((country) =>
+                  COUNTRIES_BY_REGION[selectedRegion].includes(country.variant),
+                )
+                .map((item) => (
+                  <button
+                    key={item.name}
+                    onClick={() => onApplyCountry(item.variant)}
+                  >
+                    <Typography className="country-title title">
+                      {item.name}
+                    </Typography>
+                  </button>
+                ))}
+            </FullCountriesList>
           </SelectDateButton>
         ))}
       </AlphabetContainer>

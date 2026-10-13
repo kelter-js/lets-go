@@ -45,7 +45,7 @@ export const ProfileFiltration = () => {
   const foodWatcher = watch("food") || [];
   const transportWatcher = watch("transport") || [];
 
-  const { mobile, tablet } = useGetResolution();
+  const { mobile, tablet, desktop } = useGetResolution();
 
   const followersList = useMemo(() => {
     if (mobile) {
@@ -80,12 +80,12 @@ export const ProfileFiltration = () => {
   const handleNavigateToMain = () => navigate("/");
 
   const regionsList = useMemo(() => {
-    if (tablet) {
+    if (!mobile) {
       return Object.keys(REGIONS);
     }
 
     return [];
-  }, [tablet]);
+  }, [mobile]);
 
   return (
     <S.Container>
@@ -95,7 +95,7 @@ export const ProfileFiltration = () => {
             Попутчики
           </Typography>
 
-          {tablet && (
+          {!mobile && (
             <S.MoveBackContainer onClick={handleNavigateToMain}>
               <Typography className="move-back-text">на главную</Typography>
               <S.MoveBackArrow />
@@ -110,8 +110,13 @@ export const ProfileFiltration = () => {
       >
         {mobile && <S.FiltrationIcon />}
 
-        {tablet && (
+        {!mobile && (
           <S.RegionsContainer isCountryPickerOpen={isCountryPickerOpen}>
+            {desktop && (
+              <Typography className="filter-title-name">
+                Фильтрация по странам:
+              </Typography>
+            )}
             {regionsList.map((item, index) => (
               <S.RegionName isSelected={index === 0} key={item}>
                 {REGIONS_TRANSLATED[item as keyof typeof REGIONS_TRANSLATED]}
