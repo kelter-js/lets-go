@@ -14,6 +14,7 @@ import {
   TitleSectionContainer,
   TransportContainer,
   TransportType,
+  ProfileDataContainer,
 } from "./FollowerCard.styled";
 import { Typography } from "../../../common/Typography";
 import { Icon } from "../../../Icon";
@@ -36,7 +37,53 @@ export const FollowerCard: FC<FollowerCardProps> = ({
   imgPath,
   amountOfLikes,
 }) => {
-  const { mobile, tablet } = useGetResolution();
+  const { mobile, desktop } = useGetResolution();
+
+  const countriesList = (
+    <CountriesList>
+      {destinations.map((country) => (
+        <CountryItem key={country.id}>
+          {country.countryName && (
+            <Icon
+              iconPath={
+                COUNTRY_FLAGS_LIST[
+                  country.countryName as keyof typeof COUNTRY_FLAGS_LIST
+                ]
+              }
+            />
+          )}
+          {country.countryName && (
+            <Typography className="country-title">
+              {TRANSLATED_COUNTRIES[country.countryName]}
+            </Typography>
+          )}
+        </CountryItem>
+      ))}
+    </CountriesList>
+  );
+
+  const profileFooterData = (
+    <ProfileFooterData>
+      <TransportContainer transportTypes={transport}>
+        {Object.keys(TRANSPORT_TYPES).map((type) => (
+          <TransportType key={type}>
+            <Icon
+              iconName={`/icons/${type.toLowerCase()}.svg`}
+              className={type}
+            />
+          </TransportType>
+        ))}
+      </TransportContainer>
+
+      <Badge
+        className="user-badge"
+        level={level}
+        isEmpty
+        minimalistic={mobile}
+        size={60}
+      />
+    </ProfileFooterData>
+  );
 
   return (
     <Container isOnline={isOnline}>
@@ -54,7 +101,7 @@ export const FollowerCard: FC<FollowerCardProps> = ({
               </Typography>
             )}
 
-            {tablet && (
+            {!mobile && (
               <TagsList>
                 {tags.map((item) => (
                   <Typography className="tag-title" key={item}>
@@ -64,7 +111,7 @@ export const FollowerCard: FC<FollowerCardProps> = ({
               </TagsList>
             )}
 
-            {tablet && (
+            {!mobile && (
               <SubmitTabletContainer isLiked={isLiked}>
                 <button className="follower-card-submit-btn">Позвать!</button>
 
@@ -87,31 +134,14 @@ export const FollowerCard: FC<FollowerCardProps> = ({
         )}
       </Header>
 
-      <TitleSectionContainer>
-        <TitleContainerPattern />
-        <Typography className="title-text">хочет посетить:</Typography>
-      </TitleSectionContainer>
+      {!desktop && (
+        <TitleSectionContainer>
+          <TitleContainerPattern />
+          <Typography className="title-text">хочет посетить:</Typography>
+        </TitleSectionContainer>
+      )}
 
-      <CountriesList>
-        {destinations.map((country) => (
-          <CountryItem key={country.id}>
-            {country.countryName && (
-              <Icon
-                iconPath={
-                  COUNTRY_FLAGS_LIST[
-                    country.countryName as keyof typeof COUNTRY_FLAGS_LIST
-                  ]
-                }
-              />
-            )}
-            {country.countryName && (
-              <Typography className="country-title">
-                {TRANSLATED_COUNTRIES[country.countryName]}
-              </Typography>
-            )}
-          </CountryItem>
-        ))}
-      </CountriesList>
+      {!desktop && countriesList}
 
       {mobile && (
         <TitleSectionContainer>
@@ -121,26 +151,13 @@ export const FollowerCard: FC<FollowerCardProps> = ({
         </TitleSectionContainer>
       )}
 
-      <ProfileFooterData>
-        <TransportContainer transportTypes={transport}>
-          {Object.keys(TRANSPORT_TYPES).map((type) => (
-            <TransportType key={type}>
-              <Icon
-                iconName={`/icons/${type.toLowerCase()}.svg`}
-                className={type}
-              />
-            </TransportType>
-          ))}
-        </TransportContainer>
+      {!desktop && profileFooterData}
 
-        <Badge
-          className="user-badge"
-          level={level}
-          isEmpty
-          minimalistic={mobile}
-          size={60}
-        />
-      </ProfileFooterData>
+      {desktop && (
+        <ProfileDataContainer>
+          {countriesList} {profileFooterData}
+        </ProfileDataContainer>
+      )}
 
       {mobile && <button className="follower-card-submit-btn">Позвать!</button>}
     </Container>

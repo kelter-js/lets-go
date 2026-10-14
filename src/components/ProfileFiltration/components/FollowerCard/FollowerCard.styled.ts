@@ -57,6 +57,34 @@ export const Container = styled("div").withConfig({
       line-height: 20px;
     }
   }
+
+  @media ${device.desktop} {
+    flex-direction: row;
+    justify-content: space-between;
+    height: 285px;
+    min-width: 949px;
+    padding: 46px 43px 42px 339px;
+
+    &::before {
+      display: none;
+    }
+
+    & .follower-card-submit-btn {
+      max-width: 150px;
+      width: 100%;
+      height: 50px;
+      font-weight: 700;
+      font-size: 20px;
+
+      line-height: 20px;
+    }
+  }
+`;
+
+export const ProfileDataContainer = styled("div")`
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 `;
 
 export const Header = styled("div")`
@@ -75,6 +103,16 @@ export const Header = styled("div")`
   }
 
   @media ${device.tablet} and ${device.maxTablet} {
+    & .tag-title {
+      font-size: 20px;
+      line-height: 23px;
+      color: var(--black);
+    }
+  }
+
+  @media ${device.desktop} {
+    position: static;
+
     & .tag-title {
       font-size: 20px;
       line-height: 23px;
@@ -122,6 +160,30 @@ export const AvatarContainer = styled("div").withConfig({
       height: 190px;
       width: 190px;
       border-radius: 20px;
+    }
+
+    & .avatar-container {
+      &::before {
+        display: none;
+      }
+    }
+  }
+
+  @media ${device.desktop} {
+    margin-bottom: 0px;
+    gap: 0px;
+
+    & .avatar-container {
+      position: static;
+    }
+
+    & .avatar {
+      position: absolute;
+      top: 0px;
+      left: 0px;
+      height: 285px;
+      width: 285px;
+      border-radius: 0px;
     }
 
     & .avatar-container {
@@ -188,6 +250,37 @@ export const TitleContainer = styled("div").withConfig({
       line-height: 20px;
     }
   }
+
+  @media ${device.desktop} {
+    width: 100%;
+    max-width: 256px;
+    gap: 0px;
+
+    & .title {
+      position: relative;
+      width: max-content;
+      font-size: 30px;
+      line-height: 30px;
+      margin-bottom: 20px;
+
+      &::before {
+        content: "";
+        position: absolute;
+        height: 9px;
+        width: 9px;
+        top: 11px;
+        left: -26px;
+        border-radius: 50%;
+        background-color: ${({ isOnline }) =>
+          isOnline ? "var(--special-green)" : "var(--status-offline)"};
+      }
+    }
+
+    & .amount-of-likes {
+      font-size: 20px;
+      line-height: 20px;
+    }
+  }
 `;
 
 export const TagsList = styled("div")`
@@ -200,6 +293,12 @@ export const TagsList = styled("div")`
   @media ${device.tablet} and ${device.maxTablet} {
     width: 61%;
     margin-bottom: 41px;
+    margin-left: 0px;
+  }
+
+  @media ${device.desktop} {
+    width: 89%;
+    margin-bottom: 45px;
     margin-left: 0px;
   }
 `;
@@ -279,6 +378,11 @@ export const CountriesList = styled("div")`
     margin-bottom: 0px;
     gap: 30px;
   }
+
+  @media ${device.desktop} {
+    margin: 0px;
+    gap: 14px;
+  }
 `;
 
 export const CountryItem = styled("div")`
@@ -298,6 +402,16 @@ export const CountryItem = styled("div")`
   @media ${device.tablet} and ${device.maxTablet} {
     gap: 11px;
     align-items: flex-end;
+
+    & .country-title {
+      font-size: 20px;
+      line-height: 20px;
+    }
+  }
+
+  @media ${device.desktop} {
+    align-items: center;
+    gap: 18px;
 
     & .country-title {
       font-size: 20px;
@@ -328,6 +442,16 @@ export const ProfileFooterData = styled("div")`
       margin-top: 0px;
     }
   }
+
+  @media ${device.desktop} {
+    align-items: center;
+    gap: 44px;
+    margin-bottom: 0px;
+
+    & .user-badge {
+      margin-top: 0px;
+    }
+  }
 `;
 
 export const TransportType = styled("div")`
@@ -340,6 +464,11 @@ export const TransportType = styled("div")`
   height: 32px;
 
   @media ${device.tablet} and ${device.maxTablet} {
+    background-color: unset;
+    border-radius: unset;
+  }
+
+  @media ${device.desktop} {
     background-color: unset;
     border-radius: unset;
   }
@@ -380,6 +509,15 @@ export const TransportContainer = styled("div").withConfig({
     & img {
       width: 26px;
       height: 26px;
+    }
+  }
+
+  @media ${device.desktop} {
+    margin-top: 0px;
+
+    & img {
+      width: 22px;
+      height: 24px;
     }
   }
 `;

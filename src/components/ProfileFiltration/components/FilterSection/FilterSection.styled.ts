@@ -46,6 +46,16 @@ export const Container = styled("div").withConfig({
       width: 104px;
     }
   }
+
+  @media ${device.desktop} {
+    padding-top: 0px;
+    border: none;
+
+    & .filter-section-title {
+      line-height: 22px;
+      font-size: 20px;
+    }
+  }
 `;
 
 export const ControlsContainer = styled("div")`

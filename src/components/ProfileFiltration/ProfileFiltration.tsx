@@ -20,6 +20,7 @@ import { Checkbox } from "../common/Checkbox";
 import * as S from "./ProfileFiltration.styled";
 import {
   FOLLOWERS_LIST,
+  FOLLOWERS_LIST_DESKTOP,
   FOLLOWERS_LIST_TABLET,
   TABLET_PAGINATION_DATA,
 } from "./constants";
@@ -56,8 +57,8 @@ export const ProfileFiltration = () => {
       return FOLLOWERS_LIST_TABLET;
     }
 
-    return [];
-  }, [mobile, tablet]);
+    return FOLLOWERS_LIST_DESKTOP;
+  }, [mobile, tablet, desktop]);
 
   console.log("page", page);
 
@@ -155,219 +156,224 @@ export const ProfileFiltration = () => {
         )}
       </S.FiltrationContainer>
 
-      <S.FiltersContainer>
-        <Typography className="title">
-          Подберите идеального попутчика
-        </Typography>
+      <S.MainContentContainer>
+        <S.FiltersContainer>
+          <Typography className="title">
+            Подберите идеального попутчика
+          </Typography>
 
-        {tablet && <S.Divider className="title-divider" />}
+          {tablet && <S.Divider className="title-divider" />}
 
-        <FilterSection
-          title={tablet ? "хобби:" : "хобби"}
-          titleClassName="hobby"
-        >
-          <S.CheckboxContainer>
-            {hobbiesList.map((item, index) => {
-              const source = tablet ? HobbyTabletTranslated : HobbyTranslated;
-              const typedItem = item as keyof typeof source;
+          <FilterSection
+            title={tablet ? "хобби:" : "хобби"}
+            titleClassName="hobby"
+          >
+            <S.CheckboxContainer>
+              {hobbiesList.map((item, index) => {
+                const source = tablet ? HobbyTabletTranslated : HobbyTranslated;
+                const typedItem = item as keyof typeof source;
 
-              return (
-                <Checkbox
-                  title={source[typedItem]}
-                  name=""
-                  key={`${item}-${index}`}
-                  isChecked={hobbiesWatcher?.includes(item as Hobby)}
-                  onChange={(e) => {
-                    if (e) {
-                      setValue("hobbies", [...hobbiesWatcher, item as Hobby]);
-                    } else {
-                      setValue(
-                        "hobbies",
-                        hobbiesWatcher.filter((subItem) => subItem !== item),
-                      );
-                    }
-                  }}
-                />
-              );
-            })}
-          </S.CheckboxContainer>
-        </FilterSection>
+                return (
+                  <Checkbox
+                    title={source[typedItem]}
+                    name=""
+                    key={`${item}-${index}`}
+                    isChecked={hobbiesWatcher?.includes(item as Hobby)}
+                    onChange={(e) => {
+                      if (e) {
+                        setValue("hobbies", [...hobbiesWatcher, item as Hobby]);
+                      } else {
+                        setValue(
+                          "hobbies",
+                          hobbiesWatcher.filter((subItem) => subItem !== item),
+                        );
+                      }
+                    }}
+                  />
+                );
+              })}
+            </S.CheckboxContainer>
+          </FilterSection>
 
-        <FilterSection
-          title={tablet ? "музыка:" : "музыка"}
-          titleClassName="music"
-        >
-          <S.CheckboxContainer>
-            {musicList.map((item, index) => {
-              const typedItem = item as keyof typeof MusicTranslated;
+          <FilterSection
+            isInitiallyOpen={desktop}
+            title={tablet ? "музыка:" : "музыка"}
+            titleClassName="music"
+          >
+            <S.CheckboxContainer>
+              {musicList.map((item, index) => {
+                const typedItem = item as keyof typeof MusicTranslated;
 
-              return (
-                <Checkbox
-                  title={MusicTranslated[typedItem]}
-                  name=""
-                  key={`${item}-${index}`}
-                  isChecked={musicWatcher?.includes(item as Music)}
-                  onChange={(e) => {
-                    if (e) {
-                      setValue("music", [...musicWatcher, item as Music]);
-                    } else {
-                      setValue(
-                        "music",
-                        musicWatcher.filter((subItem) => subItem !== item),
-                      );
-                    }
-                  }}
-                />
-              );
-            })}
-          </S.CheckboxContainer>
-        </FilterSection>
+                return (
+                  <Checkbox
+                    title={MusicTranslated[typedItem]}
+                    name=""
+                    key={`${item}-${index}`}
+                    isChecked={musicWatcher?.includes(item as Music)}
+                    onChange={(e) => {
+                      if (e) {
+                        setValue("music", [...musicWatcher, item as Music]);
+                      } else {
+                        setValue(
+                          "music",
+                          musicWatcher.filter((subItem) => subItem !== item),
+                        );
+                      }
+                    }}
+                  />
+                );
+              })}
+            </S.CheckboxContainer>
+          </FilterSection>
 
-        <FilterSection title={tablet ? "еда:" : "еда"} titleClassName="food">
-          <S.CheckboxContainer>
-            {foodList.map((item, index) => {
-              const source = tablet ? FoodTabletTranslated : FoodTranslated;
-              const typedItem = item as keyof typeof source;
+          <FilterSection title={tablet ? "еда:" : "еда"} titleClassName="food">
+            <S.CheckboxContainer>
+              {foodList.map((item, index) => {
+                const source = tablet ? FoodTabletTranslated : FoodTranslated;
+                const typedItem = item as keyof typeof source;
 
-              return (
-                <Checkbox
-                  title={source[typedItem]}
-                  name=""
-                  key={`${item}-${index}`}
-                  isChecked={foodWatcher?.includes(item as Food)}
-                  onChange={(e) => {
-                    if (e) {
-                      setValue("food", [...foodWatcher, item as Food]);
-                    } else {
-                      setValue(
-                        "food",
-                        foodWatcher.filter((subItem) => subItem !== item),
-                      );
-                    }
-                  }}
-                />
-              );
-            })}
-          </S.CheckboxContainer>
-        </FilterSection>
+                return (
+                  <Checkbox
+                    title={source[typedItem]}
+                    name=""
+                    key={`${item}-${index}`}
+                    isChecked={foodWatcher?.includes(item as Food)}
+                    onChange={(e) => {
+                      if (e) {
+                        setValue("food", [...foodWatcher, item as Food]);
+                      } else {
+                        setValue(
+                          "food",
+                          foodWatcher.filter((subItem) => subItem !== item),
+                        );
+                      }
+                    }}
+                  />
+                );
+              })}
+            </S.CheckboxContainer>
+          </FilterSection>
 
-        <FilterSection
-          title={tablet ? "транспорт:" : "транспорт"}
-          titleClassName="transport"
-          containerClassName="transport-container"
-        >
-          <S.CheckboxContainer>
-            <S.EntityContainer>
-              <S.EntityList>
-                <S.TransportContainer transportTypes={transportMap}>
-                  {transportList.map((type) => (
-                    <S.TransportType
-                      key={type}
-                      onClick={() => {
-                        console.log("type", type);
-                        if (transportWatcher.includes(type as Transport)) {
-                          setValue(
-                            "transport",
-                            transportWatcher.filter(
-                              (subItem) => subItem !== type,
-                            ),
-                          );
-                        } else {
-                          setValue("transport", [
-                            ...transportWatcher,
-                            type as Transport,
-                          ]);
+          <FilterSection
+            title={tablet ? "транспорт:" : "транспорт"}
+            titleClassName="transport"
+            containerClassName="transport-container"
+            isInitiallyOpen={desktop}
+          >
+            <S.CheckboxContainer>
+              <S.EntityContainer>
+                <S.EntityList>
+                  <S.TransportContainer transportTypes={transportMap}>
+                    {transportList.map((type) => (
+                      <S.TransportType
+                        key={type}
+                        onClick={() => {
+                          console.log("type", type);
+                          if (transportWatcher.includes(type as Transport)) {
+                            setValue(
+                              "transport",
+                              transportWatcher.filter(
+                                (subItem) => subItem !== type,
+                              ),
+                            );
+                          } else {
+                            setValue("transport", [
+                              ...transportWatcher,
+                              type as Transport,
+                            ]);
+                          }
+                        }}
+                      >
+                        <Icon
+                          iconName={`/icons/${type.toLowerCase()}.svg`}
+                          className={type}
+                        />
+                      </S.TransportType>
+                    ))}
+                  </S.TransportContainer>
+                </S.EntityList>
+              </S.EntityContainer>
+            </S.CheckboxContainer>
+          </FilterSection>
+
+          <FilterSection
+            title={tablet ? "Левел:" : "Левел"}
+            titleClassName="level"
+            containerClassName="level-container"
+            isInitiallyOpen={desktop}
+          >
+            <S.RangeContainer>
+              <S.RangeInputContainer>
+                <Controller
+                  rules={{ min: 0, max: 100, maxLength: 3 }}
+                  control={control}
+                  name="level.min"
+                  render={({ field: { value: fieldValue, ...field } }) => (
+                    <S.FieldInput
+                      type="text"
+                      {...field}
+                      value={fieldValue}
+                      onChange={(e) => {
+                        const val = parseFloat(e.target.value);
+                        console.log("e.target.value", e.target.value);
+                        console.log(
+                          "e.target.value",
+                          String(e.target.value).length > 3,
+                        );
+
+                        if (e.target.value === "") {
+                          field.onChange("");
+                          return;
+                        }
+                        if (!isNaN(val) && val >= 0 && val <= 100) {
+                          field.onChange(val);
                         }
                       }}
-                    >
-                      <Icon
-                        iconName={`/icons/${type.toLowerCase()}.svg`}
-                        className={type}
-                      />
-                    </S.TransportType>
-                  ))}
-                </S.TransportContainer>
-              </S.EntityList>
-            </S.EntityContainer>
-          </S.CheckboxContainer>
-        </FilterSection>
+                    />
+                  )}
+                />
+                <Controller
+                  rules={{ min: 0, max: 100, maxLength: 3 }}
+                  control={control}
+                  name="level.max"
+                  render={({ field: { value: fieldValue, ...field } }) => (
+                    <S.FieldInput
+                      type="text"
+                      {...field}
+                      value={fieldValue}
+                      onChange={(e) => {
+                        const val = parseFloat(e.target.value);
 
-        <FilterSection
-          title={tablet ? "Левел:" : "Левел"}
-          titleClassName="level"
-          containerClassName="level-container"
-        >
-          <S.RangeContainer>
-            <S.RangeInputContainer>
-              <Controller
-                rules={{ min: 0, max: 100, maxLength: 3 }}
-                control={control}
-                name="level.min"
-                render={({ field: { value: fieldValue, ...field } }) => (
-                  <S.FieldInput
-                    type="text"
-                    {...field}
-                    value={fieldValue}
-                    onChange={(e) => {
-                      const val = parseFloat(e.target.value);
-                      console.log("e.target.value", e.target.value);
-                      console.log(
-                        "e.target.value",
-                        String(e.target.value).length > 3,
-                      );
+                        if (e.target.value === "") {
+                          field.onChange("");
+                          return;
+                        }
+                        if (!isNaN(val) && val >= 0 && val <= 100) {
+                          field.onChange(val);
+                        }
+                      }}
+                    />
+                  )}
+                />
 
-                      if (e.target.value === "") {
-                        field.onChange("");
-                        return;
-                      }
-                      if (!isNaN(val) && val >= 0 && val <= 100) {
-                        field.onChange(val);
-                      }
-                    }}
-                  />
-                )}
-              />
-              <Controller
-                rules={{ min: 0, max: 100, maxLength: 3 }}
-                control={control}
-                name="level.max"
-                render={({ field: { value: fieldValue, ...field } }) => (
-                  <S.FieldInput
-                    type="text"
-                    {...field}
-                    value={fieldValue}
-                    onChange={(e) => {
-                      const val = parseFloat(e.target.value);
+                <S.RangeInputOrnament />
+              </S.RangeInputContainer>
 
-                      if (e.target.value === "") {
-                        field.onChange("");
-                        return;
-                      }
-                      if (!isNaN(val) && val >= 0 && val <= 100) {
-                        field.onChange(val);
-                      }
-                    }}
-                  />
-                )}
-              />
+              <SliderControls />
+            </S.RangeContainer>
+          </FilterSection>
 
-              <S.RangeInputOrnament />
-            </S.RangeInputContainer>
+          {tablet && <S.Divider className="submit-divider" />}
 
-            <SliderControls />
-          </S.RangeContainer>
-        </FilterSection>
+          <button className="submit-filter">Показать</button>
+        </S.FiltersContainer>
 
-        {tablet && <S.Divider className="submit-divider" />}
-
-        <button className="submit-filter">Показать</button>
-      </S.FiltersContainer>
-
-      <S.FollowerContainer>
-        {followersList.map((item) => (
-          <FollowerCard key={item.id} {...item} />
-        ))}
-      </S.FollowerContainer>
+        <S.FollowerContainer>
+          {followersList.map((item) => (
+            <FollowerCard key={item.id} {...item} />
+          ))}
+        </S.FollowerContainer>
+      </S.MainContentContainer>
 
       <S.ShowMoreCardsButton>Показать еще</S.ShowMoreCardsButton>
 

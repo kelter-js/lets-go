@@ -323,6 +323,27 @@ export const FiltersContainer = styled("div")`
       margin-bottom: 14px;
     }
   }
+
+  @media ${device.desktop} {
+    margin: 0;
+    padding: 46px 45px 48px 48px;
+
+    & .title {
+      font-size: 30px;
+      line-height: 30px;
+      margin-bottom: 34px;
+    }
+
+    & .submit-filter {
+      margin: 0px;
+      margin-top: 29px;
+      max-width: unset;
+      height: 49px;
+      font-size: 20px;
+
+      line-height: 20px;
+    }
+  }
 `;
 
 export const Divider = styled("div")`
@@ -343,6 +364,13 @@ export const CheckboxContainer = styled("div")`
     grid-template-columns: repeat(3, 1fr);
     margin-top: 0px;
   }
+
+  @media ${device.desktop} {
+    & label {
+      line-height: 20px;
+      font-size: 20px;
+    }
+  }
 `;
 
 export const RangeContainer = styled(CheckboxContainer)`
@@ -354,6 +382,10 @@ export const RangeContainer = styled(CheckboxContainer)`
     align-items: center;
     flex-direction: row-reverse;
     gap: 61px;
+  }
+
+  @media ${device.desktop} {
+    gap: 36px;
   }
 `;
 
@@ -419,6 +451,11 @@ export const TransportType = styled("button")`
     width: 43px;
     height: 43px;
   }
+
+  @media ${device.desktop} {
+    width: 44px;
+    height: 43px;
+  }
 `;
 
 export const RangeInputContainer = styled("div")`
@@ -450,6 +487,13 @@ export const RangeInputContainer = styled("div")`
     margin-bottom: 0px;
     padding: 15px 21px 11px 27px;
   }
+
+  @media ${device.desktop} {
+    height: 46px;
+    width: 192px;
+    margin-bottom: 0px;
+    padding: 14px 29px 13px 26px;
+  }
 `;
 
 export const RangeInputOrnament = styled("div")`
@@ -480,7 +524,6 @@ export const FieldInput = styled("input")`
   width: 27px;
 
   text-align: center;
-  /* Firefox */
   -moz-appearance: textfield;
 
   font-family: var(--font-family);
@@ -491,7 +534,6 @@ export const FieldInput = styled("input")`
   text-transform: uppercase;
   color: var(--basic-blue-light);
 
-  /* Chrome, Safari, Edge */
   &::-webkit-outer-spin-button,
   &::-webkit-inner-spin-button {
     -webkit-appearance: none;
@@ -509,6 +551,13 @@ export const FieldInput = styled("input")`
   @media ${device.tablet} and ${device.maxTablet} {
     height: 16px;
     width: 36px;
+    line-height: 20px;
+    font-size: 20px;
+  }
+
+  @media ${device.desktop} {
+    height: 16px;
+    width: 35px;
     line-height: 20px;
     font-size: 20px;
   }
@@ -754,6 +803,15 @@ export const CloseButton = styled("button")`
   }
 `;
 
+export const MainContentContainer = styled("div")`
+  @media ${device.desktop} {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    padding: 0 60px;
+  }
+`;
+
 export const CloseElement = styled("div")`
   display: block;
 
@@ -774,6 +832,12 @@ export const FollowerContainer = styled("div")`
     gap: 39px;
     padding: 0 40px;
     margin-bottom: 46px;
+  }
+
+  @media ${device.desktop} {
+    gap: 30px;
+    padding: 0px;
+    margin-bottom: 62px;
   }
 `;
 

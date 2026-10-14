@@ -1,4 +1,4 @@
-import { useState, type FC } from "react";
+import { useEffect, useState, type FC } from "react";
 import { Container, ControlsContainer } from "./FilterSection.styled";
 import { Typography } from "../../../common/Typography";
 import type { FilterSectionProps } from "./types";
@@ -9,12 +9,19 @@ export const FilterSection: FC<FilterSectionProps> = ({
   children,
   titleClassName,
   containerClassName,
+  isInitiallyOpen,
 }) => {
   const [isOpen, setOpen] = useState(false);
 
-  const { mobile } = useGetResolution();
+  useEffect(() => {
+    if (isInitiallyOpen) {
+      setOpen(true);
+    }
+  }, [isInitiallyOpen]);
 
-  const isCurrentStateOpen = isOpen || !mobile;
+  const { tablet } = useGetResolution();
+
+  const isCurrentStateOpen = isOpen || tablet;
 
   return (
     <Container className={containerClassName} isOpen={isCurrentStateOpen}>
@@ -22,7 +29,7 @@ export const FilterSection: FC<FilterSectionProps> = ({
         <Typography className={`filter-section-title ${titleClassName}`}>
           {title}
         </Typography>
-        {mobile && (
+        {!tablet && (
           <button
             className="open-filter-field-btn"
             onClick={() => setOpen((state) => !state)}
