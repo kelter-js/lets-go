@@ -378,7 +378,7 @@ export const ProfileFiltration = () => {
       <S.ShowMoreCardsButton>Показать еще</S.ShowMoreCardsButton>
 
       <S.ControlsContainer>
-        {tablet && (
+        {!mobile && (
           <S.PaginationContainer>
             {TABLET_PAGINATION_DATA.map((item) => (
               <S.PaginationItem
@@ -392,7 +392,7 @@ export const ProfileFiltration = () => {
           </S.PaginationContainer>
         )}
 
-        {tablet && (
+        {!mobile && (
           <S.PaginationControlsContainer>
             <button
               className="control"

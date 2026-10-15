@@ -27,6 +27,7 @@ export const Container = styled("div")`
 
   @media ${device.desktop} {
     padding-top: 130px;
+    padding-bottom: 77px;
 
     & .header-text {
       font-size: 60px;
@@ -876,6 +877,13 @@ export const ShowMoreCardsButton = styled("button")`
       background-image: url("data:image/svg+xml,%3Csvg width='26' height='26' viewBox='0 0 26 26' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Crect y='12' width='26' height='2' rx='1' fill='%231D2E5B'/%3E%3Crect x='12' y='26' width='26' height='2' rx='1' transform='rotate(-90 12 26)' fill='%231D2E5B'/%3E%3C/svg%3E%0A");
     }
   }
+
+  @media ${device.desktop} {
+    gap: 24px;
+    width: 185px;
+    margin-left: 28.2%;
+    margin-bottom: 71px;
+  }
 `;
 
 export const PaginationContainer = styled("div")`
@@ -965,6 +973,18 @@ export const ControlsContainer = styled("div")`
     height: 100px;
     width: calc(100% - 80px);
     padding: 40px 35px 40px 48px;
+
+    &::before {
+      display: none;
+    }
+  }
+
+  @media ${device.desktop} {
+    align-items: center;
+    height: 100px;
+    width: 65.9%;
+    margin-left: 60px;
+    padding: 25px 41px 25px 49px;
 
     &::before {
       display: none;
