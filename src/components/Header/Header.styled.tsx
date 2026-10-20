@@ -121,7 +121,9 @@ export const HeaderContainer = styled("div").withConfig({
     align-items: ${(props) =>
       props.isScrolledViewPort ? "center" : "flex-start"};
     background-color: ${(props) =>
-      props.isScrolledViewPort ? "var(--white)" : "var(--brand-color)"};
+      props.isScrolledViewPort
+        ? "var(--white)"
+        : (props.backgroundColor ?? "var(--brand-color)")};
     padding: 0 60px;
     height: ${(props) => (props.isScrolledViewPort ? "90px" : "auto")};
     padding-top: ${(props) => (props.isScrolledViewPort ? "17px" : "46px")};

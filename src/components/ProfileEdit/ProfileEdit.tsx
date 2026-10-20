@@ -7,15 +7,60 @@ import { TAGS, TRANSPORT_TYPES } from "./constants";
 import * as S from "./ProfileEdit.styled";
 
 export const ProfileEdit = () => {
-  const { mobile, tablet } = useGetResolution();
+  const { mobile, tablet, desktop } = useGetResolution();
 
   const avatar = useMemo(() => {
+    if (desktop) {
+      return "/image/form-desktop-asset.png";
+    }
+
     if (tablet) {
       return "/image/form-tablet-asset.jpg";
     }
 
     return "/image/form-mobile-asset.jpg";
-  }, [mobile, tablet]);
+  }, [mobile, tablet, desktop]);
+
+  const renderContainer = () => {
+    const content = (
+      <>
+        <S.EntityContainer>
+          <Typography className="title">ТЭГИ</Typography>
+          <S.EntityList>
+            <Typography className="tags">{TAGS.join(" ")}</Typography>
+          </S.EntityList>
+        </S.EntityContainer>
+
+        {desktop && (
+          <S.TransportTypesList>
+            <S.EntityContainerTags>
+              <Typography className="title">ТРАНСПОРТ</Typography>
+              <S.EntityListTransport>
+                <S.TransportContainer transportTypes={TRANSPORT_TYPES}>
+                  {Object.keys(TRANSPORT_TYPES).map((type) => (
+                    <S.TransportType key={type}>
+                      <Icon
+                        iconName={`/icons/${type.toLowerCase()}.svg`}
+                        className={type}
+                      />
+                    </S.TransportType>
+                  ))}
+                </S.TransportContainer>
+              </S.EntityListTransport>
+            </S.EntityContainerTags>
+          </S.TransportTypesList>
+        )}
+      </>
+    );
+
+    return desktop ? (
+      <S.DesktopMainProfileDataContainer>
+        {content}
+      </S.DesktopMainProfileDataContainer>
+    ) : (
+      content
+    );
+  };
 
   return (
     <S.Container>
@@ -25,17 +70,18 @@ export const ProfileEdit = () => {
             Направления
           </Typography>
         </S.ProfilePattern>
-        <S.YellowPattern />
+        {!desktop && <S.YellowPattern />}
       </S.PatternContainer>
 
       <S.ProfileContainer>
         <S.ProfileStatus>
           <Badge
             level={80}
-            size={100}
+            size={desktop ? 95 : 100}
             textSize="medium"
-            strokeWidth={3}
+            strokeWidth={desktop ? 2 : 3}
             isEmpty
+            className="profile-badge"
           />
 
           {tablet && (
@@ -63,12 +109,7 @@ export const ProfileEdit = () => {
 
         <button className="change-photo-btn">сменить фото</button>
 
-        <S.EntityContainer>
-          <Typography className="title">ТЭГИ</Typography>
-          <S.EntityList>
-            <Typography className="tags">{TAGS.join(" ")}</Typography>
-          </S.EntityList>
-        </S.EntityContainer>
+        {renderContainer()}
 
         {mobile && (
           <S.TransportTypesList>

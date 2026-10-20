@@ -9,6 +9,7 @@ import { COUNTRIES } from "../../components/AddPlan/constants";
 import { v4 } from "uuid";
 import { useApp } from "../../Context/AppContext";
 import { usePreventScroll } from "../../hooks/usePreventScroll";
+import { useGetResolution } from "../../hooks/useGetResolutions";
 
 const DEFAULT_VALUES = {
   followers: 2,
@@ -38,7 +39,11 @@ export const Form = () => {
   const { isMenuOpen } = useApp();
   usePreventScroll(isMenuOpen);
 
-  const formBackgroundColor = "var(--brand-color)";
+  const { desktop } = useGetResolution();
+
+  const formBackgroundColor = desktop
+    ? "var(--sub-brand-color)"
+    : "var(--brand-color)";
 
   return (
     <FormProvider {...methods}>

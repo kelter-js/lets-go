@@ -21,6 +21,15 @@ export const Container = styled("div")`
       line-height: 60px;
     }
   }
+
+  @media ${device.desktop} {
+    & .header-text {
+      margin-top: 124px;
+      margin-left: 99px;
+      font-size: 60px;
+      line-height: 60px;
+    }
+  }
 `;
 
 export const PatternContainer = styled("div")`
@@ -60,6 +69,19 @@ export const ProfilePattern = styled("div")`
       bottom: -4px;
       height: 8px;
       width: 47%;
+    }
+  }
+
+  @media ${device.desktop} {
+    height: 252px;
+    background-color: var(--sub-brand-color);
+
+    &::after {
+      left: 126px;
+      bottom: -4px;
+
+      height: 8px;
+      width: 24.8%;
     }
   }
 `;
@@ -107,6 +129,31 @@ export const ProfileContainer = styled("div")`
       border-radius: 10px;
     }
   }
+
+  @media ${device.desktop} {
+    padding-bottom: 92.5px;
+
+    & .change-photo-btn {
+      position: absolute;
+      top: 253px;
+      right: 155px;
+      height: 47px;
+      width: 190px;
+      border-radius: 0px;
+      border-bottom-left-radius: 20px;
+      border-bottom-right-radius: 20px;
+      z-index: 9999;
+    }
+  }
+`;
+
+export const DesktopMainProfileDataContainer = styled("div")`
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 252px;
+  margin-right: 35px;
+  margin-left: 99px;
 `;
 
 export const ProfileStatus = styled("div")`
@@ -131,6 +178,31 @@ export const ProfileStatus = styled("div")`
       border-radius: 7px;
     }
   }
+
+  @media ${device.desktop} {
+    position: absolute;
+    top: 62px;
+    right: 155px;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    gap: 44px;
+
+    & .profile-picture {
+    display: block;
+      height: 190px;
+      width: 190px;
+      border-radius: 0px;
+    }
+
+    & .level, & .level-desc {
+      color:var(--white);
+    }
+
+    & .profile-badge::before {
+      width: 50px;
+      background-color: var(--white);
+    }
 `;
 
 export const EntityList = styled("div")`
@@ -238,6 +310,10 @@ export const TransportTypesList = styled("div")`
   margin-bottom: 61px;
 
   @media ${device.tablet} and ${device.maxTablet} {
+    margin: 0;
+  }
+
+  @media ${device.desktop} {
     margin: 0;
   }
 `;
