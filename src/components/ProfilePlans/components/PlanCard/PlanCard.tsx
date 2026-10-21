@@ -28,7 +28,7 @@ export const PlanCard: FC<PlanCardProps> = ({
       {tablet && <Divider />}
 
       <MainInfo>
-        <Typography className="info">
+        <Typography className="info info-follower">
           {followersAmount} {getNoun(followersAmount, FOLLOWER_NOUNS)}
         </Typography>
         <Typography className="info">
@@ -42,7 +42,7 @@ export const PlanCard: FC<PlanCardProps> = ({
         )}
       </MainInfo>
 
-      {mobile && (
+      {!tablet && (
         <button>
           <Typography className="change">Изменить</Typography>
         </button>

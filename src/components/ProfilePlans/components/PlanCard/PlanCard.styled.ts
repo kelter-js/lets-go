@@ -38,6 +38,20 @@ export const Container = styled("div")`
       letter-spacing: 0.1em;
     }
   }
+
+  @media ${device.desktop} {
+    flex-direction: row;
+    align-items: center;
+    height: 97px;
+    padding: 36px 42px 36px 43px;
+
+    & .change {
+      font-size: 20px;
+
+      line-height: 20px;
+      letter-spacing: 0.08em;
+    }
+  }
 `;
 
 export const Destination = styled("div")`
@@ -62,6 +76,18 @@ export const Destination = styled("div")`
     margin-bottom: 0px;
     justify-content: space-between;
     flex-direction: row-reverse;
+
+    & .destination {
+      font-size: 24px;
+
+      line-height: 24px;
+    }
+  }
+
+  @media ${device.desktop} {
+    gap: 36px;
+    margin-bottom: 0px;
+    margin-right: auto;
 
     & .destination {
       font-size: 24px;
@@ -104,6 +130,23 @@ export const MainInfo = styled("div")`
       font-size: 20px;
       line-height: 20px;
       letter-spacing: 0.06em;
+    }
+  }
+
+  @media ${device.desktop} {
+    flex-direction: row;
+    min-width: 352px;
+    margin-right: 116px;
+    margin-bottom: 0px;
+
+    & .info-follower {
+      margin-right: auto;
+    }
+
+    & .info {
+      font-size: 20px;
+      line-height: 20px;
+      letter-spacing: 0.1em;
     }
   }
 `;

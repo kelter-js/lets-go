@@ -41,6 +41,17 @@ export const Content = styled("div")`
       line-height: 36px;
     }
   }
+
+  @media ${device.desktop} {
+    height: 470px;
+    padding: 54px 58px 121px 124px;
+
+    & .title {
+      margin-bottom: 49px;
+      font-size: 36px;
+      line-height: 36px;
+    }
+  }
 `;
 
 export const PlansContainer = styled("div")`
@@ -50,5 +61,9 @@ export const PlansContainer = styled("div")`
 
   @media ${device.tablet} and ${device.maxTablet} {
     gap: 11px;
+  }
+
+  @media ${device.desktop} {
+    gap: 15px;
   }
 `;

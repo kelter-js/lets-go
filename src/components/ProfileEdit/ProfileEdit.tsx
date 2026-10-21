@@ -21,6 +21,26 @@ export const ProfileEdit = () => {
     return "/image/form-mobile-asset.jpg";
   }, [mobile, tablet, desktop]);
 
+  const transportContent = (
+    <S.TransportTypesList>
+      <S.EntityContainerTags>
+        <Typography className="title">ТРАНСПОРТ</Typography>
+        <S.EntityListTransport>
+          <S.TransportContainer transportTypes={TRANSPORT_TYPES}>
+            {Object.keys(TRANSPORT_TYPES).map((type) => (
+              <S.TransportType key={type}>
+                <Icon
+                  iconName={`/icons/${type.toLowerCase()}.svg`}
+                  className={type}
+                />
+              </S.TransportType>
+            ))}
+          </S.TransportContainer>
+        </S.EntityListTransport>
+      </S.EntityContainerTags>
+    </S.TransportTypesList>
+  );
+
   const renderContainer = () => {
     const content = (
       <>
@@ -31,25 +51,7 @@ export const ProfileEdit = () => {
           </S.EntityList>
         </S.EntityContainer>
 
-        {desktop && (
-          <S.TransportTypesList>
-            <S.EntityContainerTags>
-              <Typography className="title">ТРАНСПОРТ</Typography>
-              <S.EntityListTransport>
-                <S.TransportContainer transportTypes={TRANSPORT_TYPES}>
-                  {Object.keys(TRANSPORT_TYPES).map((type) => (
-                    <S.TransportType key={type}>
-                      <Icon
-                        iconName={`/icons/${type.toLowerCase()}.svg`}
-                        className={type}
-                      />
-                    </S.TransportType>
-                  ))}
-                </S.TransportContainer>
-              </S.EntityListTransport>
-            </S.EntityContainerTags>
-          </S.TransportTypesList>
-        )}
+        {desktop && transportContent}
       </>
     );
 
@@ -84,25 +86,7 @@ export const ProfileEdit = () => {
             className="profile-badge"
           />
 
-          {tablet && (
-            <S.TransportTypesList>
-              <S.EntityContainerTags>
-                <Typography className="title">ТРАНСПОРТ</Typography>
-                <S.EntityListTransport>
-                  <S.TransportContainer transportTypes={TRANSPORT_TYPES}>
-                    {Object.keys(TRANSPORT_TYPES).map((type) => (
-                      <S.TransportType key={type}>
-                        <Icon
-                          iconName={`/icons/${type.toLowerCase()}.svg`}
-                          className={type}
-                        />
-                      </S.TransportType>
-                    ))}
-                  </S.TransportContainer>
-                </S.EntityListTransport>
-              </S.EntityContainerTags>
-            </S.TransportTypesList>
-          )}
+          {tablet && transportContent}
 
           <img className="profile-picture" alt="profile picture" src={avatar} />
         </S.ProfileStatus>
@@ -111,25 +95,7 @@ export const ProfileEdit = () => {
 
         {renderContainer()}
 
-        {mobile && (
-          <S.TransportTypesList>
-            <S.EntityContainerTags>
-              <Typography className="title">ТРАНСПОРТ</Typography>
-              <S.EntityListTransport>
-                <S.TransportContainer transportTypes={TRANSPORT_TYPES}>
-                  {Object.keys(TRANSPORT_TYPES).map((type) => (
-                    <S.TransportType key={type}>
-                      <Icon
-                        iconName={`/icons/${type.toLowerCase()}.svg`}
-                        className={type}
-                      />
-                    </S.TransportType>
-                  ))}
-                </S.TransportContainer>
-              </S.EntityListTransport>
-            </S.EntityContainerTags>
-          </S.TransportTypesList>
-        )}
+        {mobile && transportContent}
       </S.ProfileContainer>
     </S.Container>
   );

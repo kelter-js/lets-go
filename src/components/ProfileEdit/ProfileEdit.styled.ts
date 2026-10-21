@@ -232,10 +232,28 @@ export const EntityList = styled("div")`
       line-height: 22px;
     }
   }
+
+  @media ${device.desktop} {
+    height: 94.5px;
+    min-width: 732px;
+    padding: 33px 39px 37px 39px;
+
+    & .tags {
+      font-size: 20px;
+
+      line-height: 22px;
+    }
+  }
 `;
 
 export const EntityListTransport = styled(EntityList)`
   padding: 16px 0px;
+
+  @media ${device.desktop} {
+    height: 93.6px;
+    min-width: 384px;
+    padding: 23px 104px 25px 108px;
+  }
 `;
 
 export const EntityContainer = styled("div")`
@@ -262,17 +280,33 @@ export const EntityContainer = styled("div")`
   }
 
    @media ${device.tablet} and ${device.maxTablet} {
-   & .title {
-   top:84px;
-    font-weight: 500;
-    font-size: 20px;
+    & .title {
+      top:84px;
+      font-weight: 500;
+      font-size: 20px;
 
-    line-height: 20px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--basic-blue-light);
-  }
+      line-height: 20px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--basic-blue-light);
+    }
    }
+  
+  @media ${device.desktop} {
+
+  & .title {
+      top:83px;
+      left:64px;
+      width: 83px;
+      font-weight: 500;
+      font-size: 20px;
+
+      line-height: 20px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--basic-blue-light);
+    }
+  } 
 `;
 
 export const EntityContainerTags = styled(EntityContainer)`
@@ -286,6 +320,17 @@ export const EntityContainerTags = styled(EntityContainer)`
     & .title {
       top: 65px;
       width: 152px;
+    }
+  }
+
+  @media ${device.desktop} {
+    width: 384px;
+
+    & .title {
+      top: 80px;
+      left: 50%;
+      transform: translate(-50%, 0);
+      width: 154px;
     }
   }
 `;
@@ -302,6 +347,11 @@ export const TransportType = styled("div")`
   @media ${device.tablet} and ${device.maxTablet} {
     width: 43px;
     height: 43px;
+  }
+
+  @media ${device.desktop} {
+    width: 43px;
+    height: 45px;
   }
 `;
 
@@ -346,6 +396,13 @@ export const TransportContainer = styled("div").withConfig({
   }
 
   @media ${device.tablet} and ${device.maxTablet} {
+    & img {
+      width: 23px;
+      height: 22px;
+    }
+  }
+
+  @media ${device.desktop} {
     & img {
       width: 23px;
       height: 22px;
