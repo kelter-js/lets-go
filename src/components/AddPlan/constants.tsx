@@ -630,3 +630,15 @@ export const COUNTRY_FLAGS_LIST = {
   [COUNTRIES.UK]: uk,
   [COUNTRIES.GERMANY]: germany,
 };
+
+export enum STEP_NAMES {
+  FISRT = "Даты",
+  SECOND = "маршрут",
+  THIRD = "развлечения",
+}
+
+export const FIRST_STEP_DESKTOP_FEATURES = [
+  STEP_NAMES.FISRT,
+  STEP_NAMES.SECOND,
+  STEP_NAMES.THIRD,
+];

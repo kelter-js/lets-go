@@ -21,9 +21,18 @@ import {
   Divider,
   SecondStepContainer,
   ThirdStepContainer,
+  DesktopTitleContainer,
+  DesktopTitleData,
+  BulletsContainer,
+  BulletPoint,
 } from "./AddPlan.styled";
 import { Typography } from "../common/Typography";
-import { COUNTRIES, ORNAMENT } from "./constants";
+import {
+  COUNTRIES,
+  FIRST_STEP_DESKTOP_FEATURES,
+  ORNAMENT,
+  STEP_NAMES,
+} from "./constants";
 import { useFormContext, Controller } from "react-hook-form";
 import type { FormValues } from "../../modules/Form/Form";
 import { Calendar } from "./components/Calendar";
@@ -44,7 +53,7 @@ export const AddPlan = () => {
   const secondStepElementRef = useRef<HTMLDivElement | null>(null);
   const thirdStepElementRef = useRef<HTMLDivElement | null>(null);
 
-  const { mobile, tablet } = useGetResolution();
+  const { mobile, tablet, desktop } = useGetResolution();
 
   const handleMoveToSecondStep = () => {
     if (secondStepElementRef.current) {
@@ -100,31 +109,60 @@ export const AddPlan = () => {
     ]);
   };
 
+  const renderFirstStepTitle = () => {
+    const content = (
+      <>
+        <StepTitle>
+          <Typography className="step-title">Шаг 1.</Typography>
+          <Typography className="step-title">Даты пребывания</Typography>
+        </StepTitle>
+
+        <Typography className="description">
+          Укажите предпочтительное количество попутчиков, которых
+          {desktop && <br />} вы хотели бы позвать в поездку, и ее
+          предполагаемую длительность.
+        </Typography>
+      </>
+    );
+
+    if (desktop) {
+      return (
+        <DesktopTitleContainer>
+          <DesktopTitleData>{content}</DesktopTitleData>
+
+          <BulletsContainer>
+            {FIRST_STEP_DESKTOP_FEATURES.map((item, index) => (
+              <BulletPoint key={index} isActive={item === STEP_NAMES.FISRT}>
+                <Typography>{item}</Typography>
+              </BulletPoint>
+            ))}
+          </BulletsContainer>
+        </DesktopTitleContainer>
+      );
+    }
+
+    return content;
+  };
+
   return (
     <Container ref={containerElem}>
       <Content>
         <TitleContainer>
           <Typography className="title">Добавить план:</Typography>
 
-          <OrnamentContainer>
-            {ORNAMENT.map((_, index) => (
-              <OrnamentDot key={index} selected={index === 0} />
-            ))}
-          </OrnamentContainer>
+          {!desktop && (
+            <OrnamentContainer>
+              {ORNAMENT.map((_, index) => (
+                <OrnamentDot key={index} selected={index === 0} />
+              ))}
+            </OrnamentContainer>
+          )}
         </TitleContainer>
 
         <FirstStepContainer ref={firstStepElementRef}>
-          <StepTitle>
-            <Typography className="step-title">Шаг 1.</Typography>
-            <Typography className="step-title">Даты пребывания</Typography>
-          </StepTitle>
+          {renderFirstStepTitle()}
 
-          <Typography className="description">
-            Укажите предпочтительное количество попутчиков, которых вы хотели бы
-            позвать в поездку, и ее предполагаемую длительность.
-          </Typography>
-
-          {tablet && <Divider marginBottom="26px" />}
+          {!mobile && <Divider marginBottom={tablet ? "26px" : "30px"} />}
 
           <FieldsContainer>
             <FieldSet>

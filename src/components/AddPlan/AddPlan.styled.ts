@@ -42,6 +42,17 @@ export const Content = styled("div")`
       line-height: 36px;
     }
   }
+
+  @media ${device.desktop} {
+    top: -152px;
+    padding: 55px 60px 70px 60px;
+
+    & .title {
+      margin-left: 69px;
+      font-size: 36px;
+      line-height: 36px;
+    }
+  }
 `;
 
 export const TitleContainer = styled("div")`
@@ -54,6 +65,10 @@ export const TitleContainer = styled("div")`
     gap: 0;
     justify-content: space-between;
     margin-bottom: 56px;
+  }
+
+  @media ${device.desktop} {
+    margin-bottom: 54px;
   }
 `;
 
@@ -226,6 +241,18 @@ export const FirstStepContainer = styled("div")`
         background-position: center;
         background-repeat: no-repeat;
       }
+    }
+  }
+
+  @media ${device.desktop} {
+    padding: 101px 152px 106px 159px;
+
+    & .description {
+      max-width: 581px;
+      margin-bottom: 55px;
+      font-size: 20px;
+
+      line-height: 24px;
     }
   }
 `;
@@ -441,6 +468,63 @@ export const StepTitle = styled("div")`
       font-size: 36px;
       line-height: 36px;
     }
+  }
+
+  @media ${device.desktop} {
+    flex-direction: row;
+    gap: 12px;
+    margin-bottom: 33px;
+
+    & .step-title {
+      font-size: 36px;
+      line-height: 36px;
+    }
+  }
+`;
+
+export const DesktopTitleContainer = styled("div")`
+  display: flex;
+  justify-content: space-between;
+`;
+
+export const DesktopTitleData = styled("div")`
+  display: flex;
+  flex-direction: column;
+`;
+
+export const BulletsContainer = styled("div")`
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-right: 55px;
+`;
+
+export const BulletPoint = styled("div").withConfig({
+  shouldForwardProp: (prop) => prop !== "isActive",
+})<{ isActive: boolean }>`
+  position: relative;
+
+  font-family: "Blogger Sans", sans-serif;
+  font-weight: 400;
+  font-size: 20px;
+
+  line-height: 24px;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--black);
+
+  opacity: ${({ isActive }) => (isActive ? "1" : "0.6")};
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 9px;
+    left: -36px;
+    display: block;
+    height: 6px;
+    width: 6px;
+    border-radius: 50%;
+    background-color: var(--basic-blue-light);
   }
 `;
 
