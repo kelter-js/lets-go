@@ -25,6 +25,7 @@ import {
   DesktopTitleData,
   BulletsContainer,
   BulletPoint,
+  GuestsAmountContainer,
 } from "./AddPlan.styled";
 import { Typography } from "../common/Typography";
 import {
@@ -165,42 +166,119 @@ export const AddPlan = () => {
           {!mobile && <Divider marginBottom={tablet ? "26px" : "30px"} />}
 
           <FieldsContainer>
-            <FieldSet>
-              <FieldTitle>
-                <Typography className="field-title">ищу попутчиков:</Typography>
+            {!desktop && (
+              <>
+                <FieldSet>
+                  <FieldTitle>
+                    <Typography className="field-title">
+                      ищу попутчиков:
+                    </Typography>
 
-                <Typography className="field-entity">чел.</Typography>
-              </FieldTitle>
+                    <Typography className="field-entity">чел.</Typography>
+                  </FieldTitle>
 
-              <Controller
-                control={control}
-                name="followers"
-                render={({ field: { value: fieldValue, ...field } }) => (
-                  <FieldValueContainer>
-                    <button
-                      onClick={() => {
-                        field.onChange(getValues("followers") - 1);
-                      }}
-                      className="decr"
-                    >
-                      —
-                    </button>
-                    <FieldInput type="number" {...field} value={fieldValue} />
-                    <button
-                      className="inc"
-                      onClick={() => {
-                        field.onChange(getValues("followers") + 1);
-                      }}
-                    >
-                      +
-                    </button>
-                  </FieldValueContainer>
+                  <Controller
+                    control={control}
+                    name="followers"
+                    render={({ field: { value: fieldValue, ...field } }) => (
+                      <FieldValueContainer>
+                        <button
+                          onClick={() => {
+                            field.onChange(getValues("followers") - 1);
+                          }}
+                          className="decr"
+                        >
+                          —
+                        </button>
+                        <FieldInput
+                          type="number"
+                          {...field}
+                          value={fieldValue}
+                        />
+                        <button
+                          className="inc"
+                          onClick={() => {
+                            field.onChange(getValues("followers") + 1);
+                          }}
+                        >
+                          +
+                        </button>
+                      </FieldValueContainer>
+                    )}
+                  />
+                </FieldSet>
+
+                {!mobile && (
+                  <div>
+                    <CheckboxContainer>
+                      <Controller
+                        control={control}
+                        name="childrensAllowed"
+                        render={({
+                          field: { value: fieldValue, ...field },
+                        }) => (
+                          <CheckboxWrapper selected={fieldValue}>
+                            <Checkbox
+                              {...field}
+                              type="checkbox"
+                              id="childrensAllowed"
+                            />
+                          </CheckboxWrapper>
+                        )}
+                      />
+
+                      <label htmlFor="childrensAllowed">
+                        <Typography className="title">
+                          Можно с детьми
+                        </Typography>
+                      </label>
+                    </CheckboxContainer>
+                    <Divider />
+                  </div>
                 )}
-              />
-            </FieldSet>
+              </>
+            )}
 
-            {tablet && (
-              <div>
+            {desktop && (
+              <GuestsAmountContainer>
+                <FieldSet>
+                  <Typography className="field-title">
+                    ищу попутчиков:
+                  </Typography>
+
+                  <Controller
+                    control={control}
+                    name="followers"
+                    render={({ field: { value: fieldValue, ...field } }) => (
+                      <FieldValueContainer>
+                        <button
+                          onClick={() => {
+                            field.onChange(getValues("followers") - 1);
+                          }}
+                          className="decr"
+                        >
+                          —
+                        </button>
+                        <FieldInput
+                          type="number"
+                          {...field}
+                          value={fieldValue}
+                        />
+                        <button
+                          className="inc"
+                          onClick={() => {
+                            field.onChange(getValues("followers") + 1);
+                          }}
+                        >
+                          +
+                        </button>
+                      </FieldValueContainer>
+                    )}
+                  />
+
+                  <Typography className="field-entity">чел.</Typography>
+                </FieldSet>
+
                 <CheckboxContainer>
                   <Controller
                     control={control}
@@ -220,63 +298,112 @@ export const AddPlan = () => {
                     <Typography className="title">Можно с детьми</Typography>
                   </label>
                 </CheckboxContainer>
-                <Divider />
-              </div>
+              </GuestsAmountContainer>
             )}
 
-            <FieldSet>
-              <FieldTitle>
-                <Typography className="field-title">длительность:</Typography>
-                <Typography className="field-entity">дн.</Typography>
-              </FieldTitle>
+            {!desktop && (
+              <>
+                <FieldSet>
+                  <FieldTitle>
+                    <Typography className="field-title">
+                      длительность:
+                    </Typography>
+                    <Typography className="field-entity">дн.</Typography>
+                  </FieldTitle>
 
-              <Controller
-                control={control}
-                name="duration"
-                render={({ field: { value: fieldValue, ...field } }) => (
-                  <FieldValueContainer>
-                    <button
-                      onClick={() => {
-                        field.onChange(getValues("duration") - 1);
-                      }}
-                      className="decr"
-                    >
-                      —
-                    </button>
-                    <FieldInput type="number" {...field} value={fieldValue} />
-                    <button
-                      className="inc"
-                      onClick={() => {
-                        field.onChange(getValues("duration") + 1);
-                      }}
-                    >
-                      +
-                    </button>
-                  </FieldValueContainer>
+                  <Controller
+                    control={control}
+                    name="duration"
+                    render={({ field: { value: fieldValue, ...field } }) => (
+                      <FieldValueContainer>
+                        <button
+                          onClick={() => {
+                            field.onChange(getValues("duration") - 1);
+                          }}
+                          className="decr"
+                        >
+                          —
+                        </button>
+                        <FieldInput
+                          type="number"
+                          {...field}
+                          value={fieldValue}
+                        />
+                        <button
+                          className="inc"
+                          onClick={() => {
+                            field.onChange(getValues("duration") + 1);
+                          }}
+                        >
+                          +
+                        </button>
+                      </FieldValueContainer>
+                    )}
+                  />
+                </FieldSet>
+
+                {mobile && (
+                  <CheckboxContainer>
+                    <Controller
+                      control={control}
+                      name="childrensAllowed"
+                      render={({ field: { value: fieldValue, ...field } }) => (
+                        <CheckboxWrapper selected={fieldValue}>
+                          <Checkbox
+                            {...field}
+                            type="checkbox"
+                            id="childrensAllowed"
+                          />
+                        </CheckboxWrapper>
+                      )}
+                    />
+
+                    <label htmlFor="childrensAllowed">
+                      <Typography className="title">Можно с детьми</Typography>
+                    </label>
+                  </CheckboxContainer>
                 )}
-              />
-            </FieldSet>
+              </>
+            )}
 
-            {mobile && (
-              <CheckboxContainer>
-                <Controller
-                  control={control}
-                  name="childrensAllowed"
-                  render={({ field: { value: fieldValue, ...field } }) => (
-                    <CheckboxWrapper selected={fieldValue}>
-                      <Checkbox
-                        {...field}
-                        type="checkbox"
-                        id="childrensAllowed"
-                      />
-                    </CheckboxWrapper>
-                  )}
-                />
+            {desktop && (
+              <>
+                <FieldSet>
+                  <Typography className="field-title">длительность:</Typography>
 
-                <label htmlFor="childrensAllowed">
-                  <Typography className="title">Можно с детьми</Typography>
-                </label>
-              </CheckboxContainer>
+                  <Controller
+                    control={control}
+                    name="duration"
+                    render={({ field: { value: fieldValue, ...field } }) => (
+                      <FieldValueContainer>
+                        <button
+                          onClick={() => {
+                            field.onChange(Number(getValues("duration")) - 1);
+                          }}
+                          className="decr"
+                        >
+                          —
+                        </button>
+                        <FieldInput
+                          type="number"
+                          {...field}
+                          value={fieldValue}
+                        />
+                        <button
+                          className="inc"
+                          onClick={() => {
+                            field.onChange(Number(getValues("duration")) + 1);
+                          }}
+                        >
+                          +
+                        </button>
+                      </FieldValueContainer>
+                    )}
+                  />
+
+                  <Typography className="field-entity">дн.</Typography>
+                </FieldSet>
+              </>
             )}
           </FieldsContainer>
 

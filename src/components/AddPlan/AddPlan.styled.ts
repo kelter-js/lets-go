@@ -122,6 +122,16 @@ export const CheckboxContainer = styled("div")`
       line-height: 20px;
     }
   }
+
+  @media ${device.desktop} {
+    & .title {
+      margin-left: 10px;
+      font-weight: 500;
+      font-size: 20px;
+      line-height: 20px;
+      text-transform: uppercase;
+    }
+  }
 `;
 
 export const Checkbox = styled("input")`
@@ -301,6 +311,10 @@ export const FieldsContainer = styled("div")`
     gap: 25px;
     margin-bottom: 60px;
   }
+
+  @media ${device.desktop} {
+    margin-bottom: 33px;
+  }
 `;
 
 export const FieldSet = styled("div")`
@@ -310,6 +324,40 @@ export const FieldSet = styled("div")`
 
   @media ${device.tablet} and ${device.maxTablet} {
     gap: 24px;
+  }
+
+  @media ${device.desktop} {
+    flex-direction: row;
+    align-items: center;
+    gap: 0px;
+    min-width: 475px;
+    max-width: 475px;
+
+    & .field-title {
+      font-family: var(--font-family);
+      font-weight: 500;
+      font-size: 20px;
+
+      line-height: 18px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--basic-blue-light);
+      margin-right: auto;
+    }
+
+    & .field-entity {
+      width: 30px;
+      font-family: var(--font-family);
+      font-weight: 500;
+      font-size: 20px;
+
+      line-height: 18px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      text-align: right;
+      color: var(--basic-blue-light);
+      margin-left: 35px;
+    }
   }
 `;
 
@@ -346,6 +394,27 @@ export const FieldValueContainer = styled("div")`
     & .inc {
       top: 25px;
       right: 23px;
+      width: 20px;
+      height: 20px;
+    }
+
+    & .decr {
+      top: 34px;
+      left: 23px;
+      height: 2px;
+      width: 20px;
+    }
+  }
+
+  @media ${device.desktop} {
+    & input {
+      height: 70px;
+      width: 180px;
+    }
+
+    & .inc {
+      top: 25px;
+      right: 20px;
       width: 20px;
       height: 20px;
     }
@@ -577,6 +646,12 @@ export const CountryFieldContainer = styled("div")`
   display: flex;
   flex-direction: column;
   gap: 22px;
+`;
+
+export const GuestsAmountContainer = styled("div")`
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 `;
 
 export const AddCountryButton = styled("button")`
