@@ -255,7 +255,9 @@ export const FirstStepContainer = styled("div")`
   }
 
   @media ${device.desktop} {
+    margin-bottom: 44px;
     padding: 101px 152px 106px 159px;
+    border-radius: 60px;
 
     & .description {
       max-width: 581px;
@@ -263,6 +265,32 @@ export const FirstStepContainer = styled("div")`
       font-size: 20px;
 
       line-height: 24px;
+    }
+
+    & .submit-btn {
+      position: relative;
+      height: 80px;
+      width: 286px;
+      font-size: 24px;
+
+      line-height: 24px;
+      text-transform: inherit;
+      text-align: left;
+      padding-left: 34px;
+      padding-bottom: 27px;
+      padding-top: 29px;
+
+      &::before {
+        content: "";
+        position: absolute;
+        top: 36px;
+        right: 37px;
+        width: 14px;
+        height: 14px;
+        background-image: url("data:image/svg+xml,%3Csvg width='11' height='13' viewBox='0 0 11 13' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M10.4266 6.06226L0 12.1244V7.82013e-05L10.4266 6.06226Z' fill='%231D2E5B' /%3E%3C/svg%3E");
+        background-position: center;
+        background-repeat: no-repeat;
+      }
     }
   }
 `;

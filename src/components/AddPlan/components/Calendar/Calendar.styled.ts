@@ -145,6 +145,11 @@ export const DatesList = styled("div")`
     grid-template-columns: repeat(7, 77px);
     grid-auto-rows: 69px;
   }
+
+  @media ${device.desktop} {
+    grid-template-columns: repeat(7, 142px);
+    grid-auto-rows: 72px;
+  }
 `;
 
 export const DateCell = styled("div")`
@@ -240,6 +245,48 @@ export const DateCell = styled("div")`
         top: 3px;
         width: 70px;
         height: 62px;
+        outline: 4px solid var(--special-bright-orange);
+      }
+    }
+  }
+
+  @media ${device.desktop} {
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding-top: 15px;
+    padding-left: 15px;
+    gap: 9px;
+    flex-direction: column;
+
+    & .date {
+      font-size: 18px;
+      line-height: 18px;
+    }
+
+    & .date-description {
+      color: var(--white);
+    }
+
+    & .available {
+      &::before {
+        width: 142px;
+        height: 72px;
+      }
+    }
+
+    & .future {
+      &::before {
+        width: 142px;
+        height: 72px;
+      }
+    }
+
+    & .today {
+      &::before {
+        left: 1px;
+        top: 2px;
+        width: 140px;
+        height: 67px;
         outline: 4px solid var(--special-bright-orange);
       }
     }

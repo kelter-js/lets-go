@@ -35,7 +35,7 @@ export const Calendar = () => {
       return newDate;
     });
 
-  const { mobile } = useGetResolution();
+  const { mobile, desktop } = useGetResolution();
 
   const durationWatcher = watch("duration");
 
@@ -95,13 +95,27 @@ export const Calendar = () => {
       <DatesList>
         {calendarGrid.map((item, index) => {
           const itemDate = item ? item.getDate() : "";
+
+          const monthName =
+            desktop && item && itemDate === 1
+              ? item.toLocaleString("ru-RU", { month: "long" }).slice(0, 3)
+              : null;
+          const isToday = itemDate === currentDay;
+
           return (
             <DateCell key={index}>
               <Typography
-                className={`date ${itemDate >= finalDate ? "future" : ""} ${itemDate < currentDay ? "disabled" : ""} ${itemDate === currentDay ? "today" : ""} ${itemDate >= currentDay && itemDate < finalDate ? "available" : ""} `}
+                className={`date ${itemDate >= finalDate ? "future" : ""} ${itemDate < currentDay ? "disabled" : ""} ${isToday ? "today" : ""} ${itemDate >= currentDay && itemDate < finalDate ? "available" : ""} `}
               >
-                {itemDate}
+                {itemDate} {monthName}{" "}
               </Typography>
+
+              {isToday && (
+                <Typography className="date date-description">Заезд</Typography>
+              )}
+              {itemDate >= currentDay && itemDate === finalDate - 1 && (
+                <Typography className="date date-description">Выезд</Typography>
+              )}
             </DateCell>
           );
         })}
