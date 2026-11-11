@@ -66,6 +66,28 @@ export const FieldContainer = styled("div").withConfig({
       background-image: url("data:image/svg+xml,%3Csvg width='24' height='22' viewBox='0 0 24 22' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cg opacity='0.1'%3E%3Cpath d='M21 2.75L3 19.25' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' /%3E%3Cpath d='M3 2.75L21 19.25' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' /%3E%3C/g%3E%3C/svg%3E");
     }
   }
+
+  @media ${device.desktop} {
+    gap: 85px;
+    padding-right: 112px;
+    align-items: center;
+
+    &::before {
+      top: 26px;
+      right: 213px;
+      height: 14px;
+      width: 14px;
+    }
+
+    & .close-btn {
+      position: absolute;
+      top: 23px;
+      right: 0px;
+      width: 22px;
+      height: 24px;
+      background-image: url("data:image/svg+xml,%3Csvg width='24' height='22' viewBox='0 0 24 22' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cg opacity='0.1'%3E%3Cpath d='M21 2.75L3 19.25' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' /%3E%3Cpath d='M3 2.75L21 19.25' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' /%3E%3C/g%3E%3C/svg%3E");
+    }
+  }
 `;
 
 export const FlagContainer = styled("div")`
@@ -84,6 +106,17 @@ export const FlagContainer = styled("div")`
   }
 
   @media ${device.tablet} and ${device.maxTablet} {
+    border: none;
+    min-width: 70px;
+    height: 47px;
+
+    & .flag-icon {
+      width: 70px;
+      height: 47px;
+    }
+  }
+
+  @media ${device.desktop} {
     border: none;
     min-width: 70px;
     height: 47px;
@@ -147,6 +180,28 @@ export const FieldSelector = styled("div")`
       background-image: url("data:image/svg+xml,%3Csvg width='17' height='20' viewBox='0 0 17 20' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cg opacity='0.3'%3E%3Cpath d='M0.904512 4.3728C0.806082 4.47108 0.727989 4.58782 0.674705 4.71636C0.621421 4.84489 0.593994 4.98268 0.593994 5.12183C0.593994 5.26099 0.621421 5.39878 0.674705 5.52731C0.727989 5.65584 0.806082 5.77258 0.904512 5.87086L7.9311 12.9041C8.00932 12.9826 8.10224 13.0448 8.20453 13.0873C8.30682 13.1297 8.41648 13.1516 8.52722 13.1516C8.63796 13.1516 8.74761 13.1297 8.8499 13.0873C8.95219 13.0448 9.04511 12.9826 9.12334 12.9041L16.1499 5.87086C16.5642 5.45614 16.5642 4.78752 16.1499 4.3728C15.7356 3.95809 15.3005 4.30164 14.8862 4.71636L11.2029 8.42074L8.49992 11.0304L1.69994 4.36373C1.69994 4.36373 1.31038 3.95809 0.904512 4.3728Z' fill='black' /%3E%3C/g%3E%3C/svg%3E");
     }
   }
+
+  @media ${device.desktop} {
+    height: 70px;
+    padding-right: 50px;
+
+    & .country-selector-title {
+      font-size: 20px;
+      line-height: 20px;
+    }
+
+    &::before {
+      content: "";
+      display: block;
+      position: absolute;
+      top: 27px;
+      right: 27.5px;
+      width: 20px;
+      height: 17px;
+
+      background-image: url("data:image/svg+xml,%3Csvg width='17' height='20' viewBox='0 0 17 20' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cg opacity='0.3'%3E%3Cpath d='M0.904512 4.3728C0.806082 4.47108 0.727989 4.58782 0.674705 4.71636C0.621421 4.84489 0.593994 4.98268 0.593994 5.12183C0.593994 5.26099 0.621421 5.39878 0.674705 5.52731C0.727989 5.65584 0.806082 5.77258 0.904512 5.87086L7.9311 12.9041C8.00932 12.9826 8.10224 13.0448 8.20453 13.0873C8.30682 13.1297 8.41648 13.1516 8.52722 13.1516C8.63796 13.1516 8.74761 13.1297 8.8499 13.0873C8.95219 13.0448 9.04511 12.9826 9.12334 12.9041L16.1499 5.87086C16.5642 5.45614 16.5642 4.78752 16.1499 4.3728C15.7356 3.95809 15.3005 4.30164 14.8862 4.71636L11.2029 8.42074L8.49992 11.0304L1.69994 4.36373C1.69994 4.36373 1.31038 3.95809 0.904512 4.3728Z' fill='black' /%3E%3C/g%3E%3C/svg%3E");
+    }
+  }
 `;
 
 export const CountryPickerContainer = styled("div")`
@@ -158,6 +213,11 @@ export const CountryPickerContainer = styled("div")`
   z-index: 10;
 
   @media ${device.tablet} and ${device.maxTablet} {
+    top: 70px;
+    z-index: 15;
+  }
+
+  @media ${device.desktop} {
     top: 70px;
     z-index: 15;
   }

@@ -30,11 +30,8 @@ export const Container = styled("div")`
     z-index: 9999999;
   }
 
-  @media ${device.tablet} and ${device.maxTablet} {
+  @media ${device.tablet} {
     background-color: var(--second-main-color);
-    top: 29px;
-    padding-top: 108px;
-    height: 589px;
 
     & .show-tariffs-btn {
       display: flex;
@@ -43,17 +40,18 @@ export const Container = styled("div")`
     }
   }
 
+  @media ${device.tablet} and ${device.maxTablet} {
+    top: 29px;
+    padding-top: 108px;
+    height: 589px;
+  }
+
   @media ${device.desktop} {
     top: -62px;
     padding: 138px 184px 165px 70px;
     height: 734px;
-    background-color: var(--second-main-color);
 
     & .show-tariffs-btn {
-      position: relative;
-      display: flex;
-      gap: 21px;
-      align-items: center;
       height: 68px;
       margin-top: 30px;
     }
@@ -101,22 +99,19 @@ export const ProfileData = styled("div")`
     color: var(--special-orange);
   }
 
-  @media ${device.tablet} and ${device.maxTablet} {
-    margin-bottom: 71px;
-
+  @media ${device.tablet} {
     & .profile-data {
       font-size: 45px;
       line-height: 45px;
     }
   }
 
+  @media ${device.tablet} and ${device.maxTablet} {
+    margin-bottom: 71px;
+  }
+
   @media ${device.desktop} {
     margin-bottom: 83px;
-
-    & .profile-data {
-      font-size: 45px;
-      line-height: 45px;
-    }
   }
 `;
 
@@ -128,9 +123,12 @@ export const TarificationTermsContainer = styled("div")`
   width: 100%;
   margin-bottom: 31px;
 
+  @media ${device.tablet} {
+    gap: 0px;
+  }
+
   @media ${device.tablet} and ${device.maxTablet} {
     width: 94%;
-    gap: 0px;
     margin-bottom: 33px;
 
     &::before {
@@ -154,7 +152,6 @@ export const TarificationTermsContainer = styled("div")`
   }
 
   @media ${device.desktop} {
-    gap: 0px;
     width: 76.4%;
     margin-bottom: 0px;
   }

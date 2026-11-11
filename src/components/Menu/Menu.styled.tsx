@@ -22,11 +22,11 @@ export const Menu = styled("div").withConfig({
   &::before,
   &::after {
     content: "";
-    left: ${(props) => (props.isOpen ? "5px" : "5px")};
+    left: 5px;
     position: absolute;
     display: block;
     height: 3px;
-    width: ${(props) => (props.isOpen ? "25px" : "25px")};
+    width: 25px;
     background: ${(props) =>
       props.isOpen ? "var(--light-grey)" : "var(--white)"};
 
@@ -80,7 +80,6 @@ export const NavContainer = styled("nav")`
   }
 
   & li {
-    text-transform: capitalize;
     font-family: var(--font-family);
     font-weight: 500;
     font-size: 30px;
@@ -185,16 +184,7 @@ export const MenuItem = styled("li").withConfig({
     0 1px 0 0 var(--grey-shadow),
     inset 0 1px 0 0 var(--grey-shadow);
 
-  @media ${device.tablet} and ${device.maxTablet} {
-    height: ${(props) => (props.isButton ? "88px" : "auto")};
-    min-width: ${(props) => (props.isButton ? "82px" : "auto")};
-    cursor: ${(props) => (props.isButton ? "pointer" : "auto")};
-
-    border-left: 1px solid var(--fade-gray);
-    box-shadow: none;
-  }
-
-  @media ${device.desktop} {
+  @media ${device.tablet} {
     height: ${(props) => (props.isButton ? "88px" : "auto")};
     min-width: ${(props) => (props.isButton ? "82px" : "auto")};
     cursor: ${(props) => (props.isButton ? "pointer" : "auto")};
@@ -246,14 +236,7 @@ export const MenuItem = styled("li").withConfig({
     line-height: 24px;
     color: var(--black);
 
-    @media ${device.tablet} and ${device.maxTablet} {
-      min-width: 182px;
-      margin-left: 82px;
-      white-space: nowrap;
-      text-align: end;
-    }
-
-    @media ${device.desktop} {
+    @media ${device.tablet} {
       min-width: 182px;
       margin-left: 82px;
       white-space: nowrap;

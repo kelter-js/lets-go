@@ -33,6 +33,7 @@ export const MainContainer = styled("main").withConfig({
 
   @media ${device.mobile} and ${device.maxMobile} {
     background-color: var(--basic-blue);
+    z-index: 0;
   }
 
   @media ${device.desktop} {

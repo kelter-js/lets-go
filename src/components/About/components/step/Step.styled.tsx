@@ -40,12 +40,21 @@ export const StepContainer = styled("div").withConfig({
     color: var(--white);
   }
 
-  @media ${device.tablet} and ${device.maxTablet} {
+  @media ${device.tablet} {
     top: 0px;
+    margin: 0px;
+
+    & .step-text {
+      font-size: 24px;
+
+      line-height: 24px;
+    }
+  }
+
+  @media ${device.tablet} and ${device.maxTablet} {
     height: 140px;
     width: ${({ number }) => (number % 2 !== 0 ? "53px" : "50%")};
     min-width: ${({ number }) => (number % 2 !== 0 ? "365px" : "344px")};
-    margin: 0px;
     flex-direction: column;
     gap: 9px;
     justify-content: initial;
@@ -59,18 +68,10 @@ export const StepContainer = styled("div").withConfig({
     border-top-right-radius: ${({ number }) => (number > 2 ? "0px" : "15px")};
 
     & .step-text {
-      font-family: var(--font-family);
-      font-weight: 700;
-      font-size: 24px;
-
-      line-height: 24px;
-      color: var(--basic-blue);
       width: auto;
     }
 
     & .step-number {
-      font-family: var(--font-family);
-      font-weight: 700;
       font-size: 30px;
 
       line-height: 30px;
@@ -78,21 +79,15 @@ export const StepContainer = styled("div").withConfig({
   }
 
   @media ${device.desktop} {
-    top: 0px;
     left: ${(props) =>
       props.number === 1 ? "0px" : (props.number - 1) * -30 + "px"};
     height: 107px;
     min-width: ${({ number }) =>
       number === 1 ? "345px" : number === 4 ? "315px" : "375px"};
-    margin: 0px;
     padding: 29px 64px 30px 34px;
 
     & .step-text {
       width: 191px;
-      font-size: 24px;
-
-      line-height: 24px;
-      color: var(--basic-blue);
     }
 
     & .step-number {

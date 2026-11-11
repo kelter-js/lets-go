@@ -39,23 +39,15 @@ export const Container = styled("div")`
     color: var(--white);
   }
 
-  @media ${device.tablet} and ${device.maxTablet} {
-    width: 460px;
-    margin-bottom: 59px;
-    padding-left: 33px;
-
+  @media ${device.tablet} {
     & .title-header {
       font-size: 45px;
-
       line-height: 45px;
       margin-bottom: 55px;
     }
 
     & .title-description {
       font-size: 28px;
-
-      line-height: 34px;
-      margin-bottom: 39px;
     }
 
     & .title-resume {
@@ -64,28 +56,25 @@ export const Container = styled("div")`
     }
   }
 
+  @media ${device.tablet} and ${device.maxTablet} {
+    width: 460px;
+    margin-bottom: 59px;
+    padding-left: 33px;
+
+    & .title-description {
+      line-height: 34px;
+      margin-bottom: 39px;
+    }
+  }
+
   @media ${device.desktop} {
     width: 449px;
     margin-bottom: 0px;
     padding-left: 0px;
 
-    & .title-header {
-      font-size: 45px;
-
-      line-height: 45px;
-      margin-bottom: 55px;
-    }
-
     & .title-description {
-      font-size: 28px;
-
       line-height: 33px;
       margin-bottom: 42px;
-    }
-
-    & .title-resume {
-      font-size: 21px;
-      line-height: 24px;
     }
   }
 `;

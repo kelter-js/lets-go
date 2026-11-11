@@ -48,7 +48,6 @@ export const Container = styled("div")`
 
   @media ${device.desktop} {
     top: -122px;
-    display: flex;
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
@@ -84,10 +83,9 @@ export const ContactItem = styled("div")`
     color: var(--basic-blue-light);
   }
 
-  @media ${device.tablet} and ${device.maxTablet} {
+  @media ${device.tablet} {
     & .route-info {
       font-size: 28px;
-
       line-height: 28px;
     }
   }
@@ -95,12 +93,6 @@ export const ContactItem = styled("div")`
   @media ${device.desktop} {
     gap: 31px;
     margin-bottom: 0px;
-
-    & .route-info {
-      font-size: 28px;
-
-      line-height: 28px;
-    }
   }
 `;
 

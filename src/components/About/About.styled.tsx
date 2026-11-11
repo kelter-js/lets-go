@@ -9,19 +9,14 @@ export const StaticBackground = styled("img")`
 
   width: 100%;
 
-  @media ${device.tablet} {
-    position: absolute;
+  @media ${device.tablet} and ${device.maxTablet} {
     top: 221px;
     left: -40px;
     width: 100vw;
   }
 
   @media ${device.desktop} {
-    position: absolute;
     top: -98px;
-    left: 0px;
-    width: 100%;
-    z-index: 0;
   }
 `;
 
@@ -52,16 +47,18 @@ export const Container = styled("div")`
     }
   }
 
-  @media ${device.desktop} {
+  @media ${device.tablet} {
     position: relative;
+    border-bottom-left-radius: 35px;
+    border-bottom-right-radius: 35px;
+  }
+
+  @media ${device.desktop} {
     background-color: var(--sub-brand-color);
     margin: 0px;
     padding: 0 60px;
     padding-top: 11px;
     z-index: 20;
-
-    border-bottom-left-radius: 35px;
-    border-bottom-right-radius: 35px;
   }
 
   @media ${device.tablet} and ${device.maxTablet} {
@@ -69,11 +66,7 @@ export const Container = styled("div")`
     background-color: var(--main-color);
     margin-bottom: 0px;
 
-    border-bottom-left-radius: 35px;
-    border-bottom-right-radius: 35px;
-
     z-index: 999;
-    position: relative;
 
     &::before {
       content: "";
@@ -99,11 +92,12 @@ export const Container = styled("div")`
     color: var(--white);
     z-index: 1;
 
-    @media ${device.tablet} and ${device.maxTablet} {
-      font-family: var(--font-family);
+    @media ${device.tablet} {
       font-size: 60px;
-
       line-height: 70px;
+    }
+
+    @media ${device.tablet} and ${device.maxTablet} {
       text-align: center;
     }
 
@@ -112,8 +106,6 @@ export const Container = styled("div")`
       width: 418px;
       margin-top: 99px;
       margin-left: 67px;
-      font-size: 60px;
-      line-height: 70px;
       text-align: start;
     }
   }
@@ -128,24 +120,23 @@ export const Promo = styled("div")`
   padding-top: 48px;
   padding-left: 50px;
 
-  @media ${device.tablet} and ${device.maxTablet} {
+  @media ${device.tablet} {
     position: absolute;
+    padding: 0;
+    background-color: unset;
+  }
+
+  @media ${device.tablet} and ${device.maxTablet} {
     top: 297px;
     left: 72px;
     width: calc(100% - 72px);
-    background-color: unset;
-    padding: 0;
   }
 
   @media ${device.desktop} {
-    position: absolute;
     top: 122px;
     left: unset;
     right: 83px;
     width: 264px;
-    padding: 0px;
-
-    background-color: unset;
   }
 `;
 
@@ -220,32 +211,35 @@ export const AboutText = styled("div")`
     text-align: left;
   }
 
-  @media ${device.tablet} and ${device.maxTablet} {
+  @media ${device.tablet} {
     gap: 45px;
     width: 264px;
 
     & .annotation {
       font-size: 28px;
-      line-height: 33px;
     }
 
     & .author {
       font-size: 21px;
+    }
+  }
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    & .annotation {
+      line-height: 33px;
+    }
+
+    & .author {
       line-height: 25px;
     }
   }
 
   @media ${device.desktop} {
-    gap: 45px;
-    width: 264px;
-
     & .annotation {
-      font-size: 28px;
       line-height: 32px;
     }
 
     & .author {
-      font-size: 21px;
       line-height: 24px;
     }
   }
@@ -261,17 +255,18 @@ export const Guide = styled("div")`
   border-bottom-left-radius: 20px;
   border-bottom-right-radius: 20px;
 
-  @media ${device.tablet} and ${device.maxTablet} {
-    left: unset;
+  @media ${device.tablet} {
     width: 100%;
     background-color: unset;
   }
 
+  @media ${device.tablet} and ${device.maxTablet} {
+    left: unset;
+  }
+
   @media ${device.desktop} {
     height: 584px;
-    width: 100%;
     position: static;
-    background-color: unset;
   }
 `;
 
@@ -361,33 +356,31 @@ export const ServiceDetails = styled("div")`
     text-align: left;
   }
 
-  @media ${device.tablet} and ${device.maxTablet} {
-    top: 380px;
-    margin-left: 34px;
+  @media ${device.tablet} {
     margin-right: 0px;
-    padding-top: 41px;
+
+    &::before {
+      height: 212px;
+      border-radius: 20px;
+    }
 
     & .service-details-btn {
       position: relative;
-      width: 276px;
       height: 80px;
       padding-left: 33px;
-      margin-top: 52px;
-      font-family: var(--font-family);
       font-weight: 700;
       font-size: 24px;
 
-      line-height: : 24px;
       color: var(--basic-blue-light);
       border-radius: 20px;
       text-transform: initial;
       text-align: start;
 
       &::before {
-        content: '';
+        content: "";
         position: absolute;
         top: 33px;
-        right:36px;
+        right: 36px;
         display: block;
         width: 14px;
         height: 14px;
@@ -397,45 +390,55 @@ export const ServiceDetails = styled("div")`
       }
     }
 
-    &::before {
-      content: "";
-      position: absolute;
+    & .sub-promo {
+      left: auto;
+    }
 
+    & .promo-title {
+      font-size: 45px;
+      line-height: 45px;
+    }
+
+    & .promo-description {
+      font-size: 28px;
+    }
+
+    & .promo-annotation {
+      font-size: 21px;
+    }
+  }
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    top: 380px;
+    margin-left: 34px;
+    padding-top: 41px;
+
+    & .service-details-btn {
+      width: 276px;
+      margin-top: 52px;
+    }
+
+    &::before {
       left: -33px;
       width: 89.6vw;
-      height: 212px;
-      border-radius: 20px;
     }
 
     & .sub-promo {
       height: 548px;
       width: 376px;
-      left: auto;
       top: 48px;
       right: -19%;
-    }
-
-    & .promo-title {
-      font-size: 45px;
-
-      line-height: 45px;
     }
 
     & .promo-description {
       width: 308px;
       margin-top: 40px;
-
-      font-size: 28px;
-
       line-height: 33px;
     }
 
     & .promo-annotation {
       margin-top: 31px;
       width: 265px;
-
-      font-size: 21px;
-
       line-height: 25px;
     }
   }
@@ -447,20 +450,15 @@ export const ServiceDetails = styled("div")`
     height: auto;
     margin-left: 70px;
     margin-top: 463px;
-    margin-right: 0px;
     padding-top: 0px;
 
     &::before {
-      top:-62px;
+      top: -62px;
       left: -70px;
-      height: 212px;
       width: 212px;
-      border-radius: 20px;
     }
 
-     & .promo-title {
-      font-size: 45px;
-      line-height: 45px;
+    & .promo-title {
       margin-bottom: 57px;
     }
 
@@ -468,7 +466,6 @@ export const ServiceDetails = styled("div")`
       width: 619px;
       margin-top: 0px;
       margin-bottom: 38px;
-      font-size: 28px;
       line-height: 34px;
     }
 
@@ -476,45 +473,19 @@ export const ServiceDetails = styled("div")`
       width: 425px;
       margin-top: 0px;
       margin-bottom: 85px;
-      font-size: 21px;
       line-height: 24px;
     }
 
     & .sub-promo {
       height: 630px;
       width: 665px;
-      left: auto;
       top: unset;
       bottom: -129px;
       right: 60px;
     }
 
     & .service-details-btn {
-      position: relative;
       width: 274px;
-      height: 80px;
-      font-weight: 700;
-      font-size: 24px;
-      padding-left: 33px;
-
-      line-height: : 24px;
-      color: var(--basic-blue-light);
-      border-radius: 20px;
-      text-transform: initial;
-      text-align: start;
-
-      &::before {
-        content: '';
-        position: absolute;
-        top: 33px;
-        right: 36px;
-        display: block;
-        width: 14px;
-        height: 14px;
-        background-image: url("data:image/svg+xml,%3Csvg width='11' height='13' viewBox='0 0 11 13' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M10.1328 6.06213L-4.95911e-05 12.1243V-4.3869e-05L10.1328 6.06213Z' fill='%231D2E5B'/%3E%3C/svg%3E%0A");
-        background-repeat: no-repeat;
-        background-position: center;
-      }
     }
   }
 `;

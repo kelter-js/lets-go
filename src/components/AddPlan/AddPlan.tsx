@@ -145,6 +145,40 @@ export const AddPlan = () => {
     return content;
   };
 
+  const renderSecondStepTitle = () => {
+    const content = (
+      <>
+        <StepTitle>
+          <Typography className="step-title">Шаг 2.</Typography>
+          <Typography className="step-title">Маршрут</Typography>
+        </StepTitle>
+
+        <Typography className="description">
+          Укажите страны, которые вы хотели бы посетить.{desktop && <br />}
+          Это может быть одна или сразу несколько.
+        </Typography>
+      </>
+    );
+
+    if (desktop) {
+      return (
+        <DesktopTitleContainer>
+          <DesktopTitleData>{content}</DesktopTitleData>
+
+          <BulletsContainer>
+            {FIRST_STEP_DESKTOP_FEATURES.map((item, index) => (
+              <BulletPoint key={index} isActive={item === STEP_NAMES.SECOND}>
+                <Typography>{item}</Typography>
+              </BulletPoint>
+            ))}
+          </BulletsContainer>
+        </DesktopTitleContainer>
+      );
+    }
+
+    return content;
+  };
+
   return (
     <Container ref={containerElem}>
       <Content>
@@ -415,15 +449,7 @@ export const AddPlan = () => {
         </FirstStepContainer>
 
         <SecondStepContainer ref={secondStepElementRef}>
-          <StepTitle>
-            <Typography className="step-title">Шаг 2.</Typography>
-            <Typography className="step-title">Маршрут</Typography>
-          </StepTitle>
-
-          <Typography className="description">
-            Укажите страны, которые вы хотели бы посетить. Это может быть одна
-            или сразу несколько.
-          </Typography>
+          {renderSecondStepTitle()}
 
           <Divider className="second-step-divider" />
 
@@ -471,7 +497,7 @@ export const AddPlan = () => {
               className="route-move-back-btn"
               onClick={handleMoveToFirstStep}
             >
-              на шаг назад
+              На шаг назад
             </button>
           </ControlsContainer>
         </SecondStepContainer>

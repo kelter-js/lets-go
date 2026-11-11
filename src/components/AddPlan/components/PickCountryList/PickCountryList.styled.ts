@@ -11,6 +11,14 @@ export const Container = styled("div")`
 
     box-shadow: 0 8px 16px 0 rgba(54, 80, 148, 0.18);
   }
+
+  @media ${device.desktop} {
+    min-width: 742px;
+    width: 72.5%;
+    flex-direction: row;
+
+    box-shadow: 0 8px 16px 0 rgba(54, 80, 148, 0.18);
+  }
 `;
 
 export const RegionsList = styled("div")`
@@ -73,7 +81,9 @@ export const Region = styled("button").withConfig({
   }
 `;
 
-export const AlphabetContainer = styled("div")`
+export const AlphabetContainer = styled("div").withConfig({
+  shouldForwardProp: (prop) => prop !== "withList",
+})<{ withList: boolean }>`
   display: grid;
   grid-template-columns: repeat(5, minmax(41px, 1fr));
   grid-template-rows: repeat(5, minmax(43px, 1fr));
@@ -87,21 +97,43 @@ export const AlphabetContainer = styled("div")`
   }
 
   @media ${device.desktop} {
-    margin-top: 17px;
-    gap: 51px 70px;
-    grid-template-columns: repeat(5, 212px);
-    grid-template-rows: repeat(5, minmax(auto, 1fr));
+    margin-top: ${({ withList }) => (withList ? "17px" : "34px")};
+    margin-left: ${({ withList }) => (withList ? "0px" : "26px")};
+    margin-bottom: ${({ withList }) => (withList ? "0px" : "36px")};
+    gap: ${({ withList }) => (withList ? "51px 70px" : "14px 15px")};
+    grid-template-columns: ${({ withList }) =>
+      withList ? "repeat(5, 212px)" : "repeat(5, 60px)"};
+    grid-template-rows: ${({ withList }) =>
+      withList ? "repeat(5, minmax(auto, 1fr))" : "repeat(5, 70px)"};
   }
 `;
 
 export const SelectDateButton = styled("button").withConfig({
-  shouldForwardProp: (prop) => prop !== "isSelected",
-})<{ isSelected: boolean }>`
+  shouldForwardProp: (prop) => prop !== "isSelected" && prop !== "withList",
+})<{ isSelected: boolean; withList: boolean }>`
   border: 1px solid var(--grey-border);
   background-color: ${({ isSelected }) =>
     isSelected ? "var(--second-main-color)" : "transparent"};
 
   @media ${device.tablet} and ${device.maxTablet} {
+    font-family: var(--font-family);
+    font-weight: 500;
+    font-size: 20px;
+
+    line-height: 20px;
+    text-align: center;
+    text-transform: uppercase;
+    color: var(--basic-blue-light);
+
+    background-color: ${({ isSelected }) =>
+      isSelected ? "var(--basic-blue-light)" : "transparent"};
+    color: ${({ isSelected }) =>
+      isSelected ? "var(--white)" : "var(--basic-blue-light)"};
+  }
+
+  @media ${device.desktop} {
+    border-radius: ${({ withList }) => (withList ? "0px" : "4px")};
+
     font-family: var(--font-family);
     font-weight: 500;
     font-size: 20px;
@@ -138,7 +170,7 @@ export const FullCountriesList = styled("div").withConfig({
     text-align: start;
   }
 
-  & .title {
+  & .full-countries-list-title {
     font-family: var(--font-family);
     font-weight: 400;
     font-size: 16px;
@@ -157,7 +189,31 @@ export const FullCountriesList = styled("div").withConfig({
       height: 20px;
     }
 
-    & .title {
+    & .full-countries-list-title {
+      font-size: 20px;
+
+      line-height: 20px;
+    }
+  }
+
+  @media ${device.desktop} {
+    padding: ${({ isSelected }) =>
+      isSelected ? "37.5px 23px 37.5px 25.5px" : "35px 26px 35px 26px"};
+    width: ${({ isSelected }) => (isSelected ? "auto" : "100%")};
+    border-radius: 0px;
+
+    border: none;
+
+    border-left: ${({ isSelected }) =>
+      isSelected ? "none" : "1px solid var(--grey-border)"};
+    margin-left: ${({ isSelected }) => (isSelected ? "0px" : "102px")};
+    gap: 10px;
+
+    & button {
+      height: 20px;
+    }
+
+    & .full-countries-list-title {
       font-size: 20px;
 
       line-height: 20px;

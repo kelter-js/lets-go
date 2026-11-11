@@ -24,22 +24,25 @@ export const Container = styled("div")`
     color: var(--basic-blue-light);
   }
 
+  @media ${device.tablet} {
+    & .static-bg-directions {
+      position: absolute;
+      z-index: -1;
+    }
+  }
+
   @media ${device.tablet} and ${device.maxTablet} {
-    position: relative;
     top: -8px;
     height: 1120px;
     padding-top: 146px;
 
     & .static-bg-directions {
-      position: absolute;
       top: 147px;
       right: 40px;
-      z-index: -1;
     }
   }
 
   @media ${device.desktop} {
-    position: relative;
     top: -32px;
     height: auto;
     width: 100%;
@@ -48,10 +51,8 @@ export const Container = styled("div")`
     padding: 161px 200px 138px 130px;
 
     & .static-bg-directions {
-      position: absolute;
       top: 88px;
       right: 60px;
-      z-index: -1;
     }
 
     & .expand-btn-directions {
@@ -88,11 +89,8 @@ export const Label = styled("div")`
     color: var(--special-grey);
   }
 
-  @media ${device.tablet} and ${device.maxTablet} {
-    gap: 57px;
+  @media ${device.tablet} {
     width: auto;
-    margin-left: 50px;
-    margin-bottom: 104px;
 
     & .directions-title {
       font-size: 45px;
@@ -100,29 +98,29 @@ export const Label = styled("div")`
     }
 
     & .directions-text {
+      width: 378px;
       font-size: 28px;
       line-height: 33px;
-      width: 378px;
     }
+  }
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    gap: 57px;
+    margin-left: 50px;
+    margin-bottom: 104px;
   }
 
   @media ${device.desktop} {
     gap: 0px;
-    width: auto;
     margin-left: 0px;
     margin-bottom: 0px;
 
     & .directions-title {
-      font-size: 45px;
-      line-height: 45px;
       margin-bottom: 58px;
     }
 
     & .directions-text {
       margin-bottom: 98px;
-      width: 378px;
-      font-size: 28px;
-      line-height: 33px;
     }
   }
 `;
@@ -133,39 +131,39 @@ export const CardsContainer = styled("div")`
   gap: 11px;
   margin-bottom: 27px;
 
-  @media ${device.tablet} and ${device.maxTablet} {
+  @media ${device.tablet} {
     position: relative;
-    margin-left: 35px;
 
     &::before {
       content: "";
       position: absolute;
-      top: -38px;
-      left: -36px;
       display: block;
-      height: 141px;
-      width: 141px;
       border-radius: 20px;
       background-color: var(--special-light-grey);
     }
   }
 
+  @media ${device.tablet} and ${device.maxTablet} {
+    margin-left: 35px;
+
+    &::before {
+      top: -38px;
+      left: -36px;
+      height: 141px;
+      width: 141px;
+    }
+  }
+
   @media ${device.desktop} {
-    position: relative;
     gap: 10px;
     margin-left: 71px;
     margin-bottom: 0px;
 
     &::before {
-      content: "";
-      position: absolute;
       top: -71px;
       left: -70px;
-      display: block;
       height: 140px;
       width: 140px;
-      border-radius: 20px;
-      background-color: var(--special-light-grey);
     }
   }
 `;

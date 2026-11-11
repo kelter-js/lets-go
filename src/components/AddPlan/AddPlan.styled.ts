@@ -10,6 +10,10 @@ export const Container = styled("div")`
   @media ${device.tablet} and ${device.maxTablet} {
     height: 3468px;
   }
+
+  @media ${device.desktop} {
+    height: 3468px;
+  }
 `;
 
 export const Content = styled("div")`
@@ -44,6 +48,7 @@ export const Content = styled("div")`
   }
 
   @media ${device.desktop} {
+    height: 3000px;
     top: -152px;
     padding: 55px 60px 70px 60px;
 
@@ -303,6 +308,16 @@ export const SecondStepContainer = styled(FirstStepContainer)`
 
     & .second-step-divider {
       margin-bottom: 42px;
+    }
+  }
+
+  @media ${device.desktop} {
+    padding-top: 98px;
+    padding-bottom: 104px;
+    padding-right: 159px;
+
+    & .second-step-divider {
+      margin-bottom: 62px;
     }
   }
 `;
@@ -668,6 +683,35 @@ export const ControlsContainer = styled("div")`
       }
     }
   }
+
+  @media ${device.desktop} {
+    flex-direction: row;
+    gap: 0px;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 58px;
+
+    & .route-move-back-btn {
+      position: relative;
+      width: auto;
+      font-size: 24px;
+      text-transform: initial;
+
+      line-height: 22px;
+
+      &::before {
+        content: "";
+        position: absolute;
+        top: 4px;
+        left: -33px;
+        width: 16px;
+        height: 16px;
+        background-image: url("data:image/svg+xml,%3Csvg width='12' height='14' viewBox='0 0 12 14' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 6.92822L12 1.90735e-05L12 13.8564L0 6.92822Z' fill='%231D2E5B' /%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: center;
+      }
+    }
+  }
 `;
 
 export const CountryFieldContainer = styled("div")`
@@ -745,6 +789,31 @@ export const AddCountryButton = styled("button")`
       height: 14px;
     }
   }
+
+  @media ${device.desktop} {
+    height: 70px;
+    min-width: 735px;
+    width: 72.5%;
+    margin-bottom: 0px;
+    font-size: 20px;
+    line-height: 20px;
+
+    &::before {
+      top: 26px;
+      right: 25px;
+      height: 21px;
+      width: 21px;
+      background-image: url("data:image/svg+xml,%3Csvg width='21' height='21' viewBox='0 0 21 21' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cg opacity='0.3'%3E%3Cline y1='10' x2='20' y2='10' stroke='black' stroke-width='2'/%3E%3Cline x1='10' y1='20' x2='10' stroke='black' stroke-width='2'/%3E%3C/g%3E%3C/svg%3E%0A");
+    }
+
+    &::after {
+      top: 27px;
+      right: -54px;
+      background-color: var(--second-main-color);
+      width: 14px;
+      height: 14px;
+    }
+  }
 `;
 
 export const CountriesListContainer = styled("div")`
@@ -763,6 +832,22 @@ export const CountriesListContainer = styled("div")`
       right: 134px;
 
       height: calc(100% + 42px);
+      width: 1px;
+      background-color: var(--term-border);
+    }
+  }
+
+  @media ${device.desktop} {
+    position: relative;
+    gap: 16px;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: -62px;
+      right: 220px;
+
+      height: calc(100% + 212px);
       width: 1px;
       background-color: var(--term-border);
     }

@@ -28,10 +28,9 @@ export const Container = styled("div")`
     line-height: 18px;
     text-align: center;
     color: var(--special-grey);
-    text-align: center;
   }
 
-  @media ${device.tablet} and ${device.maxTablet} {
+  @media ${device.tablet} {
     width: 285px;
 
     & > img {
@@ -46,15 +45,8 @@ export const Container = styled("div")`
 
   @media ${device.desktop} {
     height: 483px;
-    width: 285px;
-
-    & > img {
-      width: 100%;
-    }
 
     & .tags {
-      font-size: 20px;
-      line-height: 23px;
       margin-bottom: 24px;
     }
   }
@@ -96,11 +88,7 @@ export const DescriptionBlock = styled("div")`
   border-bottom-left-radius: 15px;
   background: var(--white);
 
-  @media ${device.tablet} and ${device.maxTablet} {
-    padding: 31px 31px 27px 31px;
-  }
-
-  @media ${device.desktop} {
+  @media ${device.tablet} {
     padding: 31px 31px 27px 31px;
   }
 `;

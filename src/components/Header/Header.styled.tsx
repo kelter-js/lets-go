@@ -155,10 +155,8 @@ export const HeaderContainer = styled("div").withConfig({
     }
 
     & .main-logo {
-      position: absolute;
       top: 0px;
       left: 0px;
-      z-index: 100;
       width: 166px;
       height: 42px;
     }

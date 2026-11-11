@@ -19,13 +19,15 @@ export const FieldsetHeaderContainer = styled("div").withConfig({
     white-space: nowrap;
   }
 
-  @media ${device.tablet} and ${device.maxTablet} {
+  @media ${device.tablet} {
     display: block;
+  }
+
+  @media ${device.tablet} and ${device.maxTablet} {
     margin-top: 18px;
   }
 
   @media ${device.desktop} {
-    display: block;
     margin-top: ${({ customPosition }) =>
       customPosition ? `${customPosition}px` : "13px"};
   }
@@ -37,11 +39,7 @@ export const FieldsetHeaderFiller = styled("div")`
   margin-left: 15px;
   background-color: var(--teal);
 
-  @media ${device.tablet} and ${device.maxTablet} {
-    display: none;
-  }
-
-  @media ${device.desktop} {
+  @media ${device.tablet} {
     display: none;
   }
 `;
@@ -171,11 +169,7 @@ export const RadioContainer = styled("div")`
     margin-bottom: 0px;
   }
 
-  @media ${device.tablet} and ${device.maxTablet} {
-    margin-bottom: 0;
-  }
-
-  @media ${device.desktop} {
+  @media ${device.tablet} {
     margin-bottom: 0;
   }
 `;
@@ -188,12 +182,7 @@ export const TextFieldContainer = styled("div")`
   width: 100%;
   margin-bottom: 22px;
 
-  @media ${device.tablet} and ${device.maxTablet} {
-    min-height: 52px;
-    margin-bottom: 24px;
-  }
-
-  @media ${device.desktop} {
+  @media ${device.tablet} {
     min-height: 52px;
     margin-bottom: 24px;
   }
@@ -277,18 +266,7 @@ export const TextFieldLabel = styled("label").withConfig({
     opacity: 1;
   }
 
-  @media ${device.tablet} and ${device.maxTablet} {
-    flex-direction: row;
-    align-items: center;
-    gap: 24px;
-    min-height: 52px;
-
-    & input {
-      padding-left: 16px;
-    }
-  }
-
-  @media ${device.desktop} {
+  @media ${device.tablet} {
     flex-direction: row;
     align-items: center;
     gap: 24px;
@@ -337,11 +315,8 @@ export const ButtonExpand = styled("button")`
     border-left: 10px solid var(--basic-blue-light);
   }
 
-  @media ${device.tablet} and ${device.maxTablet} {
-    left: 50%;
-    transform: translate(-50%, 0);
+  @media ${device.tablet} {
     height: 80px;
-    max-width: 616px;
 
     &::before {
       top: 33px;
@@ -349,18 +324,18 @@ export const ButtonExpand = styled("button")`
     }
   }
 
+  @media ${device.tablet} and ${device.maxTablet} {
+    left: 50%;
+    transform: translate(-50%, 0);
+    max-width: 616px;
+  }
+
   @media ${device.desktop} {
-    height: 80px;
     width: 275px;
     padding-left: 33px;
     border-radius: 20px;
     font-size: 24px;
     line-height: 24px;
-
-    &::before {
-      top: 33px;
-      right: 35px;
-    }
   }
 `;
 

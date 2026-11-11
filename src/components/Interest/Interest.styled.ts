@@ -55,6 +55,22 @@ export const Container = styled("div")`
     color: var(--white);
   }
 
+  @media ${device.tablet} {
+    & .interest-title {
+      font-size: 45px;
+      line-height: 45px;
+    }
+
+    & .interest-description {
+      font-size: 28px;
+    }
+
+    & .interest-help {
+      font-size: 28px;
+      line-height: 30px;
+    }
+  }
+
   @media ${device.tablet} and ${device.maxTablet} {
     top: 105px;
     height: 743px;
@@ -63,23 +79,15 @@ export const Container = styled("div")`
 
     & .interest-title {
       margin-bottom: 59px;
-      font-size: 45px;
-
-      line-height: 45px;
     }
 
     & .interest-description {
       margin-bottom: 65px;
-      font-size: 28px;
-
       line-height: 32px;
     }
 
     & .interest-help {
       margin-bottom: 40px;
-      font-size: 28px;
-
-      line-height: 30px;
     }
   }
 
@@ -90,33 +98,15 @@ export const Container = styled("div")`
 
     & .interest-title {
       margin-bottom: 57px;
-      font-family: "Blogger Sans", sans-serif;
-      font-weight: 700;
-      font-size: 45px;
-
-      line-height: 45px;
-      color: var(--special-orange);
     }
 
     & .interest-description {
       margin-bottom: 60px;
-      font-family: "Blogger Sans", sans-serif;
-      font-weight: 300;
-      font-size: 28px;
-
       line-height: 31px;
-      text-align: center;
     }
 
     & .interest-help {
       margin-bottom: 43px;
-      font-family: "Blogger Sans", sans-serif;
-      font-weight: 300;
-      font-size: 28px;
-
-      line-height: 30px;
-      letter-spacing: 0.01em;
-      text-align: center;
     }
   }
 `;
@@ -158,13 +148,8 @@ export const InputContainer = styled("div")`
     }
   }
 
-  @media ${device.tablet} and ${device.maxTablet} {
-    margin-bottom: 60px;
-
+  @media ${device.tablet} {
     & input {
-      width: 75%;
-      margin-left: 51px;
-
       border: none;
       height: 80px;
       border-top-left-radius: 20px;
@@ -178,6 +163,18 @@ export const InputContainer = styled("div")`
       position: absolute;
       top: 0;
       left: unset;
+    }
+  }
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    margin-bottom: 60px;
+
+    & input {
+      width: 75%;
+      margin-left: 51px;
+    }
+
+    & .interest-send {
       right: 8px;
       width: 80px;
     }
@@ -194,19 +191,9 @@ export const InputContainer = styled("div")`
 
     & input {
       width: 72.5%;
-      border: none;
-      height: 80px;
-      border-top-left-radius: 20px;
-      border-bottom-left-radius: 20px;
     }
 
     & .interest-send {
-      border-radius: 0px;
-      border-top-right-radius: 10px;
-      border-bottom-right-radius: 10px;
-      position: absolute;
-      top: 0;
-      left: unset;
       right: 0px;
       width: 330px;
     }
@@ -254,18 +241,9 @@ export const ContactItem = styled("div")`
     color: var(--basic-yellow);
   }
 
-  @media ${device.tablet} and ${device.maxTablet} {
+  @media ${device.tablet} {
     & .contact-info {
       font-size: 28px;
-
-      line-height: 28px;
-    }
-  }
-
-  @media ${device.desktop} {
-    & .contact-info {
-      font-size: 28px;
-
       line-height: 28px;
     }
   }

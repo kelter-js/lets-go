@@ -9,15 +9,16 @@ export const Container = styled("div")`
   width: 100%;
   z-index: -1;
 
-  @media ${device.tablet} and ${device.maxTablet} {
+  @media ${device.tablet} {
     position: relative;
     height: 581px;
+  }
+
+  @media ${device.tablet} and ${device.maxTablet} {
     bottom: -35px;
   }
 
   @media ${device.desktop} {
-    position: relative;
-    height: 581px;
     top: -150px;
     bottom: unset;
   }

@@ -13,11 +13,14 @@ export const Container = styled("div")`
   border-top-left-radius: 35px;
   border-top-right-radius: 35px;
 
+  @media ${device.tablet} {
+    display: flex;
+    align-items: center;
+  }
+
   @media ${device.tablet} and ${device.maxTablet} {
     height: 140px;
     padding: 46px 40px 32px 38px;
-    display: flex;
-    align-items: center;
 
     & > img {
       height: 42px;
@@ -26,8 +29,6 @@ export const Container = styled("div")`
   }
 
   @media ${device.desktop} {
-    display: flex;
-    align-items: center;
     height: 152px;
 
     & > img {
@@ -96,8 +97,7 @@ export const CopyrightSection = styled("div")`
     color: var(--special-grey);
   }
 
-  @media ${device.tablet} and ${device.maxTablet} {
-    gap: 23px;
+  @media ${device.tablet} {
     margin-top: 0px;
 
     & .developed-by {
@@ -106,13 +106,11 @@ export const CopyrightSection = styled("div")`
     }
   }
 
+  @media ${device.tablet} and ${device.maxTablet} {
+    gap: 23px;
+  }
+
   @media ${device.desktop} {
     gap: 24px;
-    margin-top: 0px;
-
-    & .developed-by {
-      font-size: 20px;
-      line-height: 20px;
-    }
   }
 `;
