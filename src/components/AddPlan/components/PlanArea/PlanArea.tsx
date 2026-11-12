@@ -18,7 +18,7 @@ export const PlanArea: FC<PlanAreaProps> = ({
       : null;
 
   return (
-    <Container isLastOne={isLastOne}>
+    <Container isLastOne={isLastOne} isFirst={index === 0}>
       <PlanTitleContainer>
         <Typography className="title">
           {TRANSLATED_COUNTRIES[countryName]}

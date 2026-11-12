@@ -15,7 +15,7 @@ export const Container = styled("div")`
     color: var(--white);
   }
 
-  @media ${device.tablet} and ${device.maxTablet} {
+  @media ${device.tablet} {
     & .header-text {
       font-size: 60px;
       line-height: 60px;
@@ -26,8 +26,6 @@ export const Container = styled("div")`
     & .header-text {
       margin-top: 124px;
       margin-left: 99px;
-      font-size: 60px;
-      line-height: 60px;
     }
   }
 `;
@@ -223,9 +221,7 @@ export const EntityList = styled("div")`
     opacity: 0.6;
   }
 
-  @media ${device.tablet} and ${device.maxTablet} {
-    padding: 35.7px 40px 35.7px 40px;
-
+  @media ${device.tablet} {
     & .tags {
       font-size: 20px;
 
@@ -233,16 +229,14 @@ export const EntityList = styled("div")`
     }
   }
 
+  @media ${device.tablet} and ${device.maxTablet} {
+    padding: 35.7px 40px 35.7px 40px;
+  }
+
   @media ${device.desktop} {
     height: 94.5px;
     min-width: 732px;
     padding: 33px 39px 37px 39px;
-
-    & .tags {
-      font-size: 20px;
-
-      line-height: 22px;
-    }
   }
 `;
 
@@ -279,32 +273,31 @@ export const EntityContainer = styled("div")`
     z-index: 3;
   }
 
-   @media ${device.tablet} and ${device.maxTablet} {
+  @media ${device.tablet} {
     & .title {
-      top:84px;
       font-weight: 500;
       font-size: 20px;
 
       line-height: 20px;
-      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--basic-blue-light);
     }
-   }
+  }
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    & .title {
+      top: 84px;
+      letter-spacing: 0.08em;
+    }
+  }
   
   @media ${device.desktop} {
 
-  & .title {
-      top:83px;
-      left:64px;
+    & .title {
+      top: 83px;
+      left: 64px;
       width: 83px;
-      font-weight: 500;
-      font-size: 20px;
-
-      line-height: 20px;
       letter-spacing: 0.07em;
-      text-transform: uppercase;
-      color: var(--basic-blue-light);
     }
   } 
 `;
@@ -359,11 +352,7 @@ export const TransportTypesList = styled("div")`
   margin-top: 25px;
   margin-bottom: 61px;
 
-  @media ${device.tablet} and ${device.maxTablet} {
-    margin: 0;
-  }
-
-  @media ${device.desktop} {
+  @media ${device.tablet} {
     margin: 0;
   }
 `;
@@ -395,14 +384,7 @@ export const TransportContainer = styled("div").withConfig({
     height: 17px;
   }
 
-  @media ${device.tablet} and ${device.maxTablet} {
-    & img {
-      width: 23px;
-      height: 22px;
-    }
-  }
-
-  @media ${device.desktop} {
+  @media ${device.tablet} {
     & img {
       width: 23px;
       height: 22px;

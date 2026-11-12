@@ -30,6 +30,13 @@ export const Content = styled("div")`
     color: var(--basic-blue-light);
   }
 
+  @media ${device.tablet} {
+    & .title {
+      font-size: 36px;
+      line-height: 36px;
+    }
+  }
+
   @media ${device.tablet} and ${device.maxTablet} {
     top: -36px;
     height: 574px;
@@ -37,8 +44,6 @@ export const Content = styled("div")`
 
     & .title {
       margin-bottom: 48px;
-      font-size: 36px;
-      line-height: 36px;
     }
   }
 
@@ -48,8 +53,6 @@ export const Content = styled("div")`
 
     & .title {
       margin-bottom: 49px;
-      font-size: 36px;
-      line-height: 36px;
     }
   }
 `;

@@ -34,6 +34,14 @@ export const DateContainer = styled("div")`
     transform: rotate(180deg);
   }
 
+  @media ${device.tablet} {
+    & .date {
+      font-size: 36px;
+
+      line-height: 36px;
+    }
+  }
+
   @media ${device.tablet} and ${device.maxTablet} {
     margin-bottom: 39px;
     padding-top: 26px;
@@ -53,24 +61,12 @@ export const DateContainer = styled("div")`
       width: 19px;
       height: 34px;
     }
-
-    & .date {
-      font-size: 36px;
-
-      line-height: 36px;
-    }
   }
 
   @media ${device.desktop} {
     margin-bottom: 18px;
     padding-top: 28px;
     padding-bottom: 22px;
-
-    & .date {
-      font-size: 36px;
-
-      line-height: 36px;
-    }
 
     & .backward,
     & .forward {
@@ -108,10 +104,7 @@ export const WeekDatesContainer = styled("div")`
     color: var(--special-bright-orange);
   }
 
-  @media ${device.tablet} and ${device.maxTablet} {
-    gap: 60px;
-    margin-bottom: 9px;
-
+  @media ${device.tablet} {
     & .weekday {
       font-size: 18px;
 
@@ -119,17 +112,16 @@ export const WeekDatesContainer = styled("div")`
     }
   }
 
+  @media ${device.tablet} and ${device.maxTablet} {
+    gap: 60px;
+    margin-bottom: 9px;
+  }
+
   @media ${device.desktop} {
     gap: 126px;
     padding-left: 17px;
     padding-right: 110px;
     margin-bottom: 20px;
-
-    & .weekday {
-      font-size: 18px;
-
-      line-height: 18px;
-    }
   }
 `;
 export const DatesList = styled("div")`
@@ -219,12 +211,20 @@ export const DateCell = styled("div")`
     }
   }
 
-  @media ${device.tablet} and ${device.maxTablet} {
+  @media ${device.tablet} {
     & .date {
       font-size: 18px;
       line-height: 18px;
     }
 
+    & .today {
+      &::before {
+        outline: 4px solid var(--special-bright-orange);
+      }
+    }
+  }
+
+  @media ${device.tablet} and ${device.maxTablet} {
     & .available {
       &::before {
         width: 78px;
@@ -245,7 +245,6 @@ export const DateCell = styled("div")`
         top: 3px;
         width: 70px;
         height: 62px;
-        outline: 4px solid var(--special-bright-orange);
       }
     }
   }
@@ -257,11 +256,6 @@ export const DateCell = styled("div")`
     padding-left: 15px;
     gap: 9px;
     flex-direction: column;
-
-    & .date {
-      font-size: 18px;
-      line-height: 18px;
-    }
 
     & .date-description {
       color: var(--white);
@@ -287,7 +281,6 @@ export const DateCell = styled("div")`
         top: 2px;
         width: 140px;
         height: 67px;
-        outline: 4px solid var(--special-bright-orange);
       }
     }
   }
@@ -299,13 +292,15 @@ export const Container = styled("div")`
   gap: 22px;
   margin-bottom: 22px;
 
-  @media ${device.tablet} and ${device.maxTablet} {
+  @media ${device.tablet} {
     gap: 0px;
+  }
+
+  @media ${device.tablet} and ${device.maxTablet} {
     margin-bottom: 47px;
   }
 
   @media ${device.desktop} {
-    gap: 0px;
     margin-bottom: 57px;
   }
 `;

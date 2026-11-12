@@ -27,14 +27,19 @@ export const Container = styled("div")`
     width: min-content;
   }
 
+  @media ${device.tablet} {
+    & .change {
+      font-size: 20px;
+
+      line-height: 20px;
+    }
+  }
+
   @media ${device.tablet} and ${device.maxTablet} {
     height: 152px;
     padding: 0px;
 
     & .change {
-      font-size: 20px;
-
-      line-height: 20px;
       letter-spacing: 0.1em;
     }
   }
@@ -46,9 +51,6 @@ export const Container = styled("div")`
     padding: 36px 42px 36px 43px;
 
     & .change {
-      font-size: 20px;
-
-      line-height: 20px;
       letter-spacing: 0.08em;
     }
   }
@@ -69,13 +71,8 @@ export const Destination = styled("div")`
     color: var(--basic-blue-light);
   }
 
-  @media ${device.tablet} and ${device.maxTablet} {
-    padding-left: 40px;
-    padding-top: 40px;
-    padding-right: 32px;
+  @media ${device.tablet} {
     margin-bottom: 0px;
-    justify-content: space-between;
-    flex-direction: row-reverse;
 
     & .destination {
       font-size: 24px;
@@ -84,16 +81,17 @@ export const Destination = styled("div")`
     }
   }
 
+  @media ${device.tablet} and ${device.maxTablet} {
+    padding-left: 40px;
+    padding-top: 40px;
+    padding-right: 32px;
+    justify-content: space-between;
+    flex-direction: row-reverse;
+  }
+
   @media ${device.desktop} {
     gap: 36px;
-    margin-bottom: 0px;
     margin-right: auto;
-
-    & .destination {
-      font-size: 24px;
-
-      line-height: 24px;
-    }
   }
 `;
 
@@ -116,6 +114,15 @@ export const MainInfo = styled("div")`
     color: var(--basic-blue-light);
   }
 
+  @media ${device.tablet} {
+    margin-bottom: 0px;
+
+    & .info {
+      font-size: 20px;
+      line-height: 20px;
+    }
+  }
+
   @media ${device.tablet} and ${device.maxTablet} {
     height: 35px;
     flex-direction: row;
@@ -124,11 +131,8 @@ export const MainInfo = styled("div")`
     padding-left: 40px;
     padding-bottom: 15px;
     padding-right: 40px;
-    margin-bottom: 0px;
 
     & .info {
-      font-size: 20px;
-      line-height: 20px;
       letter-spacing: 0.06em;
     }
   }
@@ -137,15 +141,12 @@ export const MainInfo = styled("div")`
     flex-direction: row;
     min-width: 352px;
     margin-right: 116px;
-    margin-bottom: 0px;
 
     & .info-follower {
       margin-right: auto;
     }
 
     & .info {
-      font-size: 20px;
-      line-height: 20px;
       letter-spacing: 0.1em;
     }
   }

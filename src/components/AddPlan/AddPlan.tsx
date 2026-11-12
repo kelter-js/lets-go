@@ -179,6 +179,40 @@ export const AddPlan = () => {
     return content;
   };
 
+  const renderThirdStepTitle = () => {
+    const content = (
+      <>
+        <StepTitle>
+          <Typography className="step-title">Шаг 3.</Typography>
+          <Typography className="step-title">Развлечения</Typography>
+        </StepTitle>
+
+        <Typography className="description">
+          Наконец, расскажите о своих планах времяпровождения.{" "}
+          {!mobile && <br />}Можно писать в свободной форме и ставить тэги.
+        </Typography>
+      </>
+    );
+
+    if (desktop) {
+      return (
+        <DesktopTitleContainer>
+          <DesktopTitleData>{content}</DesktopTitleData>
+
+          <BulletsContainer>
+            {FIRST_STEP_DESKTOP_FEATURES.map((item, index) => (
+              <BulletPoint key={index} isActive={item === STEP_NAMES.THIRD}>
+                <Typography>{item}</Typography>
+              </BulletPoint>
+            ))}
+          </BulletsContainer>
+        </DesktopTitleContainer>
+      );
+    }
+
+    return content;
+  };
+
   return (
     <Container ref={containerElem}>
       <Content>
@@ -503,17 +537,9 @@ export const AddPlan = () => {
         </SecondStepContainer>
 
         <ThirdStepContainer ref={thirdStepElementRef}>
-          <StepTitle>
-            <Typography className="step-title">Шаг 3.</Typography>
-            <Typography className="step-title">Развлечения</Typography>
-          </StepTitle>
+          {renderThirdStepTitle()}
 
-          <Typography className="description">
-            Наконец, расскажите о своих планах времяпровождения.{" "}
-            {tablet && <br />}Можно писать в свободной форме и ставить тэги.
-          </Typography>
-
-          {tablet && <Divider className="third-step-divider" />}
+          {!mobile && <Divider className="third-step-divider" />}
 
           <CountriesActivitiesContainer>
             {assignedCountries.map(({ countryName, id }, index, self) => (

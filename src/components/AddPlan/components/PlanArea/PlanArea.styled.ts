@@ -2,8 +2,8 @@ import styled from "styled-components";
 import { device } from "../../../../helpers";
 
 export const Container = styled("div").withConfig({
-  shouldForwardProp: (prop) => prop !== "isLastOne",
-})<{ isLastOne: boolean }>`
+  shouldForwardProp: (prop) => prop !== "isLastOne" && prop !== "isFirst",
+})<{ isLastOne: boolean; isFirst: boolean }>`
   position: relative;
   display: flex;
   flex-direction: column;
@@ -32,13 +32,8 @@ export const Container = styled("div").withConfig({
     background-color: var(--basic-blue-light);
   }
 
-  @media ${device.tablet} and ${device.maxTablet} {
-    gap: 30px;
-
-    padding-right: 30px;
-
+  @media ${device.tablet} {
     & .textarea {
-      width: 100%;
       height: 142px;
     }
 
@@ -47,11 +42,41 @@ export const Container = styled("div").withConfig({
     }
 
     &::before {
-      top: 31px;
       left: unset;
+    }
+  }
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    gap: 30px;
+
+    padding-right: 30px;
+
+    & .textarea {
+      width: 100%;
+    }
+
+    &::before {
+      top: 31px;
       right: 6px;
       width: 2px;
       height: 248px;
+    }
+  }
+
+  @media ${device.desktop} {
+    gap: 37px;
+
+    padding-right: 113px;
+
+    & .textarea {
+      width: 81.5%;
+    }
+
+    &::before {
+      top: 30px;
+      right: 223px;
+      width: 2px;
+      height: ${({ isFirst }) => (isFirst ? "261px" : "258px")};
     }
   }
 `;
@@ -99,7 +124,7 @@ export const PlanTitleContainer = styled("div")`
     height: 24px;
   }
 
-  @media ${device.tablet} and ${device.maxTablet} {
+  @media ${device.tablet} {
     align-items: center;
     padding-left: 0px;
 
@@ -121,10 +146,25 @@ export const PlanTitleContainer = styled("div")`
 
     &::before {
       top: 18px;
-      right: -30px;
       left: unset;
       height: 14px;
       width: 14px;
+    }
+  }
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    &::before {
+      right: -30px;
+    }
+  }
+
+  @media ${device.desktop} {
+    & .title {
+      margin-left: 0px;
+    }
+
+    &::before {
+      right: 104px;
     }
   }
 `;

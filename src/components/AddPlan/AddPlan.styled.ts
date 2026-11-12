@@ -12,7 +12,7 @@ export const Container = styled("div")`
   }
 
   @media ${device.desktop} {
-    height: 3468px;
+    height: 3465px;
   }
 `;
 
@@ -37,14 +37,16 @@ export const Content = styled("div")`
     color: var(--basic-blue-light);
   }
 
-  @media ${device.tablet} and ${device.maxTablet} {
-    top: -34px;
-    padding: 53px 73px 59px 74px;
-
+  @media ${device.tablet} {
     & .title {
       font-size: 36px;
       line-height: 36px;
     }
+  }
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    top: -34px;
+    padding: 53px 73px 59px 74px;
   }
 
   @media ${device.desktop} {
@@ -54,8 +56,6 @@ export const Content = styled("div")`
 
     & .title {
       margin-left: 69px;
-      font-size: 36px;
-      line-height: 36px;
     }
   }
 `;
@@ -117,10 +117,7 @@ export const CheckboxContainer = styled("div")`
     color: var(--basic-blue-light);
   }
 
-  @media ${device.tablet} and ${device.maxTablet} {
-    margin-bottom: 27px;
-    gap: 22px;
-
+  @media ${device.tablet} {
     & .title {
       font-weight: 500;
       font-size: 20px;
@@ -128,12 +125,14 @@ export const CheckboxContainer = styled("div")`
     }
   }
 
+  @media ${device.tablet} and ${device.maxTablet} {
+    margin-bottom: 27px;
+    gap: 22px;
+  }
+
   @media ${device.desktop} {
     & .title {
       margin-left: 10px;
-      font-weight: 500;
-      font-size: 20px;
-      line-height: 20px;
       text-transform: uppercase;
     }
   }
@@ -220,13 +219,8 @@ export const FirstStepContainer = styled("div")`
     color: var(--special-grey);
   }
 
-  @media ${device.tablet} and ${device.maxTablet} {
-    margin-bottom: 39px;
-    padding: 48px 40px 56px 40px;
-    border-radius: 30px;
-
+  @media ${device.tablet} {
     & .description {
-      margin-bottom: 38px;
       font-size: 20px;
 
       line-height: 24px;
@@ -235,7 +229,6 @@ export const FirstStepContainer = styled("div")`
     & .submit-btn {
       position: relative;
       height: 80px;
-      width: 284px;
       font-size: 24px;
 
       line-height: 24px;
@@ -259,6 +252,20 @@ export const FirstStepContainer = styled("div")`
     }
   }
 
+  @media ${device.tablet} and ${device.maxTablet} {
+    margin-bottom: 39px;
+    padding: 48px 40px 56px 40px;
+    border-radius: 30px;
+
+    & .description {
+      margin-bottom: 38px;
+    }
+
+    & .submit-btn {
+      width: 284px;
+    }
+  }
+
   @media ${device.desktop} {
     margin-bottom: 44px;
     padding: 101px 152px 106px 159px;
@@ -267,35 +274,10 @@ export const FirstStepContainer = styled("div")`
     & .description {
       max-width: 581px;
       margin-bottom: 55px;
-      font-size: 20px;
-
-      line-height: 24px;
     }
 
     & .submit-btn {
-      position: relative;
-      height: 80px;
       width: 286px;
-      font-size: 24px;
-
-      line-height: 24px;
-      text-transform: inherit;
-      text-align: left;
-      padding-left: 34px;
-      padding-bottom: 27px;
-      padding-top: 29px;
-
-      &::before {
-        content: "";
-        position: absolute;
-        top: 36px;
-        right: 37px;
-        width: 14px;
-        height: 14px;
-        background-image: url("data:image/svg+xml,%3Csvg width='11' height='13' viewBox='0 0 11 13' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M10.4266 6.06226L0 12.1244V7.82013e-05L10.4266 6.06226Z' fill='%231D2E5B' /%3E%3C/svg%3E");
-        background-position: center;
-        background-repeat: no-repeat;
-      }
     }
   }
 `;
@@ -330,6 +312,12 @@ export const ThirdStepContainer = styled(FirstStepContainer)`
 
     & .third-step-divider {
       margin-bottom: 27px;
+    }
+  }
+
+  @media ${device.desktop} {
+    & .third-step-divider {
+      margin-bottom: 75px;
     }
   }
 `;
@@ -433,10 +421,9 @@ export const FieldValueContainer = styled("div")`
     width: 14px;
   }
 
-  @media ${device.tablet} and ${device.maxTablet} {
+  @media ${device.tablet} {
     & .inc {
       top: 25px;
-      right: 23px;
       width: 20px;
       height: 20px;
     }
@@ -449,6 +436,12 @@ export const FieldValueContainer = styled("div")`
     }
   }
 
+  @media ${device.tablet} and ${device.maxTablet} {
+    & .inc {
+      right: 23px;
+    }
+  }
+
   @media ${device.desktop} {
     & input {
       height: 70px;
@@ -456,17 +449,7 @@ export const FieldValueContainer = styled("div")`
     }
 
     & .inc {
-      top: 25px;
       right: 20px;
-      width: 20px;
-      height: 20px;
-    }
-
-    & .decr {
-      top: 34px;
-      left: 23px;
-      height: 2px;
-      width: 20px;
     }
   }
 `;
@@ -573,24 +556,21 @@ export const StepTitle = styled("div")`
     color: var(--basic-blue-light);
   }
 
-  @media ${device.tablet} and ${device.maxTablet} {
-    margin-bottom: 35px;
-
+  @media ${device.tablet} {
     & .step-title {
       font-size: 36px;
       line-height: 36px;
     }
   }
 
+  @media ${device.tablet} and ${device.maxTablet} {
+    margin-bottom: 35px;
+  }
+
   @media ${device.desktop} {
     flex-direction: row;
     gap: 12px;
     margin-bottom: 33px;
-
-    & .step-title {
-      font-size: 36px;
-      line-height: 36px;
-    }
   }
 `;
 
@@ -656,12 +636,11 @@ export const ControlsContainer = styled("div")`
     color: var(--basic-blue-light);
   }
 
-  @media ${device.tablet} and ${device.maxTablet} {
+  @media ${device.tablet} {
     flex-direction: row;
     gap: 0px;
     justify-content: space-between;
     align-items: center;
-    margin-top: 50px;
 
     & .route-move-back-btn {
       position: relative;
@@ -673,7 +652,6 @@ export const ControlsContainer = styled("div")`
       &::before {
         content: "";
         position: absolute;
-        top: 0px;
         left: -33px;
         width: 16px;
         height: 16px;
@@ -684,31 +662,24 @@ export const ControlsContainer = styled("div")`
     }
   }
 
+  @media ${device.tablet} and ${device.maxTablet} {
+    margin-top: 50px;
+
+    & .route-move-back-btn {
+      &::before {
+        top: 0px;
+      }
+    }
+  }
+
   @media ${device.desktop} {
-    flex-direction: row;
-    gap: 0px;
-    justify-content: space-between;
-    align-items: center;
     margin-top: 58px;
 
     & .route-move-back-btn {
-      position: relative;
-      width: auto;
-      font-size: 24px;
       text-transform: initial;
 
-      line-height: 22px;
-
       &::before {
-        content: "";
-        position: absolute;
         top: 4px;
-        left: -33px;
-        width: 16px;
-        height: 16px;
-        background-image: url("data:image/svg+xml,%3Csvg width='12' height='14' viewBox='0 0 12 14' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 6.92822L12 1.90735e-05L12 13.8564L0 6.92822Z' fill='%231D2E5B' /%3E%3C/svg%3E");
-        background-repeat: no-repeat;
-        background-position: center;
       }
     }
   }
@@ -768,10 +739,8 @@ export const AddCountryButton = styled("button")`
     background-image: url("data:image/svg+xml,%3Csvg width='14' height='14' viewBox='0 0 14 14' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cline x1='7' x2='7' y2='14' stroke='%23C2C4C9' stroke-width='2'/%3E%3Cline y1='7' x2='14' y2='7' stroke='%23C2C4C9' stroke-width='2'/%3E%3C/svg%3E%0A");
   }
 
-  @media ${device.tablet} and ${device.maxTablet} {
+  @media ${device.tablet} {
     height: 70px;
-    width: 70%;
-    margin-bottom: 50px;
 
     &::before {
       top: 26px;
@@ -783,35 +752,30 @@ export const AddCountryButton = styled("button")`
 
     &::after {
       top: 27px;
-      right: -35px;
       background-color: var(--second-main-color);
       width: 14px;
       height: 14px;
     }
   }
 
+  @media ${device.tablet} and ${device.maxTablet} {
+    width: 70%;
+    margin-bottom: 50px;
+
+    &::after {
+      right: -35px;
+    }
+  }
+
   @media ${device.desktop} {
-    height: 70px;
     min-width: 735px;
     width: 72.5%;
     margin-bottom: 0px;
     font-size: 20px;
     line-height: 20px;
 
-    &::before {
-      top: 26px;
-      right: 25px;
-      height: 21px;
-      width: 21px;
-      background-image: url("data:image/svg+xml,%3Csvg width='21' height='21' viewBox='0 0 21 21' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cg opacity='0.3'%3E%3Cline y1='10' x2='20' y2='10' stroke='black' stroke-width='2'/%3E%3Cline x1='10' y1='20' x2='10' stroke='black' stroke-width='2'/%3E%3C/g%3E%3C/svg%3E%0A");
-    }
-
     &::after {
-      top: 27px;
       right: -54px;
-      background-color: var(--second-main-color);
-      width: 14px;
-      height: 14px;
     }
   }
 `;
@@ -821,35 +785,33 @@ export const CountriesListContainer = styled("div")`
   flex-direction: column;
   gap: 22px;
 
-  @media ${device.tablet} and ${device.maxTablet} {
+  @media ${device.tablet} {
     position: relative;
     gap: 16px;
 
     &::before {
       content: "";
       position: absolute;
-      top: -42px;
-      right: 134px;
-
-      height: calc(100% + 42px);
       width: 1px;
       background-color: var(--term-border);
     }
   }
 
-  @media ${device.desktop} {
-    position: relative;
-    gap: 16px;
-
+  @media ${device.tablet} and ${device.maxTablet} {
     &::before {
-      content: "";
-      position: absolute;
+      top: -42px;
+      right: 134px;
+
+      height: calc(100% + 42px);
+    }
+  }
+
+  @media ${device.desktop} {
+    &::before {
       top: -62px;
       right: 220px;
 
       height: calc(100% + 212px);
-      width: 1px;
-      background-color: var(--term-border);
     }
   }
 `;
@@ -862,5 +824,9 @@ export const CountriesActivitiesContainer = styled("div")`
 
   @media ${device.tablet} and ${device.maxTablet} {
     gap: 42px;
+  }
+
+  @media ${device.desktop} {
+    gap: 47px;
   }
 `;
