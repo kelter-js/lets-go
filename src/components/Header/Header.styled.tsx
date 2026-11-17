@@ -24,6 +24,19 @@ export const IconContainer = styled("div").withConfig({
   width: 50px;
   border-radius: 50%;
   background-color: ${({ backgroundColor }) => backgroundColor};
+  cursor: pointer;
+
+  &.icon-container-phone:hover {
+    background-color: var(--special-orange-hover);
+  }
+
+  &.icon-container-email:hover {
+    background-color: var(--special-orange);
+  }
+
+  &:active > img {
+    opacity: 0.3;
+  }
 
   & .phone-icon,
   & .email-icon {
@@ -49,6 +62,14 @@ export const SocialContainer = styled("div")`
     text-transform: uppercase;
     color: var(--basic-blue);
   }
+
+  & .authorization-btn:hover {
+    background: var(--special-yellow-dark);
+  }
+
+  & .authorization-btn:active {
+    color: var(--basic-blue-active);
+  }
 `;
 
 export const MenuList = styled("div").withConfig({
@@ -71,6 +92,14 @@ export const MenuList = styled("div").withConfig({
   & a {
     text-decoration: none;
     color: inherit;
+  }
+
+  & a:hover {
+    color: var(--basic-yellow);
+  }
+
+  & a:active {
+    opacity: 0.3;
   }
 
   & li {

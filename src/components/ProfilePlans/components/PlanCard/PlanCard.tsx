@@ -15,7 +15,7 @@ export const PlanCard: FC<PlanCardProps> = ({
   dateTo,
   destination,
 }) => {
-  const { mobile, tablet } = useGetResolution();
+  const { tablet } = useGetResolution();
 
   return (
     <Container>

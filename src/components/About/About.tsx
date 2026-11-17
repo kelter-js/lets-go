@@ -68,14 +68,6 @@ const STEPS_TABLET = [
 export const About = () => {
   const { tablet, desktop } = useGetResolution();
 
-  const getBackgroundSource = () => {
-    if (tablet) {
-      return "/image/globe-back-tablet.png";
-    }
-
-    return "/image/globe-back-desktop.png";
-  };
-
   const steps = useMemo(() => {
     if (tablet) {
       return STEPS_TABLET;

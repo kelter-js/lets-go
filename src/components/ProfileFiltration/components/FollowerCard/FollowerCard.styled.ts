@@ -40,9 +40,7 @@ export const Container = styled("div").withConfig({
       isOnline ? "var(--special-green)" : "var(--status-offline)"};
   }
 
-  @media ${device.tablet} and ${device.maxTablet} {
-    padding: 35px 25px 25px 35px;
-
+  @media ${device.tablet} {
     &::before {
       display: none;
     }
@@ -58,26 +56,16 @@ export const Container = styled("div").withConfig({
     }
   }
 
+  @media ${device.tablet} and ${device.maxTablet} {
+    padding: 35px 25px 25px 35px;
+  }
+
   @media ${device.desktop} {
     flex-direction: row;
     justify-content: space-between;
     height: 285px;
     min-width: 949px;
     padding: 46px 43px 42px 339px;
-
-    &::before {
-      display: none;
-    }
-
-    & .follower-card-submit-btn {
-      max-width: 150px;
-      width: 100%;
-      height: 50px;
-      font-weight: 700;
-      font-size: 20px;
-
-      line-height: 20px;
-    }
   }
 `;
 
@@ -102,7 +90,7 @@ export const Header = styled("div")`
     color: var(--special-grey);
   }
 
-  @media ${device.tablet} and ${device.maxTablet} {
+  @media ${device.tablet} {
     & .tag-title {
       font-size: 20px;
       line-height: 23px;
@@ -112,12 +100,6 @@ export const Header = styled("div")`
 
   @media ${device.desktop} {
     position: static;
-
-    & .tag-title {
-      font-size: 20px;
-      line-height: 23px;
-      color: var(--black);
-    }
   }
 `;
 
@@ -152,6 +134,14 @@ export const AvatarContainer = styled("div").withConfig({
     border-radius: 50%;
   }
 
+  @media ${device.tablet} {
+    & .avatar-container {
+      &::before {
+        display: none;
+      }
+    }
+  }
+
   @media ${device.tablet} and ${device.maxTablet} {
     gap: 29px;
     margin-bottom: 22px;
@@ -160,12 +150,6 @@ export const AvatarContainer = styled("div").withConfig({
       height: 190px;
       width: 190px;
       border-radius: 20px;
-    }
-
-    & .avatar-container {
-      &::before {
-        display: none;
-      }
     }
   }
 
@@ -184,12 +168,6 @@ export const AvatarContainer = styled("div").withConfig({
       height: 285px;
       width: 285px;
       border-radius: 0px;
-    }
-
-    & .avatar-container {
-      &::before {
-        display: none;
-      }
     }
   }
 `;
@@ -221,7 +199,7 @@ export const TitleContainer = styled("div").withConfig({
     color: var(--basic-blue);
   }
 
-  @media ${device.tablet} and ${device.maxTablet} {
+  @media ${device.tablet} {
     width: 100%;
     gap: 0px;
 
@@ -230,7 +208,6 @@ export const TitleContainer = styled("div").withConfig({
       width: max-content;
       font-size: 30px;
       line-height: 30px;
-      margin-bottom: 19px;
 
       &::before {
         content: "";
@@ -238,7 +215,6 @@ export const TitleContainer = styled("div").withConfig({
         height: 9px;
         width: 9px;
         top: 11px;
-        right: -30px;
         border-radius: 50%;
         background-color: ${({ isOnline }) =>
           isOnline ? "var(--special-green)" : "var(--status-offline)"};
@@ -251,34 +227,25 @@ export const TitleContainer = styled("div").withConfig({
     }
   }
 
+  @media ${device.tablet} and ${device.maxTablet} {
+    & .title {
+      margin-bottom: 19px;
+
+      &::before {
+        right: -30px;
+      }
+    }
+  }
+
   @media ${device.desktop} {
-    width: 100%;
     max-width: 256px;
-    gap: 0px;
 
     & .title {
-      position: relative;
-      width: max-content;
-      font-size: 30px;
-      line-height: 30px;
       margin-bottom: 20px;
 
       &::before {
-        content: "";
-        position: absolute;
-        height: 9px;
-        width: 9px;
-        top: 11px;
         left: -26px;
-        border-radius: 50%;
-        background-color: ${({ isOnline }) =>
-          isOnline ? "var(--special-green)" : "var(--status-offline)"};
       }
-    }
-
-    & .amount-of-likes {
-      font-size: 20px;
-      line-height: 20px;
     }
   }
 `;
@@ -290,16 +257,18 @@ export const TagsList = styled("div")`
   margin-left: 8px;
   margin-bottom: 15.85px;
 
+  @media ${device.tablet} {
+    margin-left: 0px;
+  }
+
   @media ${device.tablet} and ${device.maxTablet} {
     width: 61%;
     margin-bottom: 41px;
-    margin-left: 0px;
   }
 
   @media ${device.desktop} {
     width: 89%;
     margin-bottom: 45px;
-    margin-left: 0px;
   }
 `;
 
@@ -399,24 +368,21 @@ export const CountryItem = styled("div")`
     color: var(--basic-blue-light);
   }
 
-  @media ${device.tablet} and ${device.maxTablet} {
-    gap: 11px;
-    align-items: flex-end;
-
+  @media ${device.tablet} {
     & .country-title {
       font-size: 20px;
       line-height: 20px;
     }
   }
 
+  @media ${device.tablet} and ${device.maxTablet} {
+    gap: 11px;
+    align-items: flex-end;
+  }
+
   @media ${device.desktop} {
     align-items: center;
     gap: 18px;
-
-    & .country-title {
-      font-size: 20px;
-      line-height: 20px;
-    }
   }
 `;
 
@@ -429,28 +395,26 @@ export const ProfileFooterData = styled("div")`
     margin-top: 10px;
   }
 
-  @media ${device.tablet} and ${device.maxTablet} {
-    position: absolute;
-    top: 38px;
-    right: 25px;
-    flex-direction: column;
-    justify-content: center;
+  @media ${device.tablet} {
     align-items: center;
-    gap: 15px;
 
     & .user-badge {
       margin-top: 0px;
     }
   }
 
+  @media ${device.tablet} and ${device.maxTablet} {
+    position: absolute;
+    top: 38px;
+    right: 25px;
+    flex-direction: column;
+    justify-content: center;
+    gap: 15px;
+  }
+
   @media ${device.desktop} {
-    align-items: center;
     gap: 44px;
     margin-bottom: 0px;
-
-    & .user-badge {
-      margin-top: 0px;
-    }
   }
 `;
 
@@ -463,12 +427,7 @@ export const TransportType = styled("div")`
   width: 32px;
   height: 32px;
 
-  @media ${device.tablet} and ${device.maxTablet} {
-    background-color: unset;
-    border-radius: unset;
-  }
-
-  @media ${device.desktop} {
+  @media ${device.tablet} {
     background-color: unset;
     border-radius: unset;
   }
@@ -501,10 +460,12 @@ export const TransportContainer = styled("div").withConfig({
     height: 17px;
   }
 
+  @media ${device.tablet} {
+    margin-top: 0px;
+  }
+
   @media ${device.tablet} and ${device.maxTablet} {
     flex-direction: column;
-
-    margin-top: 0px;
 
     & img {
       width: 26px;
@@ -513,8 +474,6 @@ export const TransportContainer = styled("div").withConfig({
   }
 
   @media ${device.desktop} {
-    margin-top: 0px;
-
     & img {
       width: 22px;
       height: 24px;

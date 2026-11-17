@@ -15,24 +15,21 @@ export const Container = styled("div")`
     color: var(--white);
   }
 
-  @media ${device.tablet} and ${device.maxTablet} {
-    padding-top: 50px;
-    padding-bottom: 62px;
-
+  @media ${device.tablet} {
     & .header-text {
       font-size: 60px;
       line-height: 20px;
     }
   }
 
+  @media ${device.tablet} and ${device.maxTablet} {
+    padding-top: 50px;
+    padding-bottom: 62px;
+  }
+
   @media ${device.desktop} {
     padding-top: 130px;
     padding-bottom: 77px;
-
-    & .header-text {
-      font-size: 60px;
-      line-height: 20px;
-    }
   }
 `;
 
@@ -67,30 +64,30 @@ export const ProfilePattern = styled("div")`
     width: 55%;
   }
 
-  @media ${device.tablet} and ${device.maxTablet} {
+  @media ${device.tablet} {
     display: flex;
     justify-content: space-between;
-
-    height: 100px;
-    padding: 0 74px;
 
     &::after {
       bottom: -4px;
       height: 8px;
+    }
+  }
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    height: 100px;
+    padding: 0 74px;
+
+    &::after {
       width: 37.5%;
     }
   }
 
   @media ${device.desktop} {
-    display: flex;
-    justify-content: space-between;
-
     height: 74px;
     padding: 0 126px;
 
     &::after {
-      bottom: -4px;
-      height: 8px;
       width: 20%;
     }
   }
@@ -156,20 +153,14 @@ export const FiltrationContainer = styled("button").withConfig({
     margin-right: 23px;
   }
 
-  @media ${device.tablet} and ${device.maxTablet} {
+  @media ${device.tablet} {
     position: relative;
-    top: -15px;
-    height: 154px;
     justify-content: space-between;
     padding-left: 72px;
     padding-right: 73px;
-    padding-top: 37px;
-    margin-bottom: 0px;
     border-bottom-right-radius: 45px;
     border-bottom-left-radius: 45px;
-
-    background-color: ${({ isCountryPickerOpen }) =>
-      "var(--special-light-grey)"};
+    background-color: var(--special-light-grey);
 
     & .title {
       font-size: 20px;
@@ -178,26 +169,17 @@ export const FiltrationContainer = styled("button").withConfig({
     }
   }
 
+  @media ${device.tablet} and ${device.maxTablet} {
+    top: -15px;
+    height: 154px;
+    padding-top: 37px;
+    margin-bottom: 0px;
+  }
+
   @media ${device.desktop} {
     padding-top: 92px;
-
-    position: relative;
-    justify-content: space-between;
-    padding-left: 72px;
-    padding-right: 73px;
     padding-bottom: 57px;
     margin-bottom: 43px;
-
-    border-bottom-right-radius: 45px;
-    border-bottom-left-radius: 45px;
-
-    background-color: var(--special-light-grey);
-
-    & .title {
-      font-size: 20px;
-      line-height: 20px;
-      margin-right: 0px;
-    }
   }
 `;
 
@@ -284,6 +266,21 @@ export const FiltersContainer = styled("div")`
     color: var(--basic-blue);
   }
 
+  @media ${device.tablet} {
+    & .title {
+      font-size: 30px;
+      line-height: 30px;
+    }
+
+    & .submit-filter {
+      margin: 0px;
+      max-width: unset;
+      font-size: 20px;
+
+      line-height: 20px;
+    }
+  }
+
   @media ${device.tablet} and ${device.maxTablet} {
     min-height: 550px;
     max-width: 688px;
@@ -293,8 +290,6 @@ export const FiltersContainer = styled("div")`
     padding: 37px 36px 37px 34px;
 
     & .title {
-      font-size: 30px;
-      line-height: 30px;
       margin-bottom: 38px;
     }
 
@@ -308,12 +303,7 @@ export const FiltersContainer = styled("div")`
     }
 
     & .submit-filter {
-      margin: 0px;
-      max-width: unset;
       height: 50px;
-      font-size: 20px;
-
-      line-height: 20px;
     }
 
     & .level-container {
@@ -330,19 +320,12 @@ export const FiltersContainer = styled("div")`
     padding: 46px 45px 48px 48px;
 
     & .title {
-      font-size: 30px;
-      line-height: 30px;
       margin-bottom: 34px;
     }
 
     & .submit-filter {
-      margin: 0px;
       margin-top: 29px;
-      max-width: unset;
       height: 49px;
-      font-size: 20px;
-
-      line-height: 20px;
     }
   }
 `;
@@ -448,14 +431,28 @@ export const TransportType = styled("button")`
   width: 32px;
   height: 32px;
 
+  @media ${device.tablet} {
+    height: 43px;
+  }
+
   @media ${device.tablet} and ${device.maxTablet} {
     width: 43px;
-    height: 43px;
   }
 
   @media ${device.desktop} {
     width: 44px;
-    height: 43px;
+
+    &:hover img {
+      opacity: 0.7;
+    }
+
+    &:active {
+      background-color: var(--white-active);
+    }
+
+    &:active img {
+      opacity: 0.3;
+    }
   }
 `;
 
@@ -482,17 +479,18 @@ export const RangeInputContainer = styled("div")`
     transform: translate(-50%, 0);
   }
 
-  @media ${device.tablet} and ${device.maxTablet} {
+  @media ${device.tablet} {
     height: 46px;
-    width: 148px;
     margin-bottom: 0px;
+  }
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    width: 148px;
     padding: 15px 21px 11px 27px;
   }
 
   @media ${device.desktop} {
-    height: 46px;
     width: 192px;
-    margin-bottom: 0px;
     padding: 14px 29px 13px 26px;
   }
 `;
@@ -549,18 +547,18 @@ export const FieldInput = styled("input")`
   border: none;
   height: 13px;
 
-  @media ${device.tablet} and ${device.maxTablet} {
+  @media ${device.tablet} {
     height: 16px;
-    width: 36px;
     line-height: 20px;
     font-size: 20px;
   }
 
+  @media ${device.tablet} and ${device.maxTablet} {
+    width: 36px;
+  }
+
   @media ${device.desktop} {
-    height: 16px;
     width: 35px;
-    line-height: 20px;
-    font-size: 20px;
   }
 `;
 
@@ -639,17 +637,12 @@ export const CountryPickerContainer = styled("div")`
     color: var(--special-grey);
   }
 
-  @media ${device.tablet} and ${device.maxTablet} {
-    top: 123px;
-    height: 608px;
-    border-bottom-right-radius: 45px;
-    border-bottom-left-radius: 45px;
+  @media ${device.tablet} {
     padding: 0px;
     z-index: 1000;
 
     & .picker-container {
       justify-content: space-between;
-      width: 615px;
       margin: 0 auto;
       box-shadow: none;
 
@@ -661,12 +654,10 @@ export const CountryPickerContainer = styled("div")`
     & .alphabet-container {
       border-right: none;
       padding: 0px;
-      padding-right: 100px;
     }
 
     & .region-picker-container {
       position: absolute;
-      top: -46px;
       left: 72px;
       flex-direction: row;
       margin: 0px;
@@ -681,16 +672,10 @@ export const CountryPickerContainer = styled("div")`
 
       line-height: 60px;
       color: var(--sub-brand-color);
-      opacity: 0.3;
-    }
-
-    & .selected-btn {
-      opacity: 1;
     }
 
     & .countries-list {
       padding: 0;
-      gap: 15px;
       width: 122px;
 
       & .country-title {
@@ -701,63 +686,60 @@ export const CountryPickerContainer = styled("div")`
     }
   }
 
-  @media ${device.desktop} {
-    height: auto;
-    top: 149px;
-    padding: 0px;
-    z-index: 1000;
-    background-color: var(--second-main-color);
+  @media ${device.tablet} and ${device.maxTablet} {
+    top: 123px;
+    height: 608px;
+    border-bottom-right-radius: 45px;
+    border-bottom-left-radius: 45px;
 
     & .picker-container {
-      justify-content: space-between;
-      width: 1171px;
-      margin: 0 auto;
-      box-shadow: none;
-
-      & .country-title {
-        text-transform: capitalize;
-      }
+      width: 615px;
     }
 
     & .alphabet-container {
-      border-right: none;
-      padding: 0px;
+      padding-right: 100px;
     }
 
     & .region-picker-container {
-      position: absolute;
+      top: -46px;
+    }
+
+    & .selector-btn {
+      opacity: 0.3;
+    }
+
+    & .selected-btn {
+      opacity: 1;
+    }
+
+    & .countries-list {
+      gap: 15px;
+    }
+  }
+
+  @media ${device.desktop} {
+    height: auto;
+    top: 149px;
+    background-color: var(--second-main-color);
+
+    & .picker-container {
+      width: 1171px;
+    }
+
+    & .region-picker-container {
       top: -66px;
-      left: 72px;
-      flex-direction: row;
-      margin: 0px;
-      gap: 28px;
     }
 
     & .selector-btn {
       display: flex;
       flex-direction: column;
       gap: 30px;
-      background: none;
-      border: none;
-
-      font-size: 60px;
-
-      line-height: 60px;
-      color: var(--sub-brand-color);
       text-align: start;
       opacity: 1;
     }
 
     & .countries-list {
-      padding: 0;
       gap: 14px;
-      width: 122px;
-
-      & .country-title {
-        font-size: 20px;
-
-        line-height: 30px;
-      }
     }
   }
 `;
@@ -788,17 +770,18 @@ export const CloseButton = styled("button")`
     color: var(--sub-brand-color);
   }
 
-  @media ${device.tablet} and ${device.maxTablet} {
+  @media ${device.tablet} {
     height: 100px;
-    width: 615px;
     margin: 0 auto;
+  }
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    width: 615px;
     margin-top: 78px;
   }
 
   @media ${device.desktop} {
-    height: 100px;
     width: calc(100% - 120px);
-    margin: 0 auto;
     margin-top: 49px;
     margin-bottom: 30px;
   }
@@ -969,25 +952,23 @@ export const ControlsContainer = styled("div")`
     transform: rotate(180deg);
   }
 
-  @media ${device.tablet} and ${device.maxTablet} {
+  @media ${device.tablet} {
     height: 100px;
-    width: calc(100% - 80px);
-    padding: 40px 35px 40px 48px;
 
     &::before {
       display: none;
     }
   }
 
+  @media ${device.tablet} and ${device.maxTablet} {
+    width: calc(100% - 80px);
+    padding: 40px 35px 40px 48px;
+  }
+
   @media ${device.desktop} {
     align-items: center;
-    height: 100px;
     width: 65.9%;
     margin-left: 60px;
     padding: 25px 41px 25px 49px;
-
-    &::before {
-      display: none;
-    }
   }
 `;

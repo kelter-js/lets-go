@@ -3,6 +3,7 @@ import { AddPlan } from "../../components/AddPlan";
 import { Footer } from "../../components/Footer";
 import { Header } from "../../components/Header";
 import { ProfileEdit } from "../../components/ProfileEdit";
+import { TAGS } from "../../components/ProfileEdit/constants";
 import { ProfilePlans } from "../../components/ProfilePlans";
 import { MainContainer } from "../Main/Main.styled";
 import { COUNTRIES } from "../../components/AddPlan/constants";
@@ -12,6 +13,7 @@ import { usePreventScroll } from "../../hooks/usePreventScroll";
 import { useGetResolution } from "../../hooks/useGetResolutions";
 
 const DEFAULT_VALUES = {
+  tags: TAGS.join(" "),
   followers: 2,
   duration: 3,
   childrensAllowed: true,
@@ -28,6 +30,7 @@ export interface Country {
 }
 
 export interface FormValues {
+  tags: string;
   followers: number;
   duration: number;
   childrensAllowed: boolean;

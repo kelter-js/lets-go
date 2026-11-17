@@ -31,10 +31,13 @@ export const Container = styled("div").withConfig({
     color: var(--basic-blue-light);
   }
 
+  @media ${device.tablet} {
+    padding-top: 0px;
+  }
+
   @media ${device.tablet} and ${device.maxTablet} {
     flex-direction: row;
     border-top: none;
-    padding-top: 0px;
     margin-bottom: 25px;
 
     & .open-filter-field-btn {
@@ -48,7 +51,6 @@ export const Container = styled("div").withConfig({
   }
 
   @media ${device.desktop} {
-    padding-top: 0px;
     border: none;
 
     & .filter-section-title {

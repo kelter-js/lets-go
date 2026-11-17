@@ -17,10 +17,8 @@ export const Header: FC<{ backgroundColor?: string }> = ({
   const location = useLocation();
   const { isMenuOpen } = useApp();
   const handleNavigate = useHandleNavitaion();
-  console.log("are we here?", location);
   const isMainPage = location.pathname === "/";
   const isScrolledViewPort = useScrollRenderHeader();
-  console.log("isScrolledViewPort", isScrolledViewPort);
 
   return (
     <S.HeaderContainer
@@ -71,11 +69,17 @@ export const Header: FC<{ backgroundColor?: string }> = ({
 
       <AdaptiveWrapper isDesktop>
         <S.SocialContainer>
-          <S.IconContainer backgroundColor="var(--special-orange)">
+          <S.IconContainer
+            backgroundColor="var(--special-orange)"
+            className="icon-container-phone"
+          >
             <Icon iconName="/icons/phone_desktop.svg" className="phone-icon" />
           </S.IconContainer>
 
-          <S.IconContainer backgroundColor="var(--special-yellow-dark)">
+          <S.IconContainer
+            backgroundColor="var(--special-yellow-dark)"
+            className="icon-container-email"
+          >
             <Icon iconName="/icons/email_desktop.svg" className="email-icon" />
           </S.IconContainer>
           <Button className="authorization-btn">авторизация</Button>

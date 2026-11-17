@@ -446,7 +446,13 @@ export const AddPlan = () => {
                       <FieldValueContainer>
                         <button
                           onClick={() => {
-                            field.onChange(Number(getValues("duration")) - 1);
+                            const value = getValues("duration");
+
+                            if (value === 2) {
+                              return;
+                            }
+
+                            field.onChange(Number(value) - 1);
                           }}
                           className="decr"
                         >

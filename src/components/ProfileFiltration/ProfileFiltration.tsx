@@ -37,7 +37,7 @@ import { REGIONS, REGIONS_TRANSLATED } from "../AddPlan/constants";
 
 export const ProfileFiltration = () => {
   const [page, setPage] = useState(1);
-  const { watch, setValue, getValues, control } = useFormContext<FormValues>();
+  const { watch, setValue, control } = useFormContext<FormValues>();
 
   const [isCountryPickerOpen, setCountryPickerOpen] = useState(false);
 

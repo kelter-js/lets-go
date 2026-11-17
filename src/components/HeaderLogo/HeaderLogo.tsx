@@ -1,7 +1,6 @@
 import type { FC } from "react";
 import { AdaptiveWrapper } from "../common/AdaptiveWrapper";
 import type { HeaderLogoProps } from "./types";
-import { Icon } from "../Icon";
 
 export const HeaderLogo: FC<HeaderLogoProps> = ({ isOpen }) => {
   return (

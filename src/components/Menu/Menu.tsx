@@ -16,14 +16,6 @@ export const Menu = () => {
   const location = useLocation();
   const isMainPage = location.pathname === "/";
 
-  const getBackgroundSource = () => {
-    if (tablet) {
-      return "/image/globe-back-tablet.png";
-    }
-
-    return "/image/globe-back-desktop.png";
-  };
-
   return (
     <>
       <AdaptiveWrapper isMobile isTablet>

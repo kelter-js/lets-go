@@ -51,6 +51,7 @@ a {
 html {
   --black: #000;
   --white: #fff;
+  --white-active: #e2e5f1;
   --light-grey: #ccc;
   --bright-grey: #d6d9e6;
   --special-bright-orange: #ff5c23;
@@ -59,6 +60,10 @@ html {
   --brand-color: #151b35;
   --second-main-color: #edeff6;
   --grey-border: #cbced9;
+  --field-border-hover: #959bb2;
+  --qnt-btn-hover: #999;
+  --qnt-btn-active: #e5e5e5;
+  --grey-border-hover: #aeb4cb;
   --modal-button: #f3f4f8;
   --special-light-grey: #e2e5f2;
   --special-dark-grey: #d6daed;
@@ -68,12 +73,15 @@ html {
   --icon-bg: #121936;
   --darker-yellow: #ffa530;
   --special-orange: #ff8d30;
+  --special-orange-hover: #f26926;
   --secondary-orange: #f3c72b;
   --brand-main-color-desktop: #161c34;
   --sub-grey-bg: #e6e8f1;
   --basic-blue: #161c35;
+  --basic-blue-active: rgba(22, 28, 53, 0.3);
   --dark-blue: #141b3b;
   --special-blue-light: #dfe3f0;
+  --special-blue-light-hover: #d1d7e9;
   --special-blue-dark: #d4d9eb;
   --special-yellow-dark: #ffbd30;
   --basic-blue-light: #1d2e5b;

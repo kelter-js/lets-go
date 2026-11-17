@@ -1,13 +1,58 @@
-import { useMemo } from "react";
+import { useEffect, useMemo, useRef } from "react";
+import {
+  Controller,
+  useFormContext,
+  type ControllerRenderProps,
+} from "react-hook-form";
+import type { FormValues } from "../../modules/Form/Form";
 import { useGetResolution } from "../../hooks/useGetResolutions";
 import { Badge } from "../common/Badge";
 import { Typography } from "../common/Typography";
 import { Icon } from "../Icon";
-import { TAGS, TRANSPORT_TYPES } from "./constants";
+import { TRANSPORT_TYPES } from "./constants";
 import * as S from "./ProfileEdit.styled";
+
+type EditableTagsProps = Pick<
+  ControllerRenderProps<FormValues, "tags">,
+  "value" | "onChange" | "onBlur" | "ref"
+>;
+
+const EditableTags = ({
+  value,
+  onChange,
+  onBlur,
+  ref: fieldRef,
+}: EditableTagsProps) => {
+  const elementRef = useRef<HTMLSpanElement | null>(null);
+
+  useEffect(() => {
+    const element = elementRef.current;
+    if (element && element.textContent !== value) {
+      element.textContent = value;
+    }
+  }, [value]);
+
+  return (
+    <span
+      ref={(node) => {
+        elementRef.current = node;
+        fieldRef(node);
+      }}
+      className="tags"
+      role="textbox"
+      aria-label="Теги"
+      contentEditable
+      suppressContentEditableWarning
+      spellCheck={false}
+      onInput={(event) => onChange(event.currentTarget.textContent ?? "")}
+      onBlur={onBlur}
+    />
+  );
+};
 
 export const ProfileEdit = () => {
   const { mobile, tablet, desktop } = useGetResolution();
+  const { control } = useFormContext<FormValues>();
 
   const avatar = useMemo(() => {
     if (desktop) {
@@ -47,7 +92,11 @@ export const ProfileEdit = () => {
         <S.EntityContainer>
           <Typography className="title">ТЭГИ</Typography>
           <S.EntityList>
-            <Typography className="tags">{TAGS.join(" ")}</Typography>
+            <Controller
+              control={control}
+              name="tags"
+              render={({ field }) => <EditableTags {...field} />}
+            />
           </S.EntityList>
         </S.EntityContainer>
 

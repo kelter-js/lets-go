@@ -142,6 +142,14 @@ export const ProfileContainer = styled("div")`
       border-bottom-right-radius: 20px;
       z-index: 9999;
     }
+
+    & .change-photo-btn:hover {
+      background-color: var(--special-blue-light-hover);
+    }
+
+    & .change-photo-btn:active {
+      color: var(--basic-blue-active);
+    }
   }
 `;
 
@@ -211,6 +219,15 @@ export const EntityList = styled("div")`
   border-radius: 10px;
   padding: 28px 28px 27px 25px;
 
+  &:hover {
+    border: 1px solid var(--grey-border-hover);
+  }
+
+  &:active,
+  &:focus-within {
+    border: 1px solid var(--basic-blue);
+  }
+
   & .tags {
     font-family: var(--font-family);
     font-weight: 400;
@@ -219,6 +236,11 @@ export const EntityList = styled("div")`
     line-height: 18px;
     color: var(--special-grey);
     opacity: 0.6;
+  }
+
+  &:active .tags,
+  &:focus-within .tags {
+    opacity: 1;
   }
 
   @media ${device.tablet} {

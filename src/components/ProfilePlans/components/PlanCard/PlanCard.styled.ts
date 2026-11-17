@@ -23,6 +23,14 @@ export const Container = styled("div")`
     opacity: 0.3;
   }
 
+  & .change:hover {
+    opacity: 0.6;
+  }
+
+  & .change:active {
+    opacity: 0.1;
+  }
+
   & button {
     width: min-content;
   }

@@ -13,18 +13,14 @@ export const MainContainer = styled("main").withConfig({
     bottom: 0px;
   }
 
-  @media ${device.tablet} and ${device.maxTablet} {
+  @media ${device.tablet} {
     position: ${({ isMenuOpen }) => (isMenuOpen ? "static" : "relative")};
-    padding-top: 40px;
     background: ${({ backgroundColor }) =>
       backgroundColor ?? "var(--main-color)"};
     z-index: 0;
   }
 
-  @media ${device.desktop} {
-    position: ${({ isMenuOpen }) => (isMenuOpen ? "static" : "relative")};
-    background: ${({ backgroundColor }) =>
-      backgroundColor ?? "var(--main-color)"};
-    z-index: 0;
+  @media ${device.tablet} and ${device.maxTablet} {
+    padding-top: 40px;
   }
 `;
