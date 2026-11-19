@@ -12,7 +12,7 @@ export const Container = styled("div").withConfig({
   background-color: var(--white);
   border-radius: 20px;
 
-  & .follower-card-submit-btn {
+  & .candidate-card-submit-btn {
     border-radius: 25px;
     max-width: 230px;
     width: 100%;
@@ -45,7 +45,7 @@ export const Container = styled("div").withConfig({
       display: none;
     }
 
-    & .follower-card-submit-btn {
+    & .candidate-card-submit-btn {
       max-width: 150px;
       width: 100%;
       height: 50px;

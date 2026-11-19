@@ -5,13 +5,7 @@ import {
   CALENDAR_TABLET_DATES,
   PREFAB_MONTHS,
 } from "./constants";
-import {
-  Container,
-  DateCell,
-  DateContainer,
-  DatesList,
-  WeekDatesContainer,
-} from "./Calendar.styled";
+import * as S from "./Calendar.styled";
 import { Typography } from "../../../common/Typography";
 import type { FormValues } from "../../../../modules/Form/Form";
 import { useFormContext } from "react-hook-form";
@@ -68,8 +62,8 @@ export const Calendar = () => {
   const finalDate = currentDay + (durationWatcher || 0);
 
   return (
-    <Container>
-      <DateContainer>
+    <S.Container>
+      <S.DateContainer>
         <button className="backward" onClick={handleDecrementMonth}></button>
 
         <Typography className="date">
@@ -77,9 +71,9 @@ export const Calendar = () => {
         </Typography>
 
         <button className="forward" onClick={handleIncrementMonth}></button>
-      </DateContainer>
+      </S.DateContainer>
 
-      <WeekDatesContainer>
+      <S.WeekDatesContainer>
         {(mobile ? CALENDAR_DATES : CALENDAR_TABLET_DATES).map(
           (item, index) => (
             <Typography
@@ -90,9 +84,9 @@ export const Calendar = () => {
             </Typography>
           ),
         )}
-      </WeekDatesContainer>
+      </S.WeekDatesContainer>
 
-      <DatesList>
+      <S.DatesList>
         {calendarGrid.map((item, index) => {
           const itemDate = item ? item.getDate() : "";
 
@@ -103,7 +97,7 @@ export const Calendar = () => {
           const isToday = itemDate === currentDay;
 
           return (
-            <DateCell key={index}>
+            <S.DateCell key={index}>
               <Typography
                 className={`date ${itemDate >= finalDate ? "future" : ""} ${itemDate < currentDay ? "disabled" : ""} ${isToday ? "today" : ""} ${itemDate >= currentDay && itemDate < finalDate ? "available" : ""} `}
               >
@@ -116,10 +110,10 @@ export const Calendar = () => {
               {itemDate >= currentDay && itemDate === finalDate - 1 && (
                 <Typography className="date date-description">Выезд</Typography>
               )}
-            </DateCell>
+            </S.DateCell>
           );
         })}
-      </DatesList>
-    </Container>
+      </S.DatesList>
+    </S.Container>
   );
 };

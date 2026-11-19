@@ -1,5 +1,4 @@
 import { useGetResolution } from "../../hooks/useGetResolutions";
-import { ButtonExpand } from "../common/index.styled";
 import { Typography } from "../common/Typography";
 import { FollowerCard } from "../FollowerCard";
 import { Title } from "./components/Title";
@@ -15,11 +14,11 @@ export const Followers = () => {
         <Title />
 
         {desktop && (
-          <ButtonExpand>
+          <S.ButtonExpand>
             <Typography className="expand-btn-followers">
               Показать все
             </Typography>
-          </ButtonExpand>
+          </S.ButtonExpand>
         )}
       </S.DescriptionContainer>
 
@@ -40,9 +39,9 @@ export const Followers = () => {
       </S.FollowersContainer>
 
       {!desktop && (
-        <ButtonExpand>
+        <S.ButtonExpand>
           <Typography className="expand-btn-followers">Показать все</Typography>
-        </ButtonExpand>
+        </S.ButtonExpand>
       )}
     </S.Container>
   );

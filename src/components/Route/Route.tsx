@@ -1,5 +1,4 @@
 import { useGetResolution } from "../../hooks/useGetResolutions";
-import { ButtonExpand } from "../common/index.styled";
 import { Typography } from "../common/Typography";
 import { Icon } from "../Icon";
 import * as S from "./Route.styled";
@@ -21,9 +20,9 @@ export const Route = () => {
         </Typography>
       </S.ContactItem>
 
-      <ButtonExpand className="route-continue-btn">
+      <S.ButtonExpand className="route-continue-btn">
         Проложить маршрут
-      </ButtonExpand>
+      </S.ButtonExpand>
     </S.Container>
   );
 };

@@ -2,18 +2,18 @@ import { type FC } from "react";
 import { useFormContext, Controller } from "react-hook-form";
 
 import { type RadioButtonProps } from "./types";
-import { RadioLabel, RadioContainer } from "./index.styled";
+import * as S from "./index.styled";
 
 export const RadioButton: FC<RadioButtonProps> = ({ name, title, value }) => {
   const { control } = useFormContext();
 
   return (
-    <RadioContainer>
+    <S.RadioContainer>
       <Controller
         control={control}
         name={name}
         render={({ field: { value: fieldValue, ...field } }) => (
-          <RadioLabel isChecked={fieldValue === value}>
+          <S.RadioLabel isChecked={fieldValue === value}>
             <input
               type="radio"
               {...field}
@@ -21,9 +21,9 @@ export const RadioButton: FC<RadioButtonProps> = ({ name, title, value }) => {
               className="visually-hidden"
             />
             {title}
-          </RadioLabel>
+          </S.RadioLabel>
         )}
       />
-    </RadioContainer>
+    </S.RadioContainer>
   );
 };

@@ -1,1 +1,1 @@
-export { FollowerCard } from "./FollowerCard";
+export { CandidateCard } from "./CandidateCard";

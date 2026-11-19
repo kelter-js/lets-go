@@ -1,11 +1,11 @@
-import { Container } from "./Title.styled";
+import * as S from "./Title.styled";
 import { Typography } from "../../../common/Typography";
 import { useGetResolution } from "../../../../hooks/useGetResolutions";
 
 export const Title = () => {
   const { tablet, desktop } = useGetResolution();
   return (
-    <Container>
+    <S.Container>
       <Typography className="title-header">Попутчики</Typography>
       <Typography className="title-description">
         Все мы индивидуальны и у каждого свой взгляд на идеальный отдых. Одному
@@ -16,6 +16,6 @@ export const Title = () => {
         Теперь можно легко{(tablet || desktop) && <br />} найти
         единомышленников!
       </Typography>
-    </Container>
+    </S.Container>
   );
 };

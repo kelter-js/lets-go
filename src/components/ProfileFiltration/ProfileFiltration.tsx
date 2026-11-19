@@ -30,7 +30,7 @@ import type { TransportTypes } from "../FollowerCard/types";
 
 import { SliderControls } from "./components/SliderControls";
 import { PickCountryList } from "../AddPlan/components/PickCountryList";
-import { FollowerCard } from "./components/FollowerCard";
+import { CandidateCard } from "./components/CandidateCard";
 import { useNavigate } from "react-router-dom";
 import { useGetResolution } from "../../hooks/useGetResolutions";
 import { REGIONS, REGIONS_TRANSLATED } from "../AddPlan/constants";
@@ -367,7 +367,7 @@ export const ProfileFiltration = () => {
 
         <S.FollowerContainer>
           {followersList.map((item) => (
-            <FollowerCard key={item.id} {...item} />
+            <CandidateCard key={item.id} {...item} />
           ))}
         </S.FollowerContainer>
       </S.MainContentContainer>

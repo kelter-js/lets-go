@@ -7,7 +7,7 @@ import { Route } from "../../components/Route";
 import { Tarification } from "../../components/Tarification";
 import { Map } from "../../components/Map";
 
-import { MainContainer } from "./Main.styled";
+import * as S from "./Main.styled";
 import { Footer } from "../../components/Footer";
 import { useApp } from "../../Context/AppContext";
 import { usePreventScroll } from "../../hooks/usePreventScroll";
@@ -17,7 +17,7 @@ export const Main = () => {
   usePreventScroll(isMenuOpen);
 
   return (
-    <MainContainer isMenuOpen={isMenuOpen}>
+    <S.MainContainer isMenuOpen={isMenuOpen}>
       <h1 className="visually-hidden">
         Проект "Погнали!" для поиска попутчиков
       </h1>
@@ -31,6 +31,6 @@ export const Main = () => {
       <Map />
 
       <Footer className="main-footer" />
-    </MainContainer>
+    </S.MainContainer>
   );
 };

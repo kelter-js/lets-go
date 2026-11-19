@@ -1,11 +1,4 @@
-import {
-  Container,
-  ModalContainer,
-  ProfileData,
-  ServiceItem,
-  ServiceListContainer,
-  TarificationTermsContainer,
-} from "./Tarification.styled";
+import * as S from "./Tarification.styled";
 import { Icon } from "../Icon";
 import { Typography } from "../common/Typography";
 import { TarificationTerm } from "./components/TarificationTerm/TarificationTerm";
@@ -24,13 +17,13 @@ export const Tarification = () => {
   };
 
   return (
-    <Container>
-      <ProfileData>
+    <S.Container>
+      <S.ProfileData>
         <Typography className="profile-data">Добавьте свой профиль</Typography>
         {mobile && <Icon iconName="/icons/rates.svg" className="rates" />}
-      </ProfileData>
+      </S.ProfileData>
 
-      <TarificationTermsContainer>
+      <S.TarificationTermsContainer>
         {TARIFFICATION_TERMS_LIST.map((tariffication, index, self) => (
           <TarificationTerm
             {...tariffication}
@@ -40,7 +33,7 @@ export const Tarification = () => {
         ))}
 
         {tablet && <Icon iconName="/icons/rates.svg" className="rates" />}
-      </TarificationTermsContainer>
+      </S.TarificationTermsContainer>
 
       {desktop && <Icon iconName="/icons/rates.svg" className="rates" />}
 
@@ -55,26 +48,26 @@ export const Tarification = () => {
       </button>
 
       {isModalOpen && (
-        <ModalContainer>
+        <S.ModalContainer>
           <Typography className="modal-title">Бизнес-тарифы</Typography>
-          <ServiceListContainer>
+          <S.ServiceListContainer>
             {SERVICES.map(({ title, price }, index, self) => (
-              <ServiceItem key={index} isLast={self.length - 1 === index}>
+              <S.ServiceItem key={index} isLast={self.length - 1 === index}>
                 <Typography className="modal-point-description">
                   {title}
                 </Typography>
                 <Typography className="modal-point-description">
                   {price}
                 </Typography>
-              </ServiceItem>
+              </S.ServiceItem>
             ))}
-          </ServiceListContainer>
+          </S.ServiceListContainer>
 
           <button className="close-modal-btn" onClick={toggleModal}>
             <Typography>Закрыть окно</Typography>
           </button>
-        </ModalContainer>
+        </S.ModalContainer>
       )}
-    </Container>
+    </S.Container>
   );
 };

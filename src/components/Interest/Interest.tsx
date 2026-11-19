@@ -1,5 +1,4 @@
 import { Controller, useForm } from "react-hook-form";
-import { ButtonExpand } from "../common/index.styled";
 import { Typography } from "../common/Typography";
 import * as S from "./Interest.styled";
 import { Icon } from "../Icon";
@@ -33,11 +32,11 @@ export const Interest = () => {
             return <input type="text" {...fieldProps} placeholder="E-mail" />;
           }}
         />
-        <ButtonExpand className="interest-send">
+        <S.ButtonExpand className="interest-send">
           {desktop && (
             <Typography className="registration-btn">Регистрация</Typography>
           )}
-        </ButtonExpand>
+        </S.ButtonExpand>
       </S.InputContainer>
 
       <Typography className="interest-help">

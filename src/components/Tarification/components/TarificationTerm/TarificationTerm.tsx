@@ -1,6 +1,6 @@
 import type { FC } from "react";
 import type { TarificationTermProps } from "./types";
-import { Counter, DescriptionContainer, Term } from "./TarificationTerm.styled";
+import * as S from "./TarificationTerm.styled";
 import { Typography } from "../../../common/Typography";
 
 export const TarificationTerm: FC<TarificationTermProps> = ({
@@ -11,13 +11,13 @@ export const TarificationTerm: FC<TarificationTermProps> = ({
   isLast,
 }) => {
   return (
-    <Term isLast={isLast}>
-      <DescriptionContainer>
+    <S.Term isLast={isLast}>
+      <S.DescriptionContainer>
         <Typography className="term-text">{description}</Typography>
         <Typography className="term-text">{price}</Typography>
-      </DescriptionContainer>
+      </S.DescriptionContainer>
 
-      <Counter color={color}>{index}</Counter>
-    </Term>
+      <S.Counter color={color}>{index}</S.Counter>
+    </S.Term>
   );
 };

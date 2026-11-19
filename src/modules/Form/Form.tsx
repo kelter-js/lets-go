@@ -5,7 +5,7 @@ import { Header } from "../../components/Header";
 import { ProfileEdit } from "../../components/ProfileEdit";
 import { TAGS } from "../../components/ProfileEdit/constants";
 import { ProfilePlans } from "../../components/ProfilePlans";
-import { MainContainer } from "../Main/Main.styled";
+import * as S from "../Main/Main.styled";
 import { COUNTRIES } from "../../components/AddPlan/constants";
 import { v4 } from "uuid";
 import { useApp } from "../../Context/AppContext";
@@ -50,7 +50,7 @@ export const Form = () => {
 
   return (
     <FormProvider {...methods}>
-      <MainContainer
+      <S.MainContainer
         isMenuOpen={isMenuOpen}
         backgroundColor={formBackgroundColor}
       >
@@ -62,7 +62,7 @@ export const Form = () => {
         <ProfilePlans />
         <AddPlan />
         <Footer className="form-footer" />
-      </MainContainer>
+      </S.MainContainer>
     </FormProvider>
   );
 };

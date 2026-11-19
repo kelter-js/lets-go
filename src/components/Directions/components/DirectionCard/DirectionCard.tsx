@@ -2,12 +2,7 @@ import type { FC } from "react";
 
 import { Typography } from "../../../common/Typography";
 import type { DirectionCardProps } from "./types";
-import {
-  CardContainer,
-  CardInfo,
-  TitleContainer,
-  ViewsCounter,
-} from "./DirectionCard.styled";
+import * as S from "./DirectionCard.styled";
 import { AdaptiveWrapper } from "../../../common/AdaptiveWrapper";
 
 export const DirectionCard: FC<DirectionCardProps> = ({
@@ -17,31 +12,31 @@ export const DirectionCard: FC<DirectionCardProps> = ({
   flagSrc,
   countryPictureSrc,
 }) => (
-  <CardContainer>
+  <S.CardContainer>
     <img alt="direction-card" src={countryPictureSrc} />
 
-    <CardInfo>
+    <S.CardInfo>
       <img className="flag-direction" src={flagSrc} />
-      <TitleContainer>
+      <S.TitleContainer>
         <Typography className="direction-title">{countryName}</Typography>
         <Typography className="direction-description">
           {countryDescription}
         </Typography>
 
         <AdaptiveWrapper isTablet isDesktop>
-          <ViewsCounter>
+          <S.ViewsCounter>
             <img src="/icons/user.svg" />
             <Typography className="counter">{views}</Typography>
-          </ViewsCounter>
+          </S.ViewsCounter>
         </AdaptiveWrapper>
-      </TitleContainer>
+      </S.TitleContainer>
 
       <AdaptiveWrapper isMobile>
-        <ViewsCounter>
+        <S.ViewsCounter>
           <img src="/icons/user.svg" />
           <Typography className="counter">{views}</Typography>
-        </ViewsCounter>
+        </S.ViewsCounter>
       </AdaptiveWrapper>
-    </CardInfo>
-  </CardContainer>
+    </S.CardInfo>
+  </S.CardContainer>
 );

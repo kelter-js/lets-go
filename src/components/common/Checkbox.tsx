@@ -2,7 +2,7 @@ import { type FC, type ChangeEvent } from "react";
 import { useFormContext, Controller } from "react-hook-form";
 
 import { type CheckboxProps } from "./types";
-import { CheckboxLabel, RadioContainer } from "./index.styled";
+import * as S from "./index.styled";
 
 export const Checkbox: FC<CheckboxProps> = ({
   name,
@@ -13,12 +13,12 @@ export const Checkbox: FC<CheckboxProps> = ({
   const { control } = useFormContext();
 
   return (
-    <RadioContainer>
+    <S.RadioContainer>
       <Controller
         control={control}
         name={name}
         render={({ field: { value: fieldValue, ...field } }) => (
-          <CheckboxLabel isChecked={isChecked ?? fieldValue}>
+          <S.CheckboxLabel isChecked={isChecked ?? fieldValue}>
             <input
               type="checkbox"
               {...field}
@@ -28,9 +28,9 @@ export const Checkbox: FC<CheckboxProps> = ({
               className="visually-hidden"
             />
             {title}
-          </CheckboxLabel>
+          </S.CheckboxLabel>
         )}
       />
-    </RadioContainer>
+    </S.RadioContainer>
   );
 };

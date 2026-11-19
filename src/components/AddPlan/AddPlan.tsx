@@ -1,32 +1,4 @@
-import {
-  Content,
-  Container,
-  TitleContainer,
-  FirstStepContainer,
-  OrnamentDot,
-  OrnamentContainer,
-  StepTitle,
-  FieldsContainer,
-  FieldSet,
-  FieldTitle,
-  FieldInput,
-  FieldValueContainer,
-  Checkbox,
-  CheckboxContainer,
-  CheckboxWrapper,
-  ControlsContainer,
-  AddCountryButton,
-  CountriesListContainer,
-  CountriesActivitiesContainer,
-  Divider,
-  SecondStepContainer,
-  ThirdStepContainer,
-  DesktopTitleContainer,
-  DesktopTitleData,
-  BulletsContainer,
-  BulletPoint,
-  GuestsAmountContainer,
-} from "./AddPlan.styled";
+import * as S from "./AddPlan.styled";
 import { Typography } from "../common/Typography";
 import {
   COUNTRIES,
@@ -118,10 +90,10 @@ export const AddPlan = () => {
   const renderFirstStepTitle = () => {
     const content = (
       <>
-        <StepTitle>
+        <S.StepTitle>
           <Typography className="step-title">Шаг 1.</Typography>
           <Typography className="step-title">Даты пребывания</Typography>
-        </StepTitle>
+        </S.StepTitle>
 
         <Typography className="description">
           Укажите предпочтительное количество попутчиков, которых
@@ -133,17 +105,17 @@ export const AddPlan = () => {
 
     if (desktop) {
       return (
-        <DesktopTitleContainer>
-          <DesktopTitleData>{content}</DesktopTitleData>
+        <S.DesktopTitleContainer>
+          <S.DesktopTitleData>{content}</S.DesktopTitleData>
 
-          <BulletsContainer>
+          <S.BulletsContainer>
             {FIRST_STEP_DESKTOP_FEATURES.map((item, index) => (
-              <BulletPoint key={index} isActive={item === STEP_NAMES.FISRT}>
+              <S.BulletPoint key={index} isActive={item === STEP_NAMES.FISRT}>
                 <Typography>{item}</Typography>
-              </BulletPoint>
+              </S.BulletPoint>
             ))}
-          </BulletsContainer>
-        </DesktopTitleContainer>
+          </S.BulletsContainer>
+        </S.DesktopTitleContainer>
       );
     }
 
@@ -153,10 +125,10 @@ export const AddPlan = () => {
   const renderSecondStepTitle = () => {
     const content = (
       <>
-        <StepTitle>
+        <S.StepTitle>
           <Typography className="step-title">Шаг 2.</Typography>
           <Typography className="step-title">Маршрут</Typography>
-        </StepTitle>
+        </S.StepTitle>
 
         <Typography className="description">
           Укажите страны, которые вы хотели бы посетить.{desktop && <br />}
@@ -167,17 +139,17 @@ export const AddPlan = () => {
 
     if (desktop) {
       return (
-        <DesktopTitleContainer>
-          <DesktopTitleData>{content}</DesktopTitleData>
+        <S.DesktopTitleContainer>
+          <S.DesktopTitleData>{content}</S.DesktopTitleData>
 
-          <BulletsContainer>
+          <S.BulletsContainer>
             {FIRST_STEP_DESKTOP_FEATURES.map((item, index) => (
-              <BulletPoint key={index} isActive={item === STEP_NAMES.SECOND}>
+              <S.BulletPoint key={index} isActive={item === STEP_NAMES.SECOND}>
                 <Typography>{item}</Typography>
-              </BulletPoint>
+              </S.BulletPoint>
             ))}
-          </BulletsContainer>
-        </DesktopTitleContainer>
+          </S.BulletsContainer>
+        </S.DesktopTitleContainer>
       );
     }
 
@@ -187,10 +159,10 @@ export const AddPlan = () => {
   const renderThirdStepTitle = () => {
     const content = (
       <>
-        <StepTitle>
+        <S.StepTitle>
           <Typography className="step-title">Шаг 3.</Typography>
           <Typography className="step-title">Развлечения</Typography>
-        </StepTitle>
+        </S.StepTitle>
 
         <Typography className="description">
           Наконец, расскажите о своих планах времяпровождения.{" "}
@@ -201,17 +173,17 @@ export const AddPlan = () => {
 
     if (desktop) {
       return (
-        <DesktopTitleContainer>
-          <DesktopTitleData>{content}</DesktopTitleData>
+        <S.DesktopTitleContainer>
+          <S.DesktopTitleData>{content}</S.DesktopTitleData>
 
-          <BulletsContainer>
+          <S.BulletsContainer>
             {FIRST_STEP_DESKTOP_FEATURES.map((item, index) => (
-              <BulletPoint key={index} isActive={item === STEP_NAMES.THIRD}>
+              <S.BulletPoint key={index} isActive={item === STEP_NAMES.THIRD}>
                 <Typography>{item}</Typography>
-              </BulletPoint>
+              </S.BulletPoint>
             ))}
-          </BulletsContainer>
-        </DesktopTitleContainer>
+          </S.BulletsContainer>
+        </S.DesktopTitleContainer>
       );
     }
 
@@ -219,42 +191,42 @@ export const AddPlan = () => {
   };
 
   return (
-    <Container ref={containerElem}>
-      <Content>
-        <TitleContainer>
+    <S.Container ref={containerElem}>
+      <S.Content>
+        <S.TitleContainer>
           <Typography className="title">Добавить план:</Typography>
 
           {!desktop && (
-            <OrnamentContainer>
+            <S.OrnamentContainer>
               {ORNAMENT.map((_, index) => (
-                <OrnamentDot key={index} selected={index === 0} />
+                <S.OrnamentDot key={index} selected={index === 0} />
               ))}
-            </OrnamentContainer>
+            </S.OrnamentContainer>
           )}
-        </TitleContainer>
+        </S.TitleContainer>
 
-        <FirstStepContainer ref={firstStepElementRef}>
+        <S.FirstStepContainer ref={firstStepElementRef}>
           {renderFirstStepTitle()}
 
-          {!mobile && <Divider marginBottom={tablet ? "26px" : "30px"} />}
+          {!mobile && <S.Divider marginBottom={tablet ? "26px" : "30px"} />}
 
-          <FieldsContainer>
+          <S.FieldsContainer>
             {!desktop && (
               <>
-                <FieldSet>
-                  <FieldTitle>
+                <S.FieldSet>
+                  <S.FieldTitle>
                     <Typography className="field-title">
                       ищу попутчиков:
                     </Typography>
 
                     <Typography className="field-entity">чел.</Typography>
-                  </FieldTitle>
+                  </S.FieldTitle>
 
                   <Controller
                     control={control}
                     name="followers"
                     render={({ field: { value: fieldValue, ...field } }) => (
-                      <FieldValueContainer>
+                      <S.FieldValueContainer>
                         <button
                           onClick={() => {
                             field.onChange(getValues("followers") - 1);
@@ -263,7 +235,7 @@ export const AddPlan = () => {
                         >
                           —
                         </button>
-                        <FieldInput
+                        <S.FieldInput
                           type="number"
                           {...field}
                           value={fieldValue}
@@ -276,27 +248,27 @@ export const AddPlan = () => {
                         >
                           +
                         </button>
-                      </FieldValueContainer>
+                      </S.FieldValueContainer>
                     )}
                   />
-                </FieldSet>
+                </S.FieldSet>
 
                 {!mobile && (
                   <div>
-                    <CheckboxContainer>
+                    <S.CheckboxContainer>
                       <Controller
                         control={control}
                         name="childrensAllowed"
                         render={({
                           field: { value: fieldValue, ...field },
                         }) => (
-                          <CheckboxWrapper selected={fieldValue}>
-                            <Checkbox
+                          <S.CheckboxWrapper selected={fieldValue}>
+                            <S.Checkbox
                               {...field}
                               type="checkbox"
                               id="childrensAllowed"
                             />
-                          </CheckboxWrapper>
+                          </S.CheckboxWrapper>
                         )}
                       />
 
@@ -305,16 +277,16 @@ export const AddPlan = () => {
                           Можно с детьми
                         </Typography>
                       </label>
-                    </CheckboxContainer>
-                    <Divider />
+                    </S.CheckboxContainer>
+                    <S.Divider />
                   </div>
                 )}
               </>
             )}
 
             {desktop && (
-              <GuestsAmountContainer>
-                <FieldSet>
+              <S.GuestsAmountContainer>
+                <S.FieldSet>
                   <Typography className="field-title">
                     ищу попутчиков:
                   </Typography>
@@ -323,7 +295,7 @@ export const AddPlan = () => {
                     control={control}
                     name="followers"
                     render={({ field: { value: fieldValue, ...field } }) => (
-                      <FieldValueContainer>
+                      <S.FieldValueContainer>
                         <button
                           onClick={() => {
                             field.onChange(getValues("followers") - 1);
@@ -332,7 +304,7 @@ export const AddPlan = () => {
                         >
                           —
                         </button>
-                        <FieldInput
+                        <S.FieldInput
                           type="number"
                           {...field}
                           value={fieldValue}
@@ -345,50 +317,50 @@ export const AddPlan = () => {
                         >
                           +
                         </button>
-                      </FieldValueContainer>
+                      </S.FieldValueContainer>
                     )}
                   />
 
                   <Typography className="field-entity">чел.</Typography>
-                </FieldSet>
+                </S.FieldSet>
 
-                <CheckboxContainer>
+                <S.CheckboxContainer>
                   <Controller
                     control={control}
                     name="childrensAllowed"
                     render={({ field: { value: fieldValue, ...field } }) => (
-                      <CheckboxWrapper selected={fieldValue}>
-                        <Checkbox
+                      <S.CheckboxWrapper selected={fieldValue}>
+                        <S.Checkbox
                           {...field}
                           type="checkbox"
                           id="childrensAllowed"
                         />
-                      </CheckboxWrapper>
+                      </S.CheckboxWrapper>
                     )}
                   />
 
                   <label htmlFor="childrensAllowed">
                     <Typography className="title">Можно с детьми</Typography>
                   </label>
-                </CheckboxContainer>
-              </GuestsAmountContainer>
+                </S.CheckboxContainer>
+              </S.GuestsAmountContainer>
             )}
 
             {!desktop && (
               <>
-                <FieldSet>
-                  <FieldTitle>
+                <S.FieldSet>
+                  <S.FieldTitle>
                     <Typography className="field-title">
                       длительность:
                     </Typography>
                     <Typography className="field-entity">дн.</Typography>
-                  </FieldTitle>
+                  </S.FieldTitle>
 
                   <Controller
                     control={control}
                     name="duration"
                     render={({ field: { value: fieldValue, ...field } }) => (
-                      <FieldValueContainer>
+                      <S.FieldValueContainer>
                         <button
                           onClick={() => {
                             field.onChange(getValues("duration") - 1);
@@ -397,7 +369,7 @@ export const AddPlan = () => {
                         >
                           —
                         </button>
-                        <FieldInput
+                        <S.FieldInput
                           type="number"
                           {...field}
                           value={fieldValue}
@@ -410,45 +382,45 @@ export const AddPlan = () => {
                         >
                           +
                         </button>
-                      </FieldValueContainer>
+                      </S.FieldValueContainer>
                     )}
                   />
-                </FieldSet>
+                </S.FieldSet>
 
                 {mobile && (
-                  <CheckboxContainer>
+                  <S.CheckboxContainer>
                     <Controller
                       control={control}
                       name="childrensAllowed"
                       render={({ field: { value: fieldValue, ...field } }) => (
-                        <CheckboxWrapper selected={fieldValue}>
-                          <Checkbox
+                        <S.CheckboxWrapper selected={fieldValue}>
+                          <S.Checkbox
                             {...field}
                             type="checkbox"
                             id="childrensAllowed"
                           />
-                        </CheckboxWrapper>
+                        </S.CheckboxWrapper>
                       )}
                     />
 
                     <label htmlFor="childrensAllowed">
                       <Typography className="title">Можно с детьми</Typography>
                     </label>
-                  </CheckboxContainer>
+                  </S.CheckboxContainer>
                 )}
               </>
             )}
 
             {desktop && (
               <>
-                <FieldSet>
+                <S.FieldSet>
                   <Typography className="field-title">длительность:</Typography>
 
                   <Controller
                     control={control}
                     name="duration"
                     render={({ field: { value: fieldValue, ...field } }) => (
-                      <FieldValueContainer>
+                      <S.FieldValueContainer>
                         <button
                           onClick={() => {
                             const value = getValues("duration");
@@ -463,7 +435,7 @@ export const AddPlan = () => {
                         >
                           —
                         </button>
-                        <FieldInput
+                        <S.FieldInput
                           type="number"
                           {...field}
                           value={fieldValue}
@@ -476,29 +448,29 @@ export const AddPlan = () => {
                         >
                           +
                         </button>
-                      </FieldValueContainer>
+                      </S.FieldValueContainer>
                     )}
                   />
 
                   <Typography className="field-entity">дн.</Typography>
-                </FieldSet>
+                </S.FieldSet>
               </>
             )}
-          </FieldsContainer>
+          </S.FieldsContainer>
 
           <Calendar />
 
           <Button className="submit-btn" onClick={handleMoveToSecondStep}>
             Следующий шаг
           </Button>
-        </FirstStepContainer>
+        </S.FirstStepContainer>
 
-        <SecondStepContainer ref={secondStepElementRef}>
+        <S.SecondStepContainer ref={secondStepElementRef}>
           {renderSecondStepTitle()}
 
-          <Divider className="second-step-divider" />
+          <S.Divider className="second-step-divider" />
 
-          <CountriesListContainer>
+          <S.CountriesListContainer>
             {countriesListWatcher.map((item) => (
               <CountrySelector
                 country={item}
@@ -535,12 +507,12 @@ export const AddPlan = () => {
               />
             ))}
 
-            <AddCountryButton onClick={addNewCountryToVisit}>
+            <S.AddCountryButton onClick={addNewCountryToVisit}>
               Добавить страну
-            </AddCountryButton>
-          </CountriesListContainer>
+            </S.AddCountryButton>
+          </S.CountriesListContainer>
 
-          <ControlsContainer>
+          <S.ControlsContainer>
             <Button className="submit-btn" onClick={handleMoveToThirdStep}>
               Следующий шаг
             </Button>
@@ -550,15 +522,15 @@ export const AddPlan = () => {
             >
               На шаг назад
             </button>
-          </ControlsContainer>
-        </SecondStepContainer>
+          </S.ControlsContainer>
+        </S.SecondStepContainer>
 
-        <ThirdStepContainer ref={thirdStepElementRef}>
+        <S.ThirdStepContainer ref={thirdStepElementRef}>
           {renderThirdStepTitle()}
 
-          {!mobile && <Divider className="third-step-divider" />}
+          {!mobile && <S.Divider className="third-step-divider" />}
 
-          <CountriesActivitiesContainer>
+          <S.CountriesActivitiesContainer>
             {assignedCountries.map(({ countryName, id }, index, self) => (
               <PlanArea
                 countryName={countryName!}
@@ -567,9 +539,9 @@ export const AddPlan = () => {
                 isLastOne={index === self.length - 1}
               />
             ))}
-          </CountriesActivitiesContainer>
+          </S.CountriesActivitiesContainer>
 
-          <ControlsContainer>
+          <S.ControlsContainer>
             <Button className="submit-btn" onClick={handleMoveToThirdStep}>
               Отправить
             </Button>
@@ -579,9 +551,9 @@ export const AddPlan = () => {
             >
               на шаг назад
             </button>
-          </ControlsContainer>
-        </ThirdStepContainer>
-      </Content>
-    </Container>
+          </S.ControlsContainer>
+        </S.ThirdStepContainer>
+      </S.Content>
+    </S.Container>
   );
 };

@@ -1,6 +1,6 @@
 import { useState, useMemo } from "react";
 
-import { Container, MapImageContainer, MapPin } from "./Map.styled";
+import * as S from "./Map.styled";
 import { useGetResolution } from "../../hooks/useGetResolutions";
 
 export const Map = () => {
@@ -21,13 +21,13 @@ export const Map = () => {
   }, [mobile, tablet]);
 
   return (
-    <Container>
+    <S.Container>
       {isLoading && (
-        <MapImageContainer>
+        <S.MapImageContainer>
           <img src={mapSrc} />
 
-          <MapPin />
-        </MapImageContainer>
+          <S.MapPin />
+        </S.MapImageContainer>
       )}
 
       <iframe
@@ -37,6 +37,6 @@ export const Map = () => {
         allowFullScreen
         onLoad={handleFrameLoading}
       />
-    </Container>
+    </S.Container>
   );
 };

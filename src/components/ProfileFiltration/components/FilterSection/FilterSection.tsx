@@ -1,5 +1,5 @@
 import { useEffect, useState, type FC } from "react";
-import { Container, ControlsContainer } from "./FilterSection.styled";
+import * as S from "./FilterSection.styled";
 import { Typography } from "../../../common/Typography";
 import type { FilterSectionProps } from "./types";
 import { useGetResolution } from "../../../../hooks/useGetResolutions";
@@ -24,8 +24,8 @@ export const FilterSection: FC<FilterSectionProps> = ({
   const isCurrentStateOpen = isOpen || tablet;
 
   return (
-    <Container className={containerClassName} isOpen={isCurrentStateOpen}>
-      <ControlsContainer>
+    <S.Container className={containerClassName} isOpen={isCurrentStateOpen}>
+      <S.ControlsContainer>
         <Typography className={`filter-section-title ${titleClassName}`}>
           {title}
         </Typography>
@@ -35,8 +35,8 @@ export const FilterSection: FC<FilterSectionProps> = ({
             onClick={() => setOpen((state) => !state)}
           />
         )}
-      </ControlsContainer>
+      </S.ControlsContainer>
       {isCurrentStateOpen && children}
-    </Container>
+    </S.Container>
   );
 };

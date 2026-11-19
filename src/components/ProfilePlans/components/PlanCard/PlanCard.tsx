@@ -1,7 +1,7 @@
 import { type FC } from "react";
 
 import type { PlanCardProps } from "./types";
-import { Container, Destination, MainInfo, Divider } from "./PlanCard.styled";
+import * as S from "./PlanCard.styled";
 
 import { Typography } from "../../../common/Typography";
 import { getNoun } from "../../../../helpers";
@@ -18,16 +18,16 @@ export const PlanCard: FC<PlanCardProps> = ({
   const { tablet } = useGetResolution();
 
   return (
-    <Container>
-      <Destination>
+    <S.Container>
+      <S.Destination>
         <Typography className="destination">{index + 1}.</Typography>
 
         <Typography className="destination">{destination}</Typography>
-      </Destination>
+      </S.Destination>
 
-      {tablet && <Divider />}
+      {tablet && <S.Divider />}
 
-      <MainInfo>
+      <S.MainInfo>
         <Typography className="info info-follower">
           {followersAmount} {getNoun(followersAmount, FOLLOWER_NOUNS)}
         </Typography>
@@ -40,13 +40,13 @@ export const PlanCard: FC<PlanCardProps> = ({
             <Typography className="change">Изменить</Typography>
           </button>
         )}
-      </MainInfo>
+      </S.MainInfo>
 
       {!tablet && (
         <button>
           <Typography className="change">Изменить</Typography>
         </button>
       )}
-    </Container>
+    </S.Container>
   );
 };

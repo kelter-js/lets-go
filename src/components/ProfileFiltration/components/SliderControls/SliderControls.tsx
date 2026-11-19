@@ -1,13 +1,7 @@
 import { useFormContext } from "react-hook-form";
 import type { FormValues } from "../../../../modules/Catalog/Catalog";
 import { useCallback, useEffect, useRef, useState } from "react";
-import {
-  Container,
-  Slider,
-  SliderCollider,
-  StartCoord,
-  EndCoord,
-} from "./SliderControls.styled";
+import * as S from "./SliderControls.styled";
 
 export const SliderControls = () => {
   const { watch, setValue } = useFormContext<FormValues>();
@@ -85,19 +79,19 @@ export const SliderControls = () => {
   const sliderWidth = Math.ceil((containerWidth / 100) * (levelMax - levelMin));
 
   return (
-    <Container ref={containerRef}>
-      <Slider />
-      <StartCoord
+    <S.Container ref={containerRef}>
+      <S.Slider />
+      <S.StartCoord
         coord={startCoord}
         onPointerDown={handlePointerDownMin}
         type="button"
       />
-      <EndCoord
+      <S.EndCoord
         coord={endCoord}
         onPointerDown={handlePointerDownMax}
         type="button"
       />
-      <SliderCollider start={startCoord} width={sliderWidth} />
-    </Container>
+      <S.SliderCollider start={startCoord} width={sliderWidth} />
+    </S.Container>
   );
 };

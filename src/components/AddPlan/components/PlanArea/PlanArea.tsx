@@ -1,5 +1,5 @@
 import type { FC } from "react";
-import { Container, PlanTitleContainer } from "./PlanArea.styled";
+import * as S from "./PlanArea.styled";
 import type { PlanAreaProps } from "./types";
 import { Typography } from "../../../common/Typography";
 import { Icon } from "../../../Icon";
@@ -18,20 +18,20 @@ export const PlanArea: FC<PlanAreaProps> = ({
       : null;
 
   return (
-    <Container isLastOne={isLastOne} isFirst={index === 0}>
-      <PlanTitleContainer>
+    <S.Container isLastOne={isLastOne} isFirst={index === 0}>
+      <S.PlanTitleContainer>
         <Typography className="title">
           {TRANSLATED_COUNTRIES[countryName]}
         </Typography>
 
         {flag && <Icon className="icon" iconPath={flag} />}
-      </PlanTitleContainer>
+      </S.PlanTitleContainer>
 
       <TextArea
         className="textarea"
         placeholder="План действий"
         name={`countriesToVisitList.${index}.text`}
       ></TextArea>
-    </Container>
+    </S.Container>
   );
 };

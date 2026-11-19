@@ -3,7 +3,7 @@ import { useForm, FormProvider } from "react-hook-form";
 import { Footer } from "../../components/Footer";
 import { Header } from "../../components/Header";
 import { ProfileFiltration } from "../../components/ProfileFiltration";
-import { MainContainer } from "./Catalog.styled";
+import * as S from "./Catalog.styled";
 import { useApp } from "../../Context/AppContext";
 import { usePreventScroll } from "../../hooks/usePreventScroll";
 import { useGetResolution } from "../../hooks/useGetResolutions";
@@ -119,7 +119,7 @@ export const Catalog = () => {
   return (
     <FormProvider {...methods}>
       <main>
-        <MainContainer
+        <S.MainContainer
           isMenuOpen={isMenuOpen}
           backgroundColor={
             "linear-gradient(to bottom, var(--brand-color) 350px, var(--second-main-color) 350px);"
@@ -131,7 +131,7 @@ export const Catalog = () => {
           <Header backgroundColor={formBackgroundColor} />
           <ProfileFiltration />
           <Footer className="catalog-footer" />
-        </MainContainer>
+        </S.MainContainer>
       </main>
     </FormProvider>
   );

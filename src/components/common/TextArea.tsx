@@ -2,7 +2,7 @@ import { type FC } from "react";
 import { useFormContext, Controller } from "react-hook-form";
 
 import { type TextAreaProps } from "./types";
-import { TextAreaContainer } from "./index.styled";
+import * as S from "./index.styled";
 
 export const TextArea: FC<TextAreaProps> = ({
   name,
@@ -13,7 +13,7 @@ export const TextArea: FC<TextAreaProps> = ({
   const { control } = useFormContext();
 
   return (
-    <TextAreaContainer className={className}>
+    <S.TextAreaContainer className={className}>
       <Controller
         control={control}
         name={name}
@@ -25,6 +25,6 @@ export const TextArea: FC<TextAreaProps> = ({
           );
         }}
       />
-    </TextAreaContainer>
+    </S.TextAreaContainer>
   );
 };

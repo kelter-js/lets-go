@@ -1,6 +1,5 @@
 import { createPortal } from "react-dom";
 import { AdaptiveWrapper } from "../common/AdaptiveWrapper";
-import { Button } from "../common/index.styled";
 import { Typography } from "../common/Typography";
 import { Icon } from "../Icon";
 import * as S from "./Menu.styled";
@@ -29,7 +28,7 @@ export const renderMenu = (
         </ul>
 
         <AdaptiveWrapper isMobile>
-          <Button className="authorization-button">авторизация</Button>
+          <S.Button className="authorization-button">авторизация</S.Button>
         </AdaptiveWrapper>
 
         <S.ContactsContainer>

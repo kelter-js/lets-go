@@ -1,6 +1,8 @@
 import styled from "styled-components";
 import { device } from "../../helpers";
 
+export { Button } from "../common/index.styled";
+
 export const Menu = styled("div").withConfig({
   shouldForwardProp: (prop) => prop !== "isOpen",
 })<{ isOpen: boolean }>`

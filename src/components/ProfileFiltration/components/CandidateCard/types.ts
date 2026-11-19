@@ -1,3 +1,3 @@
 import type { FollowerData } from "../../types";
 
-export type FollowerCardProps = FollowerData;
+export type CandidateCardProps = FollowerData;

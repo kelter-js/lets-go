@@ -8,14 +8,7 @@ import {
   REGIONS_TRANSLATED,
 } from "../../constants";
 import type { PickCountryListProps } from "./types";
-import {
-  AlphabetContainer,
-  Container,
-  SelectDateButton,
-  FullCountriesList,
-  RegionsList,
-  Region,
-} from "./PickCountryList.styled";
+import * as S from "./PickCountryList.styled";
 import { Typography } from "../../../common/Typography";
 import { useGetResolution } from "../../../../hooks/useGetResolutions";
 
@@ -37,9 +30,9 @@ export const PickCountryList: FC<PickCountryListProps> = ({
   const { desktop } = useGetResolution();
 
   return (
-    <Container className="picker-container">
+    <S.Container className="picker-container">
       {withList && (
-        <RegionsList className="region-picker-container">
+        <S.RegionsList className="region-picker-container">
           {desktop && (
             <Typography className="filter-title-name">
               Фильтрация по странам:
@@ -47,7 +40,7 @@ export const PickCountryList: FC<PickCountryListProps> = ({
           )}
 
           {regionsList.map((item) => (
-            <Region
+            <S.Region
               key={item}
               isSelected={selectedRegion === item}
               onClick={() => {
@@ -55,17 +48,17 @@ export const PickCountryList: FC<PickCountryListProps> = ({
               }}
             >
               {REGIONS_TRANSLATED[item as keyof typeof REGIONS_TRANSLATED]}
-            </Region>
+            </S.Region>
           ))}
-        </RegionsList>
+        </S.RegionsList>
       )}
 
-      <AlphabetContainer
+      <S.AlphabetContainer
         className="alphabet-container"
         withList={Boolean(withList)}
       >
         {CYRILLIC_ALPHABET.map((item, index) => (
-          <SelectDateButton
+          <S.SelectDateButton
             key={index}
             isSelected={item === selectedCountry}
             className={`selector-btn ${item === selectedCountry ? "selected-btn" : ""}`}
@@ -75,7 +68,7 @@ export const PickCountryList: FC<PickCountryListProps> = ({
             <Typography>{item.toUpperCase()}</Typography>
 
             {withList && (
-              <FullCountriesList
+              <S.FullCountriesList
                 isSelected={Boolean(withList)}
                 className="countries-list"
               >
@@ -95,13 +88,13 @@ export const PickCountryList: FC<PickCountryListProps> = ({
                       </Typography>
                     </button>
                   ))}
-              </FullCountriesList>
+              </S.FullCountriesList>
             )}
-          </SelectDateButton>
+          </S.SelectDateButton>
         ))}
-      </AlphabetContainer>
+      </S.AlphabetContainer>
 
-      <FullCountriesList
+      <S.FullCountriesList
         isSelected={Boolean(withList)}
         className="countries-list"
       >
@@ -112,7 +105,7 @@ export const PickCountryList: FC<PickCountryListProps> = ({
             </Typography>
           </button>
         ))}
-      </FullCountriesList>
-    </Container>
+      </S.FullCountriesList>
+    </S.Container>
   );
 };

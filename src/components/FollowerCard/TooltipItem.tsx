@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState, type FC } from "react";
 import type { HoveredItemData } from "./types";
-import { TooltipContainer } from "./FollowerCard.styled";
+import * as S from "./FollowerCard.styled";
 import { Typography } from "../common/Typography";
 import { createPortal } from "react-dom";
 
@@ -55,7 +55,7 @@ export const TooltipItem: FC<HoveredItemData> = ({ domElement, text }) => {
   if (!domElement) return null;
 
   return createPortal(
-    <TooltipContainer
+    <S.TooltipContainer
       ref={tooltipRef}
       $arrowLeft={pos?.arrowLeft ?? 0}
       style={{
@@ -65,7 +65,7 @@ export const TooltipItem: FC<HoveredItemData> = ({ domElement, text }) => {
       }}
     >
       <Typography>{text}</Typography>
-    </TooltipContainer>,
+    </S.TooltipContainer>,
     document.body,
   );
 };

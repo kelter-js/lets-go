@@ -1,12 +1,6 @@
 import { type FC, useRef } from "react";
 import type { CountrySelectorProps } from "./types";
-import {
-  FieldContainer,
-  FlagContainer,
-  FieldSelector,
-  CountryPickerContainer,
-  FallbackFlag,
-} from "./CountrySelector.styled";
+import * as S from "./CountrySelector.styled";
 import { COUNTRY_FLAGS_LIST, TRANSLATED_COUNTRIES } from "../../constants";
 import { Typography } from "../../../common/Typography";
 import { Icon } from "../../../Icon";
@@ -38,38 +32,38 @@ export const CountrySelector: FC<CountrySelectorProps> = ({
   useHandleClickOutside(selectorListContainer, onClear, isChangingCountry);
 
   return (
-    <FieldContainer
+    <S.FieldContainer
       hasSelectedCountry={Boolean(country.countryName)}
       ref={selectorListContainer}
     >
-      <FieldSelector
+      <S.FieldSelector
         onClick={onSelectCountry}
         isChangingCountry={isChangingCountry}
       >
         <Typography className="country-selector-title">
           {translatedName ?? DEFAULT_TITLE}
         </Typography>
-      </FieldSelector>
+      </S.FieldSelector>
 
       {country.countryName && (
-        <FlagContainer>
+        <S.FlagContainer>
           {flag ? (
             <Icon className="flag-icon" iconPath={flag} />
           ) : (
-            <FallbackFlag />
+            <S.FallbackFlag />
           )}
-        </FlagContainer>
+        </S.FlagContainer>
       )}
 
-      {!country.countryName && <FlagContainer></FlagContainer>}
+      {!country.countryName && <S.FlagContainer></S.FlagContainer>}
 
-      <CountryPickerContainer>
+      <S.CountryPickerContainer>
         {isChangingCountry && (
           <PickCountryList onApplyCountry={onApplyCountry} />
         )}
-      </CountryPickerContainer>
+      </S.CountryPickerContainer>
 
       <button className="close-btn" onClick={onDelete} />
-    </FieldContainer>
+    </S.FieldContainer>
   );
 };

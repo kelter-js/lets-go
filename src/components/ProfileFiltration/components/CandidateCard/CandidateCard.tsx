@@ -1,21 +1,6 @@
 import type { FC } from "react";
-import type { FollowerCardProps } from "./types";
-import {
-  AvatarContainer,
-  Container,
-  CountriesList,
-  CountryItem,
-  Header,
-  ProfileFooterData,
-  SubmitTabletContainer,
-  TagsList,
-  TitleContainer,
-  TitleContainerPattern,
-  TitleSectionContainer,
-  TransportContainer,
-  TransportType,
-  ProfileDataContainer,
-} from "./FollowerCard.styled";
+import type { CandidateCardProps } from "./types";
+import * as S from "./CandidateCard.styled";
 import { Typography } from "../../../common/Typography";
 import { Icon } from "../../../Icon";
 import {
@@ -26,7 +11,7 @@ import { Badge } from "../../../common/Badge";
 import { TRANSPORT_TYPES } from "../../constants";
 import { useGetResolution } from "../../../../hooks/useGetResolutions";
 
-export const FollowerCard: FC<FollowerCardProps> = ({
+export const CandidateCard: FC<CandidateCardProps> = ({
   isLiked,
   isOnline,
   destinations,
@@ -40,9 +25,9 @@ export const FollowerCard: FC<FollowerCardProps> = ({
   const { mobile, desktop } = useGetResolution();
 
   const countriesList = (
-    <CountriesList>
+    <S.CountriesList>
       {destinations.map((country) => (
-        <CountryItem key={country.id}>
+        <S.CountryItem key={country.id}>
           {country.countryName && (
             <Icon
               iconPath={
@@ -57,23 +42,23 @@ export const FollowerCard: FC<FollowerCardProps> = ({
               {TRANSLATED_COUNTRIES[country.countryName]}
             </Typography>
           )}
-        </CountryItem>
+        </S.CountryItem>
       ))}
-    </CountriesList>
+    </S.CountriesList>
   );
 
   const profileFooterData = (
-    <ProfileFooterData>
-      <TransportContainer transportTypes={transport}>
+    <S.ProfileFooterData>
+      <S.TransportContainer transportTypes={transport}>
         {Object.keys(TRANSPORT_TYPES).map((type) => (
-          <TransportType key={type}>
+          <S.TransportType key={type}>
             <Icon
               iconName={`/icons/${type.toLowerCase()}.svg`}
               className={type}
             />
-          </TransportType>
+          </S.TransportType>
         ))}
-      </TransportContainer>
+      </S.TransportContainer>
 
       <Badge
         className="user-badge"
@@ -82,18 +67,18 @@ export const FollowerCard: FC<FollowerCardProps> = ({
         minimalistic={mobile}
         size={60}
       />
-    </ProfileFooterData>
+    </S.ProfileFooterData>
   );
 
   return (
-    <Container isOnline={isOnline}>
-      <Header>
-        <AvatarContainer isLiked={isLiked}>
+    <S.Container isOnline={isOnline}>
+      <S.Header>
+        <S.AvatarContainer isLiked={isLiked}>
           <div className="avatar-container">
             <img className="avatar" src={imgPath} />
           </div>
 
-          <TitleContainer isOnline={isOnline}>
+          <S.TitleContainer isOnline={isOnline}>
             <Typography className="title">{name}</Typography>
             {mobile && (
               <Typography className="amount-of-likes">
@@ -102,64 +87,64 @@ export const FollowerCard: FC<FollowerCardProps> = ({
             )}
 
             {!mobile && (
-              <TagsList>
+              <S.TagsList>
                 {tags.map((item) => (
                   <Typography className="tag-title" key={item}>
                     {`#${item}`}
                   </Typography>
                 ))}
-              </TagsList>
+              </S.TagsList>
             )}
 
             {!mobile && (
-              <SubmitTabletContainer isLiked={isLiked}>
-                <button className="follower-card-submit-btn">Позвать!</button>
+              <S.SubmitTabletContainer isLiked={isLiked}>
+                <button className="candidate-card-submit-btn">Позвать!</button>
 
                 <Typography className="amount-of-likes">
                   {amountOfLikes}
                 </Typography>
-              </SubmitTabletContainer>
+              </S.SubmitTabletContainer>
             )}
-          </TitleContainer>
-        </AvatarContainer>
+          </S.TitleContainer>
+        </S.AvatarContainer>
 
         {mobile && (
-          <TagsList>
+          <S.TagsList>
             {tags.map((item) => (
               <Typography className="tag-title" key={item}>
                 {`#${item}`}
               </Typography>
             ))}
-          </TagsList>
+          </S.TagsList>
         )}
-      </Header>
+      </S.Header>
 
       {!desktop && (
-        <TitleSectionContainer>
-          <TitleContainerPattern />
+        <S.TitleSectionContainer>
+          <S.TitleContainerPattern />
           <Typography className="title-text">хочет посетить:</Typography>
-        </TitleSectionContainer>
+        </S.TitleSectionContainer>
       )}
 
       {!desktop && countriesList}
 
       {mobile && (
-        <TitleSectionContainer>
-          <TitleContainerPattern />
+        <S.TitleSectionContainer>
+          <S.TitleContainerPattern />
           <Typography className="title-text">транспорт:</Typography>
           <Typography className="title-text">левел:</Typography>
-        </TitleSectionContainer>
+        </S.TitleSectionContainer>
       )}
 
       {!desktop && profileFooterData}
 
       {desktop && (
-        <ProfileDataContainer>
+        <S.ProfileDataContainer>
           {countriesList} {profileFooterData}
-        </ProfileDataContainer>
+        </S.ProfileDataContainer>
       )}
 
-      {mobile && <button className="follower-card-submit-btn">Позвать!</button>}
-    </Container>
+      {mobile && <button className="candidate-card-submit-btn">Позвать!</button>}
+    </S.Container>
   );
 };
