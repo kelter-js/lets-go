@@ -59,6 +59,7 @@ html {
   --main-color: #182044;
   --brand-color: #151b35;
   --second-main-color: #edeff6;
+  --tooltip-bg: #101d41;
   --grey-border: #cbced9;
   --field-border-hover: #959bb2;
   --qnt-btn-hover: #999;
@@ -85,6 +86,7 @@ html {
   --special-blue-dark: #d4d9eb;
   --special-yellow-dark: #ffbd30;
   --basic-blue-light: #1d2e5b;
+  --basic-blue-light-active: rgba(29, 46, 91, 0.3);
   --status-online: #81e31e;
   --special-grey: #444444;
   --status-offline: #f97676;

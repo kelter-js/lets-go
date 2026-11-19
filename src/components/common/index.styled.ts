@@ -195,10 +195,6 @@ export const TextFieldContainer = styled("div")`
 export const TextAreaContainer = styled("div")`
   border: 2px solid var(--dark-grey);
 
-  &:hover {
-    border: 2px solid var(--teal);
-  }
-
   & textarea {
     display: block;
 

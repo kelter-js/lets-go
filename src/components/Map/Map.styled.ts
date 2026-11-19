@@ -57,7 +57,6 @@ export const MapPin = styled("div")`
   }
 
   @media ${device.tablet} and ${device.maxTablet} {
-    position: absolute;
     height: 581px;
     bottom: -210px;
   }

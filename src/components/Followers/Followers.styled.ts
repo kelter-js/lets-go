@@ -77,8 +77,6 @@ export const Container = styled("div")`
 
     & .placeholder-1 {
       right: unset;
-      height: 143px;
-      width: 143px;
     }
 
     & .placeholder-2 {

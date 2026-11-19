@@ -5,9 +5,9 @@ export const DEFAULT_FOLLOWERS_LIST: FollowerCardProps[] = [
     level: 99,
     avatar: "/image/feedback-mobile-1.jpg",
     flags: [
-      "/icons/sri_lanka.svg",
-      "/icons/thailand.svg",
-      "/icons/seychelles.svg",
+      { src: "/icons/sri_lanka.svg", name: "Шри-Ланка" },
+      { src: "/icons/thailand.svg", name: "Тайланд" },
+      { src: "/icons/seychelles.svg", name: "Сейшеллы" },
     ],
     name: "Таня Фирсова",
     tags: ["#ЗОЖ", "#ПП", "#Фитнес", "#пляж", "#авокадо", "#смузи"],
@@ -17,7 +17,10 @@ export const DEFAULT_FOLLOWERS_LIST: FollowerCardProps[] = [
   {
     level: 80,
     avatar: "/image/feedback-mobile-2.jpg",
-    flags: ["/icons/belgium.svg", "/icons/czech.svg"],
+    flags: [
+      { src: "/icons/belgium.svg", name: "Бельгия" },
+      { src: "/icons/czech.svg", name: "Чехия" },
+    ],
     name: "Петя Демин",
     tags: ["#бургер", "#бар", "#футбол", "#концерт", "#крафт"],
     transportTypes: { Air: true, Bus: true, Run: true, Bicycle: false },

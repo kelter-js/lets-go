@@ -7,6 +7,10 @@ export const Container = styled("div")`
   background-color: var(--white);
   border-radius: 15px;
 
+  &:hover {
+    transform: scale(1.05);
+  }
+
   & .user-badge {
     position: absolute;
     top: 17px;
@@ -100,6 +104,8 @@ export const FlagsContainer = styled("div")`
   transform: translate(-50%, 0);
   display: flex;
   gap: 20px;
+
+  z-index: 99999999;
 `;
 
 export const Status = styled("div").withConfig({
@@ -133,9 +139,12 @@ export const Status = styled("div").withConfig({
       status === "online" ? "var(--status-online)" : "var(--status-offline)"};
   }
 
+  @media ${device.tablet} {
+    margin-bottom: 23px;
+  }
+
   @media ${device.tablet} and ${device.maxTablet} {
     margin-left: 20px;
-    margin-bottom: 23px;
     padding-left: 22px;
   }
 
@@ -143,7 +152,6 @@ export const Status = styled("div").withConfig({
     display: flex;
     justify-content: center;
     margin-left: 0px;
-    margin-bottom: 23px;
     padding-left: 14px;
 
     &::before {
@@ -168,5 +176,46 @@ export const Status = styled("div").withConfig({
             : "var(--status-offline)"};
       }
     }
+  }
+`;
+
+export const IconContainer = styled("div")`
+  position: relative;
+  display: block;
+  z-index: 9999999;
+`;
+
+export const TooltipContainer = styled("div").withConfig({
+  shouldForwardProp: (prop) => !prop.startsWith("$"),
+})<{ $arrowLeft: number }>`
+  position: fixed;
+  z-index: 9999999999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 25px;
+  background-color: var(--tooltip-bg);
+  border-radius: 4px;
+  pointer-events: none;
+
+  & > span {
+    font-family: "Blogger Sans", sans-serif;
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 20px;
+    text-align: center;
+    color: var(--white);
+    white-space: pre;
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: ${({ $arrowLeft }) => $arrowLeft}px;
+    width: 16px;
+    height: 10px;
+    transform: translateX(-50%);
+    background-image: url("data:image/svg+xml,%3Csvg width='14' height='8' viewBox='0 0 14 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M6.92821 0L13.8564 7.5H4.29153e-06L6.92821 0Z' fill='%23101D41'/%3E%3C/svg%3E%0A");
+    top: -6px;
   }
 `;

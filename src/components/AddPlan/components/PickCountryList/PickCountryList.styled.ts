@@ -106,6 +106,16 @@ export const SelectDateButton = styled("button").withConfig({
   background-color: ${({ isSelected }) =>
     isSelected ? "var(--second-main-color)" : "transparent"};
 
+  &:hover {
+    border: 1px solid var(--field-border-hover);
+  }
+
+  &:active {
+    border: none;
+    color: var(--white);
+    background-color: var(--basic-blue-light);
+  }
+
   @media ${device.tablet} {
     font-family: var(--font-family);
     font-weight: 500;
@@ -154,6 +164,15 @@ export const FullCountriesList = styled("div").withConfig({
 
     line-height: 22px;
     color: var(--special-grey);
+  }
+
+  & .full-countries-list-title:hover {
+    color: var(--basic-blue-light);
+  }
+
+  & .full-countries-list-title:active {
+    color: var(--basic-blue-light);
+    opacity: 0.3;
   }
 
   @media ${device.tablet} {

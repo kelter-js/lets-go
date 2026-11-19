@@ -56,6 +56,14 @@ export const Container = styled("div")`
       margin-top: 30px;
     }
 
+    & .show-tariffs-btn:hover {
+      opacity: 0.7;
+    }
+
+    & .show-tariffs-btn:active {
+      opacity: 0.3;
+    }
+
     & .show-tariffs {
       font-size: 20px;
       line-height: 20px;
@@ -200,6 +208,18 @@ export const ModalContainer = styled("div")`
 
       line-height: 26px;
       color: var(--basic-blue-light);
+    }
+  }
+
+  & .close-modal-btn:hover {
+    background-color: var(--second-main-color);
+  }
+
+  & .close-modal-btn:active {
+    background-color: var(--second-main-color);
+
+    & > span {
+      opacity: 0.3;
     }
   }
 `;

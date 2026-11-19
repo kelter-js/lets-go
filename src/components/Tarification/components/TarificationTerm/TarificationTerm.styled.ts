@@ -31,9 +31,7 @@ export const Term = styled("div").withConfig({
     background-color: var(--term-border);
   }
 
-  @media ${device.tablet} and ${device.maxTablet} {
-    gap: 24px;
-    flex-direction: row-reverse;
+  @media ${device.tablet} {
     padding-bottom: 0px;
 
     &::before {
@@ -45,17 +43,19 @@ export const Term = styled("div").withConfig({
     }
   }
 
+  @media ${device.tablet} and ${device.maxTablet} {
+    gap: 24px;
+    flex-direction: row-reverse;
+  }
+
   @media ${device.desktop} {
     height: 68px;
-    padding-bottom: 0px;
 
     &::before {
-      left: 92px;
       width: calc(100% - 92px);
     }
 
     &::after {
-      left: 92px;
       width: calc(100% - 92px);
     }
   }
@@ -80,7 +80,7 @@ export const Counter = styled("div").withConfig({
   line-height: 16px;
   color: var(--white);
 
-  @media ${device.tablet} and ${device.maxTablet} {
+  @media ${device.tablet} {
     margin-top: 0px;
     flex-shrink: 0;
     width: 68px;
@@ -91,11 +91,6 @@ export const Counter = styled("div").withConfig({
     position: absolute;
     top: 0px;
     left: 0px;
-
-    margin-top: 0px;
-    flex-shrink: 0;
-    width: 68px;
-    height: 68px;
   }
 `;
 
@@ -115,7 +110,7 @@ export const DescriptionContainer = styled("div")`
     color: var(--special-grey);
   }
 
-  @media ${device.tablet} and ${device.maxTablet} {
+  @media ${device.tablet} {
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
@@ -128,15 +123,6 @@ export const DescriptionContainer = styled("div")`
   }
 
   @media ${device.desktop} {
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: 0px;
     padding-left: 92px;
-
-    & .term-text {
-      font-size: 28px;
-      line-height: 28px;
-    }
   }
 `;

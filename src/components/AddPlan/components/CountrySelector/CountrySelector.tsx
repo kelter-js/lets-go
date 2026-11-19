@@ -28,7 +28,7 @@ export const CountrySelector: FC<CountrySelectorProps> = ({
   const isChangingCountry = selectedCountryId === country.id;
   const flag =
     country?.countryName && country?.countryName in COUNTRY_FLAGS_LIST
-      ? // @ts-ignore
+      ? // @ts-expect-error - COUNTRY_FLAGS_LIST is typed with a subset of COUNTRIES keys
         COUNTRY_FLAGS_LIST[country.countryName]
       : null;
   const translatedName = country.countryName
@@ -42,7 +42,10 @@ export const CountrySelector: FC<CountrySelectorProps> = ({
       hasSelectedCountry={Boolean(country.countryName)}
       ref={selectorListContainer}
     >
-      <FieldSelector onClick={onSelectCountry}>
+      <FieldSelector
+        onClick={onSelectCountry}
+        isChangingCountry={isChangingCountry}
+      >
         <Typography className="country-selector-title">
           {translatedName ?? DEFAULT_TITLE}
         </Typography>

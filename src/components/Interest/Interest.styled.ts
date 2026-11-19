@@ -160,8 +160,6 @@ export const InputContainer = styled("div")`
       border-radius: 0px;
       border-top-right-radius: 10px;
       border-bottom-right-radius: 10px;
-      position: absolute;
-      top: 0;
       left: unset;
     }
   }

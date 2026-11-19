@@ -19,18 +19,22 @@ export const TextField: FC<TextFieldProps> = ({
       <Controller
         control={control}
         name={name}
-        render={({ field: { value: fieldValue, ...field } }) => (
-          <S.TextFieldLabel hasIcon={Boolean(icon)}>
-            {title && <S.TextFieldTitle>{title}</S.TextFieldTitle>}
-            <input
-              type={type}
-              {...field}
-              placeholder={placeholder}
-              required={required}
-            />
-            {icon && icon}
-          </S.TextFieldLabel>
-        )}
+        render={({ field }) => {
+          const { value: _unused, ...fieldProps } = field;
+          void _unused;
+          return (
+            <S.TextFieldLabel hasIcon={Boolean(icon)}>
+              {title && <S.TextFieldTitle>{title}</S.TextFieldTitle>}
+              <input
+                type={type}
+                {...fieldProps}
+                placeholder={placeholder}
+                required={required}
+              />
+              {icon && icon}
+            </S.TextFieldLabel>
+          );
+        }}
       />
     </S.TextFieldContainer>
   );

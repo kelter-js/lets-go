@@ -27,9 +27,11 @@ export const Interest = () => {
         <Controller
           control={control}
           name="email"
-          render={({ field: { value: fieldValue, ...field } }) => (
-            <input type="text" {...field} placeholder="E-mail" />
-          )}
+          render={({ field }) => {
+            const { value: _unused, ...fieldProps } = field;
+            void _unused;
+            return <input type="text" {...fieldProps} placeholder="E-mail" />;
+          }}
         />
         <ButtonExpand className="interest-send">
           {desktop && (
@@ -49,7 +51,7 @@ export const Interest = () => {
             <Icon iconName="/icons/phone.svg" />
           </S.IconContainer>
 
-          <Typography className="contact-info">8 800 555-86-28</Typography>
+          <Typography className="contact-info">8 800 555-86-28</Typography>
         </S.ContactItem>
 
         <S.ContactItem>

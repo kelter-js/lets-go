@@ -13,7 +13,7 @@ export const PlanArea: FC<PlanAreaProps> = ({
 }) => {
   const flag: string | null =
     countryName in COUNTRY_FLAGS_LIST
-      ? // @ts-ignore
+      ? // @ts-expect-error - COUNTRY_FLAGS_LIST is typed with a subset of COUNTRIES keys
         COUNTRY_FLAGS_LIST[countryName]
       : null;
 

@@ -12,13 +12,15 @@ interface AppContextData {
   toggleMenu: VoidFunction;
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const AppContext = createContext<AppContextData>({} as AppContextData);
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const useApp = () => useContext(AppContext);
 
 export const AppContextProvider = ({
   children,
-}: PropsWithChildren<{}>): ReactNode => {
+}: PropsWithChildren): ReactNode => {
   const [isMenuOpen, setMenuOpen] = useState(false);
 
   const toggleMenu = () => setMenuOpen((state) => !state);

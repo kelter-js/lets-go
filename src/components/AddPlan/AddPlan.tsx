@@ -74,11 +74,16 @@ export const AddPlan = () => {
     }
   };
 
-  const countriesListWatcher = watch("countriesToVisitList") || [];
+  const countriesToVisitList = watch("countriesToVisitList");
+  const countriesListWatcher = useMemo(
+    () => countriesToVisitList ?? [],
+    [countriesToVisitList],
+  );
 
   const containerHeight = useMemo(() => {
+    void countriesToVisitList;
     return containerElem?.current?.getBoundingClientRect().height ?? 0;
-  }, [countriesListWatcher]);
+  }, [countriesToVisitList]);
 
   const assignedCountries = useMemo(
     () =>
@@ -497,7 +502,13 @@ export const AddPlan = () => {
             {countriesListWatcher.map((item) => (
               <CountrySelector
                 country={item}
-                onSelectCountry={() => setSelectedField(item.id)}
+                onSelectCountry={() => {
+                  if (selectedField === item.id) {
+                    setSelectedField(null);
+                  } else {
+                    setSelectedField(item.id);
+                  }
+                }}
                 onApplyCountry={(newCountry: COUNTRIES) => {
                   if (containerElem.current && tablet && !item.countryName) {
                     containerElem.current.style.height = `${containerHeight + 243}px`;

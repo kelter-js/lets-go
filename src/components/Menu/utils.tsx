@@ -38,7 +38,7 @@ export const renderMenu = (
               <Icon iconName="/icons/phone.svg" className="phone-icon" />
             </S.IconContainer>
 
-            <Typography className="contact-info">8 800 555-86-28</Typography>
+            <Typography className="contact-info">8 800 555-86-28</Typography>
           </S.ContactItem>
 
           <S.ContactItem>

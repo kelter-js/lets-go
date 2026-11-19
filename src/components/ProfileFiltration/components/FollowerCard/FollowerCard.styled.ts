@@ -189,6 +189,14 @@ export const TitleContainer = styled("div").withConfig({
     color: var(--basic-blue-light);
   }
 
+  & .title:hover {
+    opacity: 0.7;
+  }
+
+  & .title:active {
+    opacity: 0.3;
+  }
+
   & .amount-of-likes {
     font-family: var(--font-family);
     font-weight: 700;

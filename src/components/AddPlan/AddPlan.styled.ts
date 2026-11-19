@@ -239,6 +239,18 @@ export const FirstStepContainer = styled("div")`
     color: var(--basic-blue-light);
   }
 
+  & .submit-btn:hover {
+    background-color: var(--special-yellow-dark);
+  }
+
+  & .submit-btn:active {
+    color: var(--basic-blue-light-active);
+
+    &::before {
+      opacity: 0.3;
+    }
+  }
+
   & .description {
     display: block;
     margin-bottom: 20px;
@@ -688,6 +700,14 @@ export const ControlsContainer = styled("div")`
     color: var(--basic-blue-light);
   }
 
+  & .route-move-back-btn:hover {
+    opacity: 0.7;
+  }
+
+  & .route-move-back-btn:active {
+    opacity: 0.3;
+  }
+
   @media ${device.tablet} {
     flex-direction: row;
     gap: 0px;
@@ -767,6 +787,11 @@ export const AddCountryButton = styled("button")`
   text-transform: uppercase;
   color: var(--basic-blue-light);
 
+  &:hover,
+  &:active {
+    background-color: var(--special-blue-light);
+  }
+
   &::after {
     content: "";
     position: absolute;
@@ -799,7 +824,16 @@ export const AddCountryButton = styled("button")`
       right: 25px;
       height: 21px;
       width: 21px;
-      background-image: url("data:image/svg+xml,%3Csvg width='21' height='21' viewBox='0 0 21 21' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cg opacity='0.3'%3E%3Cline y1='10' x2='20' y2='10' stroke='black' stroke-width='2'/%3E%3Cline x1='10' y1='20' x2='10' stroke='black' stroke-width='2'/%3E%3C/g%3E%3C/svg%3E%0A");
+      opacity: 0.3;
+      background-image: url("data:image/svg+xml,%3Csvg width='21' height='21' viewBox='0 0 21 21' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cg %3E%3Cline y1='10' x2='20' y2='10' stroke='black' stroke-width='2'/%3E%3Cline x1='10' y1='20' x2='10' stroke='black' stroke-width='2'/%3E%3C/g%3E%3C/svg%3E%0A");
+    }
+
+    &:hover::before {
+      opacity: 0.2;
+    }
+
+    &:active::before {
+      opacity: 0.1;
     }
 
     &::after {

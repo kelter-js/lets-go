@@ -64,7 +64,7 @@ export const ProfileEdit = () => {
     }
 
     return "/image/form-mobile-asset.jpg";
-  }, [mobile, tablet, desktop]);
+  }, [tablet, desktop]);
 
   const transportContent = (
     <S.TransportTypesList>

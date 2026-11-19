@@ -44,7 +44,11 @@ export const ProfileFiltration = () => {
   const hobbiesWatcher = watch("hobbies") || [];
   const musicWatcher = watch("music") || [];
   const foodWatcher = watch("food") || [];
-  const transportWatcher = watch("transport") || [];
+  const transportWatcherRaw = watch("transport");
+  const transportWatcher = useMemo(
+    () => transportWatcherRaw ?? [],
+    [transportWatcherRaw],
+  );
 
   const { mobile, tablet, desktop } = useGetResolution();
 
@@ -58,14 +62,12 @@ export const ProfileFiltration = () => {
     }
 
     return FOLLOWERS_LIST_DESKTOP;
-  }, [mobile, tablet, desktop]);
-
-  console.log("page", page);
+  }, [mobile, tablet]);
 
   const hobbiesList = Object.keys(tablet ? HobbyTablet : Hobby);
   const musicList = Object.keys(Music);
   const foodList = Object.keys(tablet ? FoodTablet : Food);
-  const transportList = Object.keys(Transport);
+  const transportList = useMemo(() => Object.keys(Transport), []);
 
   const transportMap = useMemo(() => {
     return transportList.reduce<TransportTypes>((acc, item) => {
@@ -73,7 +75,7 @@ export const ProfileFiltration = () => {
 
       return acc;
     }, {} as TransportTypes);
-  }, [transportWatcher]);
+  }, [transportWatcher, transportList]);
 
   const handleToggleList = () => setCountryPickerOpen((state) => !state);
 
@@ -315,11 +317,6 @@ export const ProfileFiltration = () => {
                       value={fieldValue}
                       onChange={(e) => {
                         const val = parseFloat(e.target.value);
-                        console.log("e.target.value", e.target.value);
-                        console.log(
-                          "e.target.value",
-                          String(e.target.value).length > 3,
-                        );
 
                         if (e.target.value === "") {
                           field.onChange("");

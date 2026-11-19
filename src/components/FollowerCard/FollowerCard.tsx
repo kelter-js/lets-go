@@ -1,10 +1,12 @@
-import type { FC } from "react";
+import { useState, type FC } from "react";
 
 import { Typography } from "../common/Typography";
-import type { FollowerCardProps } from "./types";
+import type { FollowerCardProps, HoveredItemData } from "./types";
 import { Badge } from "../common/Badge";
 import { Icon } from "../Icon";
 import * as S from "./FollowerCard.styled";
+import { TooltipItem } from "./TooltipItem";
+import { TRANSPORT_TYPES } from "./constants";
 
 export const FollowerCard: FC<FollowerCardProps> = ({
   level,
@@ -14,31 +16,96 @@ export const FollowerCard: FC<FollowerCardProps> = ({
   tags,
   transportTypes,
   isOnline,
-}) => (
-  <S.Container>
-    <Badge className="user-badge" level={level} />
+}) => {
+  const [hoveredElement, setHoveredElement] = useState<HoveredItemData | null>(
+    null,
+  );
 
-    <img alt="follower-avatar" src={avatar} />
+  const handleMouseLeave = () => setHoveredElement(null);
 
-    <S.DescriptionBlock>
-      <S.FlagsContainer>
-        {flags.map((item) => (
-          <Icon iconName={item} key={item} />
-        ))}
-      </S.FlagsContainer>
+  return (
+    <S.Container>
+      <Badge className="user-badge" level={level} />
 
-      <S.Status status={isOnline ? "online" : "offline"}>
-        <Typography className="follower-name">{name}</Typography>
-      </S.Status>
+      {hoveredElement && <TooltipItem {...hoveredElement} />}
+      {/* <TooltipItem {...(hoveredElement || ({} as any))} /> */}
 
-      <Typography className="tags">{tags.join(" ")}</Typography>
+      <img alt="follower-avatar" src={avatar} />
 
-      <S.TransportsContainer transportTypes={transportTypes}>
-        <Icon iconName="/icons/air.svg" className="Air" />
-        <Icon iconName="/icons/bus.svg" className="Bus" />
-        <Icon iconName="/icons/bicycle.svg" className="Bicycle" />
-        <Icon iconName="/icons/run.svg" className="Run" />
-      </S.TransportsContainer>
-    </S.DescriptionBlock>
-  </S.Container>
-);
+      <S.DescriptionBlock>
+        <S.FlagsContainer>
+          {flags.map((item) => (
+            <S.IconContainer
+              key={item.name}
+              onMouseLeave={handleMouseLeave}
+              onMouseEnter={(e) => {
+                setHoveredElement({
+                  domElement: e.currentTarget as HTMLElement,
+                  text: item.name,
+                });
+              }}
+            >
+              <Icon iconName={item.src} />
+            </S.IconContainer>
+          ))}
+        </S.FlagsContainer>
+
+        <S.Status status={isOnline ? "online" : "offline"}>
+          <Typography className="follower-name">{name}</Typography>
+        </S.Status>
+
+        <Typography className="tags">{tags.join(" ")}</Typography>
+
+        <S.TransportsContainer transportTypes={transportTypes}>
+          <S.IconContainer
+            onMouseLeave={handleMouseLeave}
+            onMouseEnter={(e) => {
+              setHoveredElement({
+                domElement: e.currentTarget as HTMLElement,
+                text: TRANSPORT_TYPES.AIR,
+              });
+            }}
+          >
+            <Icon iconName="/icons/air.svg" className="Air" />
+          </S.IconContainer>
+
+          <S.IconContainer
+            onMouseLeave={handleMouseLeave}
+            onMouseEnter={(e) =>
+              setHoveredElement({
+                domElement: e.currentTarget as HTMLElement,
+                text: TRANSPORT_TYPES.BUS,
+              })
+            }
+          >
+            <Icon iconName="/icons/bus.svg" className="Bus" />
+          </S.IconContainer>
+
+          <S.IconContainer
+            onMouseEnter={(e) =>
+              setHoveredElement({
+                domElement: e.currentTarget as HTMLElement,
+                text: TRANSPORT_TYPES.BICYCLE,
+              })
+            }
+            onMouseLeave={handleMouseLeave}
+          >
+            <Icon iconName="/icons/bicycle.svg" className="Bicycle" />
+          </S.IconContainer>
+
+          <S.IconContainer
+            onMouseLeave={handleMouseLeave}
+            onMouseEnter={(e) =>
+              setHoveredElement({
+                domElement: e.currentTarget as HTMLElement,
+                text: TRANSPORT_TYPES.RUN,
+              })
+            }
+          >
+            <Icon iconName="/icons/run.svg" className="Run" />
+          </S.IconContainer>
+        </S.TransportsContainer>
+      </S.DescriptionBlock>
+    </S.Container>
+  );
+};

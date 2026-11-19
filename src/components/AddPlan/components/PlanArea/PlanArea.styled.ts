@@ -21,6 +21,15 @@ export const Container = styled("div").withConfig({
     border-radius: 4px;
   }
 
+  & textarea:hover {
+    border: 1px solid var(--field-border-hover);
+  }
+
+  & textarea:active,
+  & textarea:focus {
+    border: 1px solid var(--basic-blue);
+  }
+
   &::before {
     content: "";
     display: ${({ isLastOne }) => (isLastOne ? "none" : "block")};

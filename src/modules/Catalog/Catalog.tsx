@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components */
 import { useForm, FormProvider } from "react-hook-form";
 import { Footer } from "../../components/Footer";
 import { Header } from "../../components/Header";

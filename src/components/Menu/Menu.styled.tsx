@@ -303,14 +303,8 @@ export const LinksList = styled("div")`
 
     & .catalog-link {
       position: relative;
-      display: block;
       min-width: 149px;
-      font-family: var(--font-family);
-      font-weight: 700;
       font-size: 17px;
-
-      line-height: 24px;
-      color: var(--black);
     }
   }
 `;

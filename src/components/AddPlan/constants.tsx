@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components */
 import czech from "../../../public/icons/czech.svg";
 import bosnia from "../../../public/icons/bosnia_herzegovina.svg";
 import sriLanka from "../../../public/icons/sri_lanka.svg";
