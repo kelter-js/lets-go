@@ -1,7 +1,9 @@
 import { Controller, useFormContext } from "react-hook-form";
+import { useMemo, useState } from "react";
+import { useNavigate } from "react-router-dom";
+
 import { Typography } from "../common/Typography";
 import { FilterSection } from "./components/FilterSection";
-
 import {
   HobbyTranslated,
   type FormValues,
@@ -17,7 +19,6 @@ import {
   FoodTabletTranslated,
 } from "../../modules/Catalog/Catalog";
 import { Checkbox } from "../common/Checkbox";
-import * as S from "./ProfileFiltration.styled";
 import {
   FOLLOWERS_LIST,
   FOLLOWERS_LIST_DESKTOP,
@@ -25,15 +26,15 @@ import {
   TABLET_PAGINATION_DATA,
 } from "./constants";
 import { Icon } from "../Icon";
-import { useMemo, useState } from "react";
 import type { TransportTypes } from "../FollowerCard/types";
-
 import { SliderControls } from "./components/SliderControls";
 import { PickCountryList } from "../AddPlan/components/PickCountryList";
 import { CandidateCard } from "./components/CandidateCard";
-import { useNavigate } from "react-router-dom";
-import { useGetResolution } from "../../hooks/useGetResolutions";
 import { REGIONS, REGIONS_TRANSLATED } from "../AddPlan/constants";
+
+import { useGetResolution } from "../../hooks/useGetResolutions";
+
+import * as S from "./ProfileFiltration.styled";
 
 export const ProfileFiltration = () => {
   const [page, setPage] = useState(1);

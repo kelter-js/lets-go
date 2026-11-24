@@ -1,11 +1,14 @@
 import { useNavigate } from "react-router-dom";
+
 import { PAGES } from "../../constants/enums";
 import { Footer } from "../../components/Footer";
 import { Header } from "../../components/Header";
 import { Typography } from "../../components/common/Typography";
+
 import { useApp } from "../../Context/AppContext";
 import { usePreventScroll } from "../../hooks/usePreventScroll";
 import { useGetResolution } from "../../hooks/useGetResolutions";
+
 import * as S from "./Fallback.styled";
 
 export const Fallback = () => {

@@ -1,9 +1,17 @@
-import { useGetResolution } from "../../hooks/useGetResolutions";
 import { Typography } from "../common/Typography";
 import { FollowerCard } from "../FollowerCard";
 import { Title } from "./components/Title";
 import { DEFAULT_FOLLOWERS_LIST } from "./constants";
+
+import { useGetResolution } from "../../hooks/useGetResolutions";
+
 import * as S from "./Followers.styled";
+
+const EXPAND_BUTTON = (
+  <S.ButtonExpand>
+    <Typography className="expand-btn-followers">Показать все</Typography>
+  </S.ButtonExpand>
+);
 
 export const Followers = () => {
   const { mobile, desktop } = useGetResolution();
@@ -13,13 +21,7 @@ export const Followers = () => {
       <S.DescriptionContainer>
         <Title />
 
-        {desktop && (
-          <S.ButtonExpand>
-            <Typography className="expand-btn-followers">
-              Показать все
-            </Typography>
-          </S.ButtonExpand>
-        )}
+        {desktop && EXPAND_BUTTON}
       </S.DescriptionContainer>
 
       <img className="placeholder-1" src="/image/follower-placeholder-1.jpg" />
@@ -38,11 +40,7 @@ export const Followers = () => {
         ))}
       </S.FollowersContainer>
 
-      {!desktop && (
-        <S.ButtonExpand>
-          <Typography className="expand-btn-followers">Показать все</Typography>
-        </S.ButtonExpand>
-      )}
+      {!desktop && EXPAND_BUTTON}
     </S.Container>
   );
 };

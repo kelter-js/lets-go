@@ -1,8 +1,10 @@
 import { useLayoutEffect, useRef, useState, type FC } from "react";
-import type { HoveredItemData } from "./types";
-import * as S from "./FollowerCard.styled";
-import { Typography } from "../common/Typography";
 import { createPortal } from "react-dom";
+
+import type { HoveredItemData } from "./types";
+import { Typography } from "../common/Typography";
+
+import * as S from "./FollowerCard.styled";
 
 const GAP = 10;
 const MARGIN = 8;

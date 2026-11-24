@@ -2,6 +2,7 @@ import { type FC } from "react";
 
 import { type FieldsetHeaderProps } from "./types";
 import { Typography } from "./Typography";
+
 import * as S from "./index.styled";
 
 export const FieldsetHeader: FC<FieldsetHeaderProps> = ({

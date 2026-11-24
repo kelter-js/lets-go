@@ -1,12 +1,13 @@
 import { type FC } from "react";
 
 import type { PlanCardProps } from "./types";
-import * as S from "./PlanCard.styled";
-
 import { Typography } from "../../../common/Typography";
 import { getNoun } from "../../../../helpers";
 import { FOLLOWER_NOUNS } from "./constants";
+
 import { useGetResolution } from "../../../../hooks/useGetResolutions";
+
+import * as S from "./PlanCard.styled";
 
 export const PlanCard: FC<PlanCardProps> = ({
   index,

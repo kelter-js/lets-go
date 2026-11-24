@@ -1,4 +1,7 @@
-import * as S from "./AddPlan.styled";
+import { useFormContext, Controller } from "react-hook-form";
+import { v4 } from "uuid";
+import { useState, useRef, useMemo } from "react";
+
 import { Typography } from "../common/Typography";
 import {
   COUNTRIES,
@@ -6,15 +9,15 @@ import {
   ORNAMENT,
   STEP_NAMES,
 } from "./constants";
-import { useFormContext, Controller } from "react-hook-form";
 import type { FormValues } from "../../modules/Form/Form";
 import { Calendar } from "./components/Calendar";
 import { Button } from "../common/Button";
 import { CountrySelector } from "./components/CountrySelector";
-import { v4 } from "uuid";
-import { useState, useRef, useMemo } from "react";
 import { PlanArea } from "./components/PlanArea";
+
 import { useGetResolution } from "../../hooks/useGetResolutions";
+
+import * as S from "./AddPlan.styled";
 
 export const AddPlan = () => {
   const [selectedField, setSelectedField] = useState<null | string>(null);

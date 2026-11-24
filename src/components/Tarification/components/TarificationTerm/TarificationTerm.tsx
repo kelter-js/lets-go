@@ -1,7 +1,9 @@
 import type { FC } from "react";
+
 import type { TarificationTermProps } from "./types";
-import * as S from "./TarificationTerm.styled";
 import { Typography } from "../../../common/Typography";
+
+import * as S from "./TarificationTerm.styled";
 
 export const TarificationTerm: FC<TarificationTermProps> = ({
   color,

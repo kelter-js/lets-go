@@ -1,16 +1,19 @@
 import { FormProvider, useForm } from "react-hook-form";
+import { v4 } from "uuid";
+
 import { AddPlan } from "../../components/AddPlan";
 import { Footer } from "../../components/Footer";
 import { Header } from "../../components/Header";
 import { ProfileEdit } from "../../components/ProfileEdit";
 import { TAGS } from "../../components/ProfileEdit/constants";
 import { ProfilePlans } from "../../components/ProfilePlans";
-import * as S from "../Main/Main.styled";
 import { COUNTRIES } from "../../components/AddPlan/constants";
-import { v4 } from "uuid";
+
 import { useApp } from "../../Context/AppContext";
 import { usePreventScroll } from "../../hooks/usePreventScroll";
 import { useGetResolution } from "../../hooks/useGetResolutions";
+
+import * as S from "../Main/Main.styled";
 
 const DEFAULT_VALUES = {
   tags: TAGS.join(" "),

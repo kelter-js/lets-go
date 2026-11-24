@@ -1,15 +1,23 @@
 import type { FC } from "react";
-import { useApp } from "../../Context/AppContext";
+import { useLocation } from "react-router-dom";
+
 import { AdaptiveWrapper } from "../common/AdaptiveWrapper";
 import { Button } from "../common/Button";
 import { HeaderLogo } from "../HeaderLogo";
 import { Menu } from "../Menu";
+import { Icon } from "../Icon";
+
+import { useApp } from "../../Context/AppContext";
+import { useHandleNavitaion } from "../../hooks/useHandleNavigation";
+import { useScrollRenderHeader } from "./hooks/useScrollRenderHeader";
 
 import * as S from "./Header.styled";
-import { Icon } from "../Icon";
-import { useHandleNavitaion } from "../../hooks/useHandleNavigation";
-import { useLocation } from "react-router-dom";
-import { useScrollRenderHeader } from "./hooks/useScrollRenderHeader";
+
+const TEMPLATE_CONTAINER = <div className="template-container" />;
+
+const AUTHORIZATION_BUTTON = (
+  <Button className="authorization-btn">авторизация</Button>
+);
 
 export const Header: FC<{ backgroundColor?: string }> = ({
   backgroundColor,
@@ -27,9 +35,7 @@ export const Header: FC<{ backgroundColor?: string }> = ({
       backgroundColor={backgroundColor}
       isScrolledViewPort={isScrolledViewPort}
     >
-      <AdaptiveWrapper isTablet>
-        <div className="template-container" />
-      </AdaptiveWrapper>
+      <AdaptiveWrapper isTablet>{TEMPLATE_CONTAINER}</AdaptiveWrapper>
 
       <HeaderLogo isOpen={isMenuOpen} />
 
@@ -59,13 +65,9 @@ export const Header: FC<{ backgroundColor?: string }> = ({
 
       <Menu />
 
-      <AdaptiveWrapper isTablet>
-        <div className="template-container" />
-      </AdaptiveWrapper>
+      <AdaptiveWrapper isTablet>{TEMPLATE_CONTAINER}</AdaptiveWrapper>
 
-      <AdaptiveWrapper isTablet>
-        <Button className="authorization-btn">авторизация</Button>
-      </AdaptiveWrapper>
+      <AdaptiveWrapper isTablet>{AUTHORIZATION_BUTTON}</AdaptiveWrapper>
 
       <AdaptiveWrapper isDesktop>
         <S.SocialContainer>
@@ -82,7 +84,7 @@ export const Header: FC<{ backgroundColor?: string }> = ({
           >
             <Icon iconName="/icons/email_desktop.svg" className="email-icon" />
           </S.IconContainer>
-          <Button className="authorization-btn">авторизация</Button>
+          {AUTHORIZATION_BUTTON}
         </S.SocialContainer>
       </AdaptiveWrapper>
     </S.HeaderContainer>

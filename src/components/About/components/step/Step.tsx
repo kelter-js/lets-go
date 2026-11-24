@@ -1,7 +1,9 @@
 import { type FC } from "react";
+
 import type { StepProps } from "./types";
-import * as S from "./Step.styled";
 import { Typography } from "../../../common/Typography";
+
+import * as S from "./Step.styled";
 
 export const Step: FC<StepProps> = ({ color, number, stepText, isLast }) => (
   <S.StepContainer number={number} isLast={isLast} color={color}>

@@ -6,11 +6,12 @@ import { Interest } from "../../components/Interest";
 import { Route } from "../../components/Route";
 import { Tarification } from "../../components/Tarification";
 import { Map } from "../../components/Map";
-
-import * as S from "./Main.styled";
 import { Footer } from "../../components/Footer";
+
 import { useApp } from "../../Context/AppContext";
 import { usePreventScroll } from "../../hooks/usePreventScroll";
+
+import * as S from "./Main.styled";
 
 export const Main = () => {
   const { isMenuOpen } = useApp();

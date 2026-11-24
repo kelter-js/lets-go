@@ -1,10 +1,15 @@
-import * as S from "./Tarification.styled";
+import { useState } from "react";
+
 import { Icon } from "../Icon";
 import { Typography } from "../common/Typography";
 import { TarificationTerm } from "./components/TarificationTerm/TarificationTerm";
 import { SERVICES, TARIFFICATION_TERMS_LIST } from "./constants";
+
 import { useGetResolution } from "../../hooks/useGetResolutions";
-import { useState } from "react";
+
+import * as S from "./Tarification.styled";
+
+const RATES_ICON = <Icon iconName="/icons/rates.svg" className="rates" />;
 
 export const Tarification = () => {
   const { mobile, tablet, desktop } = useGetResolution();
@@ -20,7 +25,7 @@ export const Tarification = () => {
     <S.Container>
       <S.ProfileData>
         <Typography className="profile-data">Добавьте свой профиль</Typography>
-        {mobile && <Icon iconName="/icons/rates.svg" className="rates" />}
+        {mobile && RATES_ICON}
       </S.ProfileData>
 
       <S.TarificationTermsContainer>
@@ -32,10 +37,10 @@ export const Tarification = () => {
           />
         ))}
 
-        {tablet && <Icon iconName="/icons/rates.svg" className="rates" />}
+        {tablet && RATES_ICON}
       </S.TarificationTermsContainer>
 
-      {desktop && <Icon iconName="/icons/rates.svg" className="rates" />}
+      {desktop && RATES_ICON}
 
       <button className="show-tariffs-btn">
         {!mobile && (

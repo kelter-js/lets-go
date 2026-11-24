@@ -1,12 +1,15 @@
 /* eslint-disable react-refresh/only-export-components */
 import { useForm, FormProvider } from "react-hook-form";
+
 import { Footer } from "../../components/Footer";
 import { Header } from "../../components/Header";
 import { ProfileFiltration } from "../../components/ProfileFiltration";
-import * as S from "./Catalog.styled";
+
 import { useApp } from "../../Context/AppContext";
 import { usePreventScroll } from "../../hooks/usePreventScroll";
 import { useGetResolution } from "../../hooks/useGetResolutions";
+
+import * as S from "./Catalog.styled";
 
 export enum Hobby {
   Music = "Music",

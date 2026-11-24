@@ -1,4 +1,5 @@
 import styled from "styled-components";
+
 import { device } from "../../../../helpers";
 
 export const Term = styled("div").withConfig({
@@ -10,34 +11,29 @@ export const Term = styled("div").withConfig({
 
   padding-bottom: ${({ isLast }) => (isLast ? "15px" : 0)};
 
-  &::before {
+  &::before,
+  &::after {
     content: "";
     position: absolute;
-    top: 0;
     left: 0;
     height: 1px;
     width: 84%;
     background-color: var(--term-border);
   }
 
+  &::before {
+    top: 0;
+  }
+
   &::after {
-    content: "";
     display: ${({ isLast }) => (isLast ? "block" : "none")};
-    position: absolute;
     bottom: 0;
-    left: 0;
-    height: 1px;
-    width: 84%;
-    background-color: var(--term-border);
   }
 
   @media ${device.tablet} {
     padding-bottom: 0px;
 
-    &::before {
-      left: 92px;
-    }
-
+    &::before,
     &::after {
       left: 92px;
     }
@@ -51,10 +47,7 @@ export const Term = styled("div").withConfig({
   @media ${device.desktop} {
     height: 68px;
 
-    &::before {
-      width: calc(100% - 92px);
-    }
-
+    &::before,
     &::after {
       width: calc(100% - 92px);
     }

@@ -1,4 +1,5 @@
 import styled from "styled-components";
+
 import { device } from "../../../../helpers";
 
 export const Slider = styled("div")`
@@ -16,7 +17,7 @@ export const Container = styled("div")`
   position: relative;
 `;
 
-export const EndCoord = styled("button").withConfig({
+const CoordButton = styled("button").withConfig({
   shouldForwardProp: (prop) => prop !== "coord",
 })<{ coord: number }>`
   position: absolute;
@@ -29,18 +30,8 @@ export const EndCoord = styled("button").withConfig({
   z-index: 999;
 `;
 
-export const StartCoord = styled("button").withConfig({
-  shouldForwardProp: (prop) => prop !== "coord",
-})<{ coord: number }>`
-  position: absolute;
-  width: 10px;
-  height: 10px;
-  top: -4px;
-  left: ${(props) => props.coord}px;
-  border-radius: 50%;
-  background: var(--basic-blue-light);
-  z-index: 999;
-`;
+export const StartCoord = CoordButton;
+export const EndCoord = CoordButton;
 
 export const SliderCollider = styled("div").withConfig({
   shouldForwardProp: (prop) => prop !== "width" && prop !== "start",

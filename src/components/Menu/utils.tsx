@@ -1,7 +1,9 @@
 import { createPortal } from "react-dom";
+
 import { AdaptiveWrapper } from "../common/AdaptiveWrapper";
 import { Typography } from "../common/Typography";
 import { Icon } from "../Icon";
+
 import * as S from "./Menu.styled";
 
 export const renderMenu = (

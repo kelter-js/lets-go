@@ -1,8 +1,11 @@
 import { useEffect, useState, type FC } from "react";
-import * as S from "./FilterSection.styled";
+
 import { Typography } from "../../../common/Typography";
 import type { FilterSectionProps } from "./types";
+
 import { useGetResolution } from "../../../../hooks/useGetResolutions";
+
+import * as S from "./FilterSection.styled";
 
 export const FilterSection: FC<FilterSectionProps> = ({
   title,

@@ -1,6 +1,8 @@
-import * as S from "./Title.styled";
 import { Typography } from "../../../common/Typography";
+
 import { useGetResolution } from "../../../../hooks/useGetResolutions";
+
+import * as S from "./Title.styled";
 
 export const Title = () => {
   const { tablet, desktop } = useGetResolution();

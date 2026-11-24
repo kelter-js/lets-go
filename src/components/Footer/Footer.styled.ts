@@ -1,4 +1,5 @@
 import styled from "styled-components";
+
 import { device } from "../../helpers";
 
 export const Container = styled("div")`
@@ -61,6 +62,15 @@ export const SocialItem = styled("div")`
   cursor: pointer;
   background-color: var(--basic-yellow);
 
+  &:hover {
+    background-color: var(--special-yellow-dark);
+  }
+
+  &:active {
+    background-color: var(--special-yellow-dark);
+    opacity: 0.3;
+  }
+
   @media ${device.tablet} and ${device.maxTablet} {
     height: 62px;
     width: 62px;
@@ -88,6 +98,7 @@ export const CopyrightSection = styled("div")`
   justify-content: space-between;
   align-items: center;
   margin-top: 14px;
+  cursor: pointer;
 
   & .developed-by {
     font-family: var(--font-family);
@@ -95,6 +106,14 @@ export const CopyrightSection = styled("div")`
     font-size: 16px;
     line-height: 100%;
     color: var(--special-grey);
+  }
+
+  &:hover {
+    opacity: 0.6;
+  }
+
+  &:active {
+    opacity: 0.3;
   }
 
   @media ${device.tablet} {

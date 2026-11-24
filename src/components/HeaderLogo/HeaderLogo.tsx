@@ -1,4 +1,5 @@
 import type { FC } from "react";
+
 import { AdaptiveWrapper } from "../common/AdaptiveWrapper";
 import type { HeaderLogoProps } from "./types";
 

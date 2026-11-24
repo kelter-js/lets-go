@@ -1,4 +1,5 @@
 import styled from "styled-components";
+
 import { device } from "../../helpers";
 
 export { ButtonExpand } from "../common/index.styled";
@@ -45,7 +46,7 @@ export const Container = styled("div")`
     cursor: pointer;
   }
 
-  & .interest-help {
+  ? & .interest-help {
     margin-bottom: 17px;
     font-family: var(--font-family);
     font-weight: 300;
@@ -102,6 +103,15 @@ export const Container = styled("div")`
       margin-bottom: 57px;
     }
 
+    & .interest-link:hover {
+      color: var(--special-orange);
+    }
+
+    & .interest-link:active {
+      color: var(--special-orange);
+      opacity: 0.3;
+    }
+
     & .interest-description {
       margin-bottom: 60px;
       line-height: 31px;
@@ -109,6 +119,8 @@ export const Container = styled("div")`
 
     & .interest-help {
       margin-bottom: 43px;
+      color: var(--white);
+      text-align: center;
     }
   }
 `;
@@ -147,6 +159,21 @@ export const InputContainer = styled("div")`
       line-height: 18px;
       color: var(--special-grey);
       opacity: 0.3;
+    }
+  }
+
+  & input:hover {
+    background-color: var(--second-main-color);
+  }
+
+  & input:active,
+  & input:focus {
+    background-color: transparent;
+    border: 4px solid var(--white);
+    color: var(--white);
+
+    &::placeholder {
+      color: var(--white);
     }
   }
 
@@ -239,6 +266,15 @@ export const ContactItem = styled("div")`
     line-height: 18px;
     text-transform: uppercase;
     color: var(--basic-yellow);
+  }
+
+  &:hover .contact-info,
+  &:hover img {
+    color: var(--special-yellow-dark);
+  }
+
+  &:active {
+    opacity: 0.3;
   }
 
   @media ${device.tablet} {

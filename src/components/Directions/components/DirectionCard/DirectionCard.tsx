@@ -2,8 +2,9 @@ import type { FC } from "react";
 
 import { Typography } from "../../../common/Typography";
 import type { DirectionCardProps } from "./types";
-import * as S from "./DirectionCard.styled";
 import { AdaptiveWrapper } from "../../../common/AdaptiveWrapper";
+
+import * as S from "./DirectionCard.styled";
 
 export const DirectionCard: FC<DirectionCardProps> = ({
   countryName,

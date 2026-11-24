@@ -1,15 +1,18 @@
 import { useMemo, useState } from "react";
+import { useFormContext } from "react-hook-form";
+
 import { getDaysInMonth } from "./utils";
 import {
   CALENDAR_DATES,
   CALENDAR_TABLET_DATES,
   PREFAB_MONTHS,
 } from "./constants";
-import * as S from "./Calendar.styled";
 import { Typography } from "../../../common/Typography";
 import type { FormValues } from "../../../../modules/Form/Form";
-import { useFormContext } from "react-hook-form";
+
 import { useGetResolution } from "../../../../hooks/useGetResolutions";
+
+import * as S from "./Calendar.styled";
 
 export const Calendar = () => {
   const { watch } = useFormContext<FormValues>();

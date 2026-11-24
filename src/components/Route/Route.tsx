@@ -1,6 +1,8 @@
-import { useGetResolution } from "../../hooks/useGetResolutions";
 import { Typography } from "../common/Typography";
 import { Icon } from "../Icon";
+
+import { useGetResolution } from "../../hooks/useGetResolutions";
+
 import * as S from "./Route.styled";
 
 export const Route = () => {

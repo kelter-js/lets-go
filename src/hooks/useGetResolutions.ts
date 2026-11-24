@@ -1,4 +1,5 @@
 import { resolutions } from "../helpers";
+
 import useMediaQuery from "./useMediaQuery";
 
 export const useGetResolution = () => {

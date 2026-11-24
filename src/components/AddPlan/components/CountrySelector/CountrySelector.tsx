@@ -1,11 +1,14 @@
 import { type FC, useRef } from "react";
+
 import type { CountrySelectorProps } from "./types";
-import * as S from "./CountrySelector.styled";
 import { COUNTRY_FLAGS_LIST, TRANSLATED_COUNTRIES } from "../../constants";
 import { Typography } from "../../../common/Typography";
 import { Icon } from "../../../Icon";
 import { PickCountryList } from "../PickCountryList";
+
 import { useHandleClickOutside } from "../../../../hooks/useHandleClickOutside";
+
+import * as S from "./CountrySelector.styled";
 
 const DEFAULT_TITLE = "ВЫБЕРИТЕ СТРАНУ";
 

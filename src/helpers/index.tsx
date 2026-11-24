@@ -1,4 +1,5 @@
 import { type FC } from "react";
+
 import type { TypographyElementProps, TypographyVariants } from "../types";
 
 export const getTextComponent = (

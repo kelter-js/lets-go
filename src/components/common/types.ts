@@ -1,4 +1,5 @@
 import { type ReactNode } from "react";
+
 import { type TypographyVariants } from "../../types";
 
 export interface AdaptiveWrapperProps {

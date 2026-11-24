@@ -1,13 +1,14 @@
-import { useGetResolution } from "../../hooks/useGetResolutions";
+import { useMemo } from "react";
 
-import * as S from "./About.styled";
 import { Typography } from "../common/Typography";
-
 import { Icon } from "../Icon";
 import { Button } from "../common/Button";
 import { Step } from "./components/step";
 import { AdaptiveWrapper } from "../common/AdaptiveWrapper";
-import { useMemo } from "react";
+
+import { useGetResolution } from "../../hooks/useGetResolutions";
+
+import * as S from "./About.styled";
 
 const STEPS = [
   {

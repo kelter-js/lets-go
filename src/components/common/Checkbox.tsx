@@ -2,6 +2,7 @@ import { type FC, type ChangeEvent } from "react";
 import { useFormContext, Controller } from "react-hook-form";
 
 import { type CheckboxProps } from "./types";
+
 import * as S from "./index.styled";
 
 export const Checkbox: FC<CheckboxProps> = ({

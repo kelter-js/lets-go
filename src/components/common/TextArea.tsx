@@ -2,6 +2,7 @@ import { type FC } from "react";
 import { useFormContext, Controller } from "react-hook-form";
 
 import { type TextAreaProps } from "./types";
+
 import * as S from "./index.styled";
 
 export const TextArea: FC<TextAreaProps> = ({

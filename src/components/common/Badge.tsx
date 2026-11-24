@@ -3,6 +3,7 @@ import { type FC } from "react";
 import { ProgressCircle } from "./ProgressCircle";
 import type { BadgeProps } from "./types";
 import { Typography } from "./Typography";
+
 import * as S from "./index.styled";
 
 export const Badge: FC<BadgeProps> = ({

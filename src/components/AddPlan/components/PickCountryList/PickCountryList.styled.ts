@@ -1,4 +1,5 @@
 import styled from "styled-components";
+
 import { device } from "../../../../helpers";
 
 export const Container = styled("div")`
@@ -64,6 +65,14 @@ export const Region = styled("button").withConfig({
   text-transform: uppercase;
   color: var(--sub-brand-color);
   opacity: ${({ isSelected }) => (isSelected ? "1" : "0.3")};
+
+  &:hover {
+    opacity: 0.6;
+  }
+
+  &:active {
+    opacity: 1;
+  }
 
   @media ${device.tablet} {
     font-size: 20px;

@@ -1,4 +1,5 @@
 import styled from "styled-components";
+
 import { device } from "../../helpers";
 
 export { ButtonExpand } from "../common/index.styled";
@@ -29,6 +30,24 @@ export const Container = styled("div")`
 
     line-height: 18px;
     color: var(--basic-blue-light);
+  }
+
+  & .route-continue-btn:hover {
+    background-color: var(--sub-brand-color);
+    color: var(--white);
+
+    &::before {
+      border-left: 10px solid var(--white);
+    }
+  }
+
+  & .route-continue-btn:active {
+    background-color: var(--sub-brand-color);
+    color: var(--white-active-alternative);
+
+    &::before {
+      border-left: 10px solid var(--white-active-alternative);
+    }
   }
 
   & .route-continue-btn::before {

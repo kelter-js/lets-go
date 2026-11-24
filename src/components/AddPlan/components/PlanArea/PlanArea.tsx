@@ -1,10 +1,12 @@
 import type { FC } from "react";
-import * as S from "./PlanArea.styled";
+
 import type { PlanAreaProps } from "./types";
 import { Typography } from "../../../common/Typography";
 import { Icon } from "../../../Icon";
 import { TRANSLATED_COUNTRIES, COUNTRY_FLAGS_LIST } from "../../constants";
 import { TextArea } from "../../../common/TextArea";
+
+import * as S from "./PlanArea.styled";
 
 export const PlanArea: FC<PlanAreaProps> = ({
   index,

@@ -1,4 +1,5 @@
 import styled from "styled-components";
+
 import type { TransportTypes } from "../FollowerCard/types";
 import { device } from "../../helpers";
 import { Typography } from "../common/Typography";
@@ -99,6 +100,14 @@ export const MoveBackContainer = styled("div")`
   padding-top: 5px;
   cursor: pointer;
 
+  &:hover {
+    opacity: 0.6;
+  }
+
+  &:active {
+    opacity: 0.3;
+  }
+
   & .move-back-text {
     font-family: var(--font-family);
     font-weight: 700;
@@ -194,6 +203,14 @@ export const RegionName = styled(Typography).withConfig({
   line-height: 20px;
   text-transform: uppercase;
   color: var(--sub-brand-color);
+
+  &:hover {
+    opacity: 0.6;
+  }
+
+  &:active {
+    opacity: 1;
+  }
 `;
 
 export const FiltrationIcon = styled("div")`
@@ -225,6 +242,14 @@ export const ShowMoreContainer = styled("div")`
   display: flex;
   gap: 20px;
   align-items: center;
+
+  &:hover {
+    opacity: 0.6;
+  }
+
+  &:active {
+    opacity: 0.3;
+  }
 `;
 
 export const FiltersContainer = styled("div")`
@@ -768,6 +793,22 @@ export const CloseButton = styled("button")`
     letter-spacing: 0.05em;
     text-transform: uppercase;
     color: var(--sub-brand-color);
+  }
+
+  &:hover {
+    background-color: var(--special-dark-grey-hover);
+  }
+
+  &:active {
+    background-color: var(--special-dark-grey-hover);
+
+    .close-btn-title {
+      opacity: 0.3;
+    }
+
+    & div {
+      opacity: 0.3;
+    }
   }
 
   @media ${device.tablet} {

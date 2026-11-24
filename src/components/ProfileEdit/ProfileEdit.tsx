@@ -4,12 +4,15 @@ import {
   useFormContext,
   type ControllerRenderProps,
 } from "react-hook-form";
+
 import type { FormValues } from "../../modules/Form/Form";
-import { useGetResolution } from "../../hooks/useGetResolutions";
 import { Badge } from "../common/Badge";
 import { Typography } from "../common/Typography";
 import { Icon } from "../Icon";
 import { TRANSPORT_TYPES } from "./constants";
+
+import { useGetResolution } from "../../hooks/useGetResolutions";
+
 import * as S from "./ProfileEdit.styled";
 
 type EditableTagsProps = Pick<

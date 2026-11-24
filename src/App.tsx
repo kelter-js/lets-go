@@ -1,10 +1,11 @@
+import { BrowserRouter, Route, Routes } from "react-router-dom";
+
 import { PAGES } from "./constants/enums";
 import { Main } from "./modules/Main";
 import { Form } from "./modules/Form";
 import { Catalog } from "./modules/Catalog";
 import { Fallback } from "./modules/Fallback";
 import { AppContextProvider } from "./Context/AppContext";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
 
 const App = () => (
   <AppContextProvider>

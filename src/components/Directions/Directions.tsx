@@ -1,10 +1,19 @@
-import * as S from "./Directions.styled";
+import { useMemo } from "react";
+
 import { Typography } from "../common/Typography";
 import { DirectionCard } from "./components/DirectionCard";
 import { DIRECTIONS_LIST, DIRECTIONS_LIST_TABLET } from "./constants";
 import { AdaptiveWrapper } from "../common/AdaptiveWrapper";
+
 import { useGetResolution } from "../../hooks/useGetResolutions";
-import { useMemo } from "react";
+
+import * as S from "./Directions.styled";
+
+const EXPAND_BUTTON = (
+  <S.ButtonExpand>
+    <Typography className="expand-btn-directions">Показать все</Typography>
+  </S.ButtonExpand>
+);
 
 export const Directions = () => {
   const { tablet, desktop } = useGetResolution();
@@ -29,13 +38,7 @@ export const Directions = () => {
           отправиться{(tablet || desktop) && <br />} и чем можно там заняться.
         </Typography>
 
-        <AdaptiveWrapper isDesktop>
-          <S.ButtonExpand>
-            <Typography className="expand-btn-directions">
-              Показать все
-            </Typography>
-          </S.ButtonExpand>
-        </AdaptiveWrapper>
+        <AdaptiveWrapper isDesktop>{EXPAND_BUTTON}</AdaptiveWrapper>
       </S.Label>
 
       <S.CardsContainer>
@@ -51,13 +54,7 @@ export const Directions = () => {
         />
       </AdaptiveWrapper>
 
-      <AdaptiveWrapper isTablet isMobile>
-        <S.ButtonExpand>
-          <Typography className="expand-btn-directions">
-            Показать все
-          </Typography>
-        </S.ButtonExpand>
-      </AdaptiveWrapper>
+      <AdaptiveWrapper isTablet isMobile>{EXPAND_BUTTON}</AdaptiveWrapper>
     </S.Container>
   );
 };

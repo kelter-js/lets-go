@@ -1,8 +1,11 @@
 import { Controller, useForm } from "react-hook-form";
+
 import { Typography } from "../common/Typography";
-import * as S from "./Interest.styled";
 import { Icon } from "../Icon";
+
 import { useGetResolution } from "../../hooks/useGetResolutions";
+
+import * as S from "./Interest.styled";
 
 export const Interest = () => {
   const methods = useForm<{ email: string }>({ defaultValues: { email: "" } });

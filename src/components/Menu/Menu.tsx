@@ -1,12 +1,13 @@
+import { useLocation } from "react-router-dom";
+
 import { AdaptiveWrapper } from "../common/AdaptiveWrapper";
+import { renderMenu } from "./utils";
+
 import { useApp } from "../../Context/AppContext";
+import { useGetResolution } from "../../hooks/useGetResolutions";
+import { useHandleNavitaion } from "../../hooks/useHandleNavigation";
 
 import * as S from "./Menu.styled";
-import { useGetResolution } from "../../hooks/useGetResolutions";
-
-import { renderMenu } from "./utils";
-import { useHandleNavitaion } from "../../hooks/useHandleNavigation";
-import { useLocation } from "react-router-dom";
 
 export const Menu = () => {
   const { isMenuOpen, toggleMenu } = useApp();

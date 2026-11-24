@@ -1,6 +1,8 @@
 import { useFormContext } from "react-hook-form";
-import type { FormValues } from "../../../../modules/Catalog/Catalog";
 import { useCallback, useEffect, useRef, useState } from "react";
+
+import type { FormValues } from "../../../../modules/Catalog/Catalog";
+
 import * as S from "./SliderControls.styled";
 
 export const SliderControls = () => {

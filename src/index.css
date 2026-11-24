@@ -68,6 +68,7 @@ html {
   --modal-button: #f3f4f8;
   --special-light-grey: #e2e5f2;
   --special-dark-grey: #d6daed;
+  --special-dark-grey-hover: #c8cee8;
   --special-grey-border: #c2c4c9;
   --basic-yellow: #ffd74b;
   --basic-divider-color: #f2f2f2;
@@ -80,6 +81,7 @@ html {
   --sub-grey-bg: #e6e8f1;
   --basic-blue: #161c35;
   --basic-blue-active: rgba(22, 28, 53, 0.3);
+  --white-active-alternative: rgba(255, 255, 255, 0.3);
   --dark-blue: #141b3b;
   --special-blue-light: #dfe3f0;
   --special-blue-light-hover: #d1d7e9;

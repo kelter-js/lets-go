@@ -1,7 +1,8 @@
 import { type FC } from "react";
 
-import { useGetResolution } from "../../hooks/useGetResolutions";
 import type { AdaptiveWrapperProps } from "./types";
+
+import { useGetResolution } from "../../hooks/useGetResolutions";
 
 export const AdaptiveWrapper: FC<AdaptiveWrapperProps> = ({
   children,

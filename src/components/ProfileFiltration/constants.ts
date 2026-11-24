@@ -1,4 +1,5 @@
 import { v4 } from "uuid";
+
 import { COUNTRIES } from "../AddPlan/constants";
 import type { FollowerData } from "./types";
 import item1 from "../../../public/image/catalog-item-mobile-1.jpg";

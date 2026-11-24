@@ -4,9 +4,10 @@ import { Typography } from "../common/Typography";
 import type { FollowerCardProps, HoveredItemData } from "./types";
 import { Badge } from "../common/Badge";
 import { Icon } from "../Icon";
-import * as S from "./FollowerCard.styled";
 import { TooltipItem } from "./TooltipItem";
 import { TRANSPORT_TYPES } from "./constants";
+
+import * as S from "./FollowerCard.styled";
 
 export const FollowerCard: FC<FollowerCardProps> = ({
   level,

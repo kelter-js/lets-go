@@ -8,9 +8,11 @@ import {
   REGIONS_TRANSLATED,
 } from "../../constants";
 import type { PickCountryListProps } from "./types";
-import * as S from "./PickCountryList.styled";
 import { Typography } from "../../../common/Typography";
+
 import { useGetResolution } from "../../../../hooks/useGetResolutions";
+
+import * as S from "./PickCountryList.styled";
 
 export const PickCountryList: FC<PickCountryListProps> = ({
   onApplyCountry,
@@ -83,7 +85,7 @@ export const PickCountryList: FC<PickCountryListProps> = ({
                       key={item.name}
                       onClick={() => onApplyCountry(item.variant)}
                     >
-                      <Typography className="country-title title">
+                      <Typography className="country-title title country-title-with-list">
                         {item.name}
                       </Typography>
                     </button>

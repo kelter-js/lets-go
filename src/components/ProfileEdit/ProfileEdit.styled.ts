@@ -1,4 +1,5 @@
 import styled from "styled-components";
+
 import type { TransportTypes } from "../FollowerCard/types";
 import { device } from "../../helpers";
 

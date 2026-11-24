@@ -1,7 +1,8 @@
 import { useState, useMemo } from "react";
 
-import * as S from "./Map.styled";
 import { useGetResolution } from "../../hooks/useGetResolutions";
+
+import * as S from "./Map.styled";
 
 export const Map = () => {
   const [isLoading, setLoading] = useState(true);

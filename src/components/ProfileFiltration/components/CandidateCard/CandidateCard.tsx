@@ -1,6 +1,6 @@
 import type { FC } from "react";
+
 import type { CandidateCardProps } from "./types";
-import * as S from "./CandidateCard.styled";
 import { Typography } from "../../../common/Typography";
 import { Icon } from "../../../Icon";
 import {
@@ -9,7 +9,10 @@ import {
 } from "../../../AddPlan/constants";
 import { Badge } from "../../../common/Badge";
 import { TRANSPORT_TYPES } from "../../constants";
+
 import { useGetResolution } from "../../../../hooks/useGetResolutions";
+
+import * as S from "./CandidateCard.styled";
 
 export const CandidateCard: FC<CandidateCardProps> = ({
   isLiked,
