@@ -1,25 +1,17 @@
-import { useState } from "react";
-
 import { Icon } from "../Icon";
 import { Typography } from "../common/Typography";
 import { TarificationTerm } from "./components/TarificationTerm/TarificationTerm";
 import { SERVICES, TARIFFICATION_TERMS_LIST } from "./constants";
 
-import { useGetResolution } from "../../hooks/useGetResolutions";
+import { useTarificationModal } from "./useTarificationModal";
 
 import * as S from "./Tarification.styled";
 
-const RATES_ICON = <Icon iconName="/icons/rates.svg" className="rates" />;
+import { RATES_ICON } from "./jsxConstants";
 
 export const Tarification = () => {
-  const { mobile, tablet, desktop } = useGetResolution();
-  const [isModalOpen, setModalOpen] = useState(false);
-
-  const toggleModal = () => {
-    if (desktop) {
-      setModalOpen((state) => !state);
-    }
-  };
+  const { mobile, tablet, desktop, isModalOpen, toggleModal } =
+    useTarificationModal();
 
   return (
     <S.Container>

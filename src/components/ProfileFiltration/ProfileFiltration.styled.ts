@@ -29,7 +29,7 @@ export const Container = styled("div")`
   }
 
   @media ${device.desktop} {
-    padding-top: 130px;
+    padding-top: 144px;
     padding-bottom: 77px;
   }
 `;
@@ -87,6 +87,10 @@ export const ProfilePattern = styled("div")`
   @media ${device.desktop} {
     height: 74px;
     padding: 0 126px;
+
+    @media ${device.desktop} {
+      background-color: var(--sub-brand-color);
+    }
 
     &::after {
       width: 20%;
@@ -291,6 +295,16 @@ export const FiltersContainer = styled("div")`
     color: var(--basic-blue);
   }
 
+  & .submit-filter:hover {
+    box-shadow: 0 3px 6px 0 rgba(0, 0, 0, 0.14);
+  }
+
+  & .submit-filter:active {
+    color: var(--basic-blue-active);
+    background-color: var(--secondary-orange);
+    box-shadow: none;
+  }
+
   @media ${device.tablet} {
     & .title {
       font-size: 30px;
@@ -493,6 +507,15 @@ export const RangeInputContainer = styled("div")`
   background-color: var(--white);
   margin-bottom: 20px;
 
+  &:hover {
+    border-color: var(--field-border-hover);
+  }
+
+  &:active,
+  &:focus-within {
+    border-color: var(--basic-blue);
+  }
+
   &::after {
     position: absolute;
     content: "";
@@ -569,6 +592,7 @@ export const FieldInput = styled("input")`
     box-shadow: none;
     border-color: inherit;
   }
+
   border: none;
   height: 13px;
 
@@ -889,6 +913,14 @@ export const ShowMoreCardsButton = styled("button")`
     background-image: url("data:image/svg+xml,%3Csvg width='18' height='18' viewBox='0 0 18 18' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Crect y='8.30762' width='18' height='1.38462' rx='0.692308' fill='%231D2E5B' /%3E%3Crect x='8.30774' y='18' width='18' height='1.38462' rx='0.692308' transform='rotate(-90 8.30774 18)' fill='%231D2E5B' /%3E%3C/svg%3E");
   }
 
+  &:hover::before {
+    opacity: 0.6;
+  }
+
+  &:active::before {
+    opacity: 0.3;
+  }
+
   @media ${device.tablet} and ${device.maxTablet} {
     gap: 25px;
     margin-bottom: 51px;
@@ -936,6 +968,10 @@ export const PaginationItem = styled(Typography).withConfig({
   z-index: 3;
   cursor: pointer;
 
+  &:hover {
+    opacity: 0.6;
+  }
+
   &::before {
     content: "";
     position: absolute;
@@ -947,6 +983,14 @@ export const PaginationItem = styled(Typography).withConfig({
     border-radius: 50%;
     background-color: var(--basic-yellow);
     z-index: -1;
+  }
+
+  &:active::before {
+    display: block;
+  }
+
+  &:active {
+    opacity: 1;
   }
 `;
 
@@ -978,6 +1022,14 @@ export const ControlsContainer = styled("div")`
     align-items: center;
     width: 100%;
     height: 100%;
+
+    &:hover {
+      opacity: 0.6;
+    }
+
+    &:active {
+      opacity: 0.3;
+    }
 
     &::before {
       content: "";

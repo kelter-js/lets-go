@@ -5,34 +5,25 @@ import { Footer } from "../../components/Footer";
 import { Header } from "../../components/Header";
 import { Typography } from "../../components/common/Typography";
 
-import { useApp } from "../../Context/AppContext";
-import { usePreventScroll } from "../../hooks/usePreventScroll";
-import { useGetResolution } from "../../hooks/useGetResolutions";
+import { usePageShell } from "../../hooks/usePageShell";
 
 import * as S from "./Fallback.styled";
 
 export const Fallback = () => {
-  const { isMenuOpen } = useApp();
-  usePreventScroll(isMenuOpen);
-
-  const { desktop } = useGetResolution();
+  const { isMenuOpen, backgroundColor } = usePageShell();
   const navigate = useNavigate();
-
-  const fallbackBackgroundColor = desktop
-    ? "var(--sub-brand-color)"
-    : "var(--brand-color)";
 
   const handleGoHome = () => navigate(PAGES.HOME);
 
   return (
     <S.MainContainer
       isMenuOpen={isMenuOpen}
-      backgroundColor={fallbackBackgroundColor}
+      backgroundColor={backgroundColor}
     >
       <h1 className="visually-hidden">
         Проект "Погнали!" для поиска попутчиков
       </h1>
-      <Header backgroundColor={fallbackBackgroundColor} />
+      <Header backgroundColor={backgroundColor} />
       <S.Container>
         <Typography variant="h2" className="error-code">
           404

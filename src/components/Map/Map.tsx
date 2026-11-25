@@ -1,25 +1,9 @@
-import { useState, useMemo } from "react";
-
-import { useGetResolution } from "../../hooks/useGetResolutions";
+import { useMapState } from "./useMapState";
 
 import * as S from "./Map.styled";
 
 export const Map = () => {
-  const [isLoading, setLoading] = useState(true);
-  const handleFrameLoading = () => setLoading((state) => !state);
-  const { mobile, tablet } = useGetResolution();
-
-  const mapSrc = useMemo(() => {
-    if (mobile) {
-      return "/image/map-mobile.png";
-    }
-
-    if (tablet) {
-      return "/image/map-tablet.png";
-    }
-
-    return "/image/map-desktop.png";
-  }, [mobile, tablet]);
+  const { isLoading, mobile, mapSrc, handleFrameLoading } = useMapState();
 
   return (
     <S.Container>

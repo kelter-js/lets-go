@@ -9,7 +9,7 @@ import {
   ORNAMENT,
   STEP_NAMES,
 } from "./constants";
-import type { FormValues } from "../../modules/Form/Form";
+import type { FormValues } from "../../modules/Form/types";
 import { Calendar } from "./components/Calendar";
 import { Button } from "../common/Button";
 import { CountrySelector } from "./components/CountrySelector";
@@ -193,6 +193,65 @@ export const AddPlan = () => {
     return content;
   };
 
+  const followersTitle = (
+    <Typography className="field-title">ищу попутчиков:</Typography>
+  );
+  const followersEntity = (
+    <Typography className="field-entity">чел.</Typography>
+  );
+  const durationTitle = (
+    <Typography className="field-title">длительность:</Typography>
+  );
+  const durationEntity = (
+    <Typography className="field-entity">дн.</Typography>
+  );
+
+  const followersController = (
+    <Controller
+      control={control}
+      name="followers"
+      render={({ field: { value: fieldValue, ...field } }) => (
+        <S.FieldValueContainer>
+          <button
+            onClick={() => {
+              field.onChange(getValues("followers") - 1);
+            }}
+            className="decr"
+          >
+            —
+          </button>
+          <S.FieldInput type="number" {...field} value={fieldValue} />
+          <button
+            className="inc"
+            onClick={() => {
+              field.onChange(getValues("followers") + 1);
+            }}
+          >
+            +
+          </button>
+        </S.FieldValueContainer>
+      )}
+    />
+  );
+
+  const childrensAllowedCheckbox = (
+    <S.CheckboxContainer>
+      <Controller
+        control={control}
+        name="childrensAllowed"
+        render={({ field: { value: fieldValue, ...field } }) => (
+          <S.CheckboxWrapper selected={fieldValue}>
+            <S.Checkbox {...field} type="checkbox" id="childrensAllowed" />
+          </S.CheckboxWrapper>
+        )}
+      />
+
+      <label htmlFor="childrensAllowed">
+        <Typography className="title">Можно с детьми</Typography>
+      </label>
+    </S.CheckboxContainer>
+  );
+
   return (
     <S.Container ref={containerElem}>
       <S.Content>
@@ -218,69 +277,17 @@ export const AddPlan = () => {
               <>
                 <S.FieldSet>
                   <S.FieldTitle>
-                    <Typography className="field-title">
-                      ищу попутчиков:
-                    </Typography>
+                    {followersTitle}
 
-                    <Typography className="field-entity">чел.</Typography>
+                    {followersEntity}
                   </S.FieldTitle>
 
-                  <Controller
-                    control={control}
-                    name="followers"
-                    render={({ field: { value: fieldValue, ...field } }) => (
-                      <S.FieldValueContainer>
-                        <button
-                          onClick={() => {
-                            field.onChange(getValues("followers") - 1);
-                          }}
-                          className="decr"
-                        >
-                          —
-                        </button>
-                        <S.FieldInput
-                          type="number"
-                          {...field}
-                          value={fieldValue}
-                        />
-                        <button
-                          className="inc"
-                          onClick={() => {
-                            field.onChange(getValues("followers") + 1);
-                          }}
-                        >
-                          +
-                        </button>
-                      </S.FieldValueContainer>
-                    )}
-                  />
+                  {followersController}
                 </S.FieldSet>
 
                 {!mobile && (
                   <div>
-                    <S.CheckboxContainer>
-                      <Controller
-                        control={control}
-                        name="childrensAllowed"
-                        render={({
-                          field: { value: fieldValue, ...field },
-                        }) => (
-                          <S.CheckboxWrapper selected={fieldValue}>
-                            <S.Checkbox
-                              {...field}
-                              type="checkbox"
-                              id="childrensAllowed"
-                            />
-                          </S.CheckboxWrapper>
-                        )}
-                      />
-
-                      <label htmlFor="childrensAllowed">
-                        <Typography className="title">
-                          Можно с детьми
-                        </Typography>
-                      </label>
-                    </S.CheckboxContainer>
+                    {childrensAllowedCheckbox}
                     <S.Divider />
                   </div>
                 )}
@@ -290,62 +297,14 @@ export const AddPlan = () => {
             {desktop && (
               <S.GuestsAmountContainer>
                 <S.FieldSet>
-                  <Typography className="field-title">
-                    ищу попутчиков:
-                  </Typography>
+                  {followersTitle}
 
-                  <Controller
-                    control={control}
-                    name="followers"
-                    render={({ field: { value: fieldValue, ...field } }) => (
-                      <S.FieldValueContainer>
-                        <button
-                          onClick={() => {
-                            field.onChange(getValues("followers") - 1);
-                          }}
-                          className="decr"
-                        >
-                          —
-                        </button>
-                        <S.FieldInput
-                          type="number"
-                          {...field}
-                          value={fieldValue}
-                        />
-                        <button
-                          className="inc"
-                          onClick={() => {
-                            field.onChange(getValues("followers") + 1);
-                          }}
-                        >
-                          +
-                        </button>
-                      </S.FieldValueContainer>
-                    )}
-                  />
+                  {followersController}
 
-                  <Typography className="field-entity">чел.</Typography>
+                  {followersEntity}
                 </S.FieldSet>
 
-                <S.CheckboxContainer>
-                  <Controller
-                    control={control}
-                    name="childrensAllowed"
-                    render={({ field: { value: fieldValue, ...field } }) => (
-                      <S.CheckboxWrapper selected={fieldValue}>
-                        <S.Checkbox
-                          {...field}
-                          type="checkbox"
-                          id="childrensAllowed"
-                        />
-                      </S.CheckboxWrapper>
-                    )}
-                  />
-
-                  <label htmlFor="childrensAllowed">
-                    <Typography className="title">Можно с детьми</Typography>
-                  </label>
-                </S.CheckboxContainer>
+                {childrensAllowedCheckbox}
               </S.GuestsAmountContainer>
             )}
 
@@ -353,10 +312,8 @@ export const AddPlan = () => {
               <>
                 <S.FieldSet>
                   <S.FieldTitle>
-                    <Typography className="field-title">
-                      длительность:
-                    </Typography>
-                    <Typography className="field-entity">дн.</Typography>
+                    {durationTitle}
+                    {durationEntity}
                   </S.FieldTitle>
 
                   <Controller
@@ -390,34 +347,14 @@ export const AddPlan = () => {
                   />
                 </S.FieldSet>
 
-                {mobile && (
-                  <S.CheckboxContainer>
-                    <Controller
-                      control={control}
-                      name="childrensAllowed"
-                      render={({ field: { value: fieldValue, ...field } }) => (
-                        <S.CheckboxWrapper selected={fieldValue}>
-                          <S.Checkbox
-                            {...field}
-                            type="checkbox"
-                            id="childrensAllowed"
-                          />
-                        </S.CheckboxWrapper>
-                      )}
-                    />
-
-                    <label htmlFor="childrensAllowed">
-                      <Typography className="title">Можно с детьми</Typography>
-                    </label>
-                  </S.CheckboxContainer>
-                )}
+                {mobile && childrensAllowedCheckbox}
               </>
             )}
 
             {desktop && (
               <>
                 <S.FieldSet>
-                  <Typography className="field-title">длительность:</Typography>
+                  {durationTitle}
 
                   <Controller
                     control={control}
@@ -455,7 +392,7 @@ export const AddPlan = () => {
                     )}
                   />
 
-                  <Typography className="field-entity">дн.</Typography>
+                  {durationEntity}
                 </S.FieldSet>
               </>
             )}

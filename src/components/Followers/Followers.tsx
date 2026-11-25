@@ -1,4 +1,3 @@
-import { Typography } from "../common/Typography";
 import { FollowerCard } from "../FollowerCard";
 import { Title } from "./components/Title";
 import { DEFAULT_FOLLOWERS_LIST } from "./constants";
@@ -7,11 +6,7 @@ import { useGetResolution } from "../../hooks/useGetResolutions";
 
 import * as S from "./Followers.styled";
 
-const EXPAND_BUTTON = (
-  <S.ButtonExpand>
-    <Typography className="expand-btn-followers">Показать все</Typography>
-  </S.ButtonExpand>
-);
+import { EXPAND_BUTTON } from "./jsxConstants";
 
 export const Followers = () => {
   const { mobile, desktop } = useGetResolution();

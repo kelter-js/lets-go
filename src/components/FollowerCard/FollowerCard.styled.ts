@@ -140,6 +140,14 @@ export const Status = styled("div").withConfig({
       status === "online" ? "var(--status-online)" : "var(--status-offline)"};
   }
 
+  &:hover {
+    opacity: 0.7;
+  }
+
+  &:active {
+    opacity: 0.3;
+  }
+
   @media ${device.tablet} {
     margin-bottom: 23px;
   }

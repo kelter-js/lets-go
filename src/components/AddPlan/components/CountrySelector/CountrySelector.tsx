@@ -10,7 +10,7 @@ import { useHandleClickOutside } from "../../../../hooks/useHandleClickOutside";
 
 import * as S from "./CountrySelector.styled";
 
-const DEFAULT_TITLE = "ВЫБЕРИТЕ СТРАНУ";
+import { DEFAULT_TITLE } from "./constants";
 
 export const CountrySelector: FC<CountrySelectorProps> = ({
   country,

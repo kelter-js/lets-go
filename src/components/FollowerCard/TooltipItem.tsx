@@ -6,9 +6,7 @@ import { Typography } from "../common/Typography";
 
 import * as S from "./FollowerCard.styled";
 
-const GAP = 10;
-const MARGIN = 8;
-const ARROW_HALF = 8;
+import { ARROW_HALF, GAP, MARGIN } from "./constants";
 
 export const TooltipItem: FC<HoveredItemData> = ({ domElement, text }) => {
   const tooltipRef = useRef<HTMLDivElement>(null);

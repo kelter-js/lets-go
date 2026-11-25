@@ -18,6 +18,12 @@ export const PlanCard: FC<PlanCardProps> = ({
 }) => {
   const { tablet } = useGetResolution();
 
+  const changeButton = (
+    <button>
+      <Typography className="change">Изменить</Typography>
+    </button>
+  );
+
   return (
     <S.Container>
       <S.Destination>
@@ -36,18 +42,10 @@ export const PlanCard: FC<PlanCardProps> = ({
           {dateFrom} — {dateTo}
         </Typography>
 
-        {tablet && (
-          <button>
-            <Typography className="change">Изменить</Typography>
-          </button>
-        )}
+        {tablet && changeButton}
       </S.MainInfo>
 
-      {!tablet && (
-        <button>
-          <Typography className="change">Изменить</Typography>
-        </button>
-      )}
+      {!tablet && changeButton}
     </S.Container>
   );
 };

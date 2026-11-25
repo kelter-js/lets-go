@@ -73,6 +73,24 @@ export const CandidateCard: FC<CandidateCardProps> = ({
     </S.ProfileFooterData>
   );
 
+  const tagsList = (
+    <S.TagsList>
+      {tags.map((item) => (
+        <Typography className="tag-title" key={item}>
+          {`#${item}`}
+        </Typography>
+      ))}
+    </S.TagsList>
+  );
+
+  const amountOfLikesText = (
+    <Typography className="amount-of-likes">{amountOfLikes}</Typography>
+  );
+
+  const submitButton = (
+    <button className="candidate-card-submit-btn">Позвать!</button>
+  );
+
   return (
     <S.Container isOnline={isOnline}>
       <S.Header>
@@ -83,43 +101,23 @@ export const CandidateCard: FC<CandidateCardProps> = ({
 
           <S.TitleContainer isOnline={isOnline}>
             <Typography className="title">{name}</Typography>
-            {mobile && (
-              <Typography className="amount-of-likes">
-                {amountOfLikes}
-              </Typography>
-            )}
+            {mobile && amountOfLikesText}
 
-            {!mobile && (
-              <S.TagsList>
-                {tags.map((item) => (
-                  <Typography className="tag-title" key={item}>
-                    {`#${item}`}
-                  </Typography>
-                ))}
-              </S.TagsList>
-            )}
+            {!mobile && tagsList}
 
             {!mobile && (
               <S.SubmitTabletContainer isLiked={isLiked}>
-                <button className="candidate-card-submit-btn">Позвать!</button>
+                {submitButton}
 
-                <Typography className="amount-of-likes">
-                  {amountOfLikes}
-                </Typography>
+                <span className="heart-icon" />
+
+                {amountOfLikesText}
               </S.SubmitTabletContainer>
             )}
           </S.TitleContainer>
         </S.AvatarContainer>
 
-        {mobile && (
-          <S.TagsList>
-            {tags.map((item) => (
-              <Typography className="tag-title" key={item}>
-                {`#${item}`}
-              </Typography>
-            ))}
-          </S.TagsList>
-        )}
+        {mobile && tagsList}
       </S.Header>
 
       {!desktop && (
@@ -147,7 +145,7 @@ export const CandidateCard: FC<CandidateCardProps> = ({
         </S.ProfileDataContainer>
       )}
 
-      {mobile && <button className="candidate-card-submit-btn">Позвать!</button>}
+      {mobile && submitButton}
     </S.Container>
   );
 };

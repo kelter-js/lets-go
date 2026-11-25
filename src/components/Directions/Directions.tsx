@@ -1,30 +1,15 @@
-import { useMemo } from "react";
-
 import { Typography } from "../common/Typography";
 import { DirectionCard } from "./components/DirectionCard";
-import { DIRECTIONS_LIST, DIRECTIONS_LIST_TABLET } from "./constants";
 import { AdaptiveWrapper } from "../common/AdaptiveWrapper";
 
-import { useGetResolution } from "../../hooks/useGetResolutions";
+import { useDirectionsList } from "./useDirectionsList";
 
 import * as S from "./Directions.styled";
 
-const EXPAND_BUTTON = (
-  <S.ButtonExpand>
-    <Typography className="expand-btn-directions">Показать все</Typography>
-  </S.ButtonExpand>
-);
+import { EXPAND_BUTTON } from "./jsxConstants";
 
 export const Directions = () => {
-  const { tablet, desktop } = useGetResolution();
-
-  const directionsList = useMemo(() => {
-    if (tablet || desktop) {
-      return DIRECTIONS_LIST_TABLET;
-    }
-
-    return DIRECTIONS_LIST;
-  }, [tablet, desktop]);
+  const { tablet, desktop, directionsList } = useDirectionsList();
 
   return (
     <S.Container>

@@ -1,12 +1,6 @@
-import { type FC, type MouseEventHandler } from "react";
+import { type FC } from "react";
 
-export interface IconProps {
-  iconPath?: string;
-  iconName?: string;
-  className?: string;
-  onMouseLeave?: VoidFunction;
-  onMouseEnter?: MouseEventHandler;
-}
+import type { IconProps } from "./types";
 
 export const Icon: FC<IconProps> = ({
   iconPath,

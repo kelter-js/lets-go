@@ -1,4 +1,4 @@
-import type { Country } from "../../modules/Form/Form";
+import type { Country } from "../../modules/Form/types";
 import type { TransportTypes } from "../FollowerCard/types";
 
 export interface FollowerData {

@@ -2,15 +2,11 @@ import {
   createContext,
   type PropsWithChildren,
   useContext,
-  useState,
-  useMemo,
   type ReactNode,
 } from "react";
 
-interface AppContextData {
-  isMenuOpen: boolean;
-  toggleMenu: VoidFunction;
-}
+import type { AppContextData } from "./types";
+import { useMenuState } from "./useMenuState";
 
 // eslint-disable-next-line react-refresh/only-export-components
 export const AppContext = createContext<AppContextData>({} as AppContextData);
@@ -21,11 +17,7 @@ export const useApp = () => useContext(AppContext);
 export const AppContextProvider = ({
   children,
 }: PropsWithChildren): ReactNode => {
-  const [isMenuOpen, setMenuOpen] = useState(false);
-
-  const toggleMenu = () => setMenuOpen((state) => !state);
-
-  const value = useMemo(() => ({ isMenuOpen, toggleMenu }), [isMenuOpen]);
+  const value = useMenuState();
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
 };

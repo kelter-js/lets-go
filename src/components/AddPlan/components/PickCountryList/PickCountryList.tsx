@@ -1,4 +1,4 @@
-import { useState, type FC, useMemo } from "react";
+import { type FC } from "react";
 
 import {
   COUNTRIES_BY_LETTER,
@@ -10,7 +10,7 @@ import {
 import type { PickCountryListProps } from "./types";
 import { Typography } from "../../../common/Typography";
 
-import { useGetResolution } from "../../../../hooks/useGetResolutions";
+import { usePickCountryList } from "./usePickCountryList";
 
 import * as S from "./PickCountryList.styled";
 
@@ -18,18 +18,15 @@ export const PickCountryList: FC<PickCountryListProps> = ({
   onApplyCountry,
   withList,
 }) => {
-  const [selectedRegion, setSelectedRegion] = useState(REGIONS.Europe);
-  const [selectedCountry, setSelectedCountry] = useState(CYRILLIC_ALPHABET[0]);
-  // const selectedCountriesList = COUNTRIES_BY_LETTER[selectedCountry];
-  const regionsList = Object.keys(REGIONS);
-
-  const selectedCountriesList = useMemo(() => {
-    return COUNTRIES_BY_LETTER[selectedCountry].filter((country) =>
-      COUNTRIES_BY_REGION[selectedRegion].includes(country.variant),
-    );
-  }, [selectedCountry, selectedRegion]);
-
-  const { desktop } = useGetResolution();
+  const {
+    desktop,
+    regionsList,
+    selectedRegion,
+    selectedCountry,
+    setSelectedRegion,
+    setSelectedCountry,
+    selectedCountriesList,
+  } = usePickCountryList();
 
   return (
     <S.Container className="picker-container">

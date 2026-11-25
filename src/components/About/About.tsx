@@ -1,81 +1,15 @@
-import { useMemo } from "react";
-
 import { Typography } from "../common/Typography";
 import { Icon } from "../Icon";
 import { Button } from "../common/Button";
 import { Step } from "./components/step";
 import { AdaptiveWrapper } from "../common/AdaptiveWrapper";
 
-import { useGetResolution } from "../../hooks/useGetResolutions";
+import { useAboutSteps } from "./useAboutSteps";
 
 import * as S from "./About.styled";
 
-const STEPS = [
-  {
-    color: "var(--special-orange)",
-    text: "Выберите направление",
-  },
-  {
-    color: "var(--darker-yellow)",
-    text: "Изучите идеи путешественников",
-  },
-  {
-    color: "var(--special-yellow-dark)",
-    text: "Находите тех, кто похож на вас",
-  },
-  {
-    color: "var(--basic-yellow)",
-    text: "Путешествуйте вместе!",
-  },
-];
-
-const STEPS_TABLET = [
-  {
-    color: "var(--special-orange)",
-    text: (
-      <>
-        Выберите
-        <br />
-        направление
-      </>
-    ),
-  },
-  {
-    color: "var(--darker-yellow)",
-    text: "Изучите идеи путешественников",
-  },
-  {
-    color: "var(--special-yellow-dark)",
-    text: (
-      <>
-        Находите тех,
-        <br />
-        кто похож на вас
-      </>
-    ),
-  },
-  {
-    color: "var(--basic-yellow)",
-    text: (
-      <>
-        Путешествуйте
-        <br />
-        вместе!
-      </>
-    ),
-  },
-];
-
 export const About = () => {
-  const { tablet, desktop } = useGetResolution();
-
-  const steps = useMemo(() => {
-    if (tablet) {
-      return STEPS_TABLET;
-    }
-
-    return STEPS;
-  }, [tablet]);
+  const { tablet, desktop, steps } = useAboutSteps();
 
   return (
     <S.Container>

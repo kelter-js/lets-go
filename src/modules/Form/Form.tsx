@@ -1,66 +1,32 @@
 import { FormProvider, useForm } from "react-hook-form";
-import { v4 } from "uuid";
 
 import { AddPlan } from "../../components/AddPlan";
 import { Footer } from "../../components/Footer";
 import { Header } from "../../components/Header";
 import { ProfileEdit } from "../../components/ProfileEdit";
-import { TAGS } from "../../components/ProfileEdit/constants";
 import { ProfilePlans } from "../../components/ProfilePlans";
-import { COUNTRIES } from "../../components/AddPlan/constants";
 
-import { useApp } from "../../Context/AppContext";
-import { usePreventScroll } from "../../hooks/usePreventScroll";
-import { useGetResolution } from "../../hooks/useGetResolutions";
+import { usePageShell } from "../../hooks/usePageShell";
 
 import * as S from "../Main/Main.styled";
 
-const DEFAULT_VALUES = {
-  tags: TAGS.join(" "),
-  followers: 2,
-  duration: 3,
-  childrensAllowed: true,
-  countriesToVisitList: [
-    { countryName: COUNTRIES.BOSNIA, id: v4(), text: "" },
-    { countryName: COUNTRIES.CZECH, id: v4(), text: "" },
-  ],
-};
-
-export interface Country {
-  countryName: COUNTRIES | null;
-  text: string;
-  id: string;
-}
-
-export interface FormValues {
-  tags: string;
-  followers: number;
-  duration: number;
-  childrensAllowed: boolean;
-  countriesToVisitList: Country[];
-}
+import { DEFAULT_VALUES } from "./constants";
+import type { FormValues } from "./types";
 
 export const Form = () => {
   const methods = useForm<FormValues>({ defaultValues: DEFAULT_VALUES });
-  const { isMenuOpen } = useApp();
-  usePreventScroll(isMenuOpen);
-
-  const { desktop } = useGetResolution();
-
-  const formBackgroundColor = desktop
-    ? "var(--sub-brand-color)"
-    : "var(--brand-color)";
+  const { isMenuOpen, backgroundColor } = usePageShell();
 
   return (
     <FormProvider {...methods}>
       <S.MainContainer
         isMenuOpen={isMenuOpen}
-        backgroundColor={formBackgroundColor}
+        backgroundColor={backgroundColor}
       >
         <h1 className="visually-hidden">
           Проект "Погнали!" для поиска попутчиков
         </h1>
-        <Header backgroundColor={formBackgroundColor} />
+        <Header backgroundColor={backgroundColor} />
         <ProfileEdit />
         <ProfilePlans />
         <AddPlan />

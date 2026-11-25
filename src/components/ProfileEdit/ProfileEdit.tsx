@@ -1,11 +1,8 @@
 import { useEffect, useMemo, useRef } from "react";
-import {
-  Controller,
-  useFormContext,
-  type ControllerRenderProps,
-} from "react-hook-form";
+import { Controller, useFormContext } from "react-hook-form";
 
-import type { FormValues } from "../../modules/Form/Form";
+import type { FormValues } from "../../modules/Form/types";
+import type { EditableTagsProps } from "./types";
 import { Badge } from "../common/Badge";
 import { Typography } from "../common/Typography";
 import { Icon } from "../Icon";
@@ -14,11 +11,6 @@ import { TRANSPORT_TYPES } from "./constants";
 import { useGetResolution } from "../../hooks/useGetResolutions";
 
 import * as S from "./ProfileEdit.styled";
-
-type EditableTagsProps = Pick<
-  ControllerRenderProps<FormValues, "tags">,
-  "value" | "onChange" | "onBlur" | "ref"
->;
 
 const EditableTags = ({
   value,

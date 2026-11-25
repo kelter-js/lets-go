@@ -13,6 +13,10 @@ export const Container = styled("div").withConfig({
   background-color: var(--white);
   border-radius: 20px;
 
+  &:hover {
+    transform: scale(1.05);
+  }
+
   & .candidate-card-submit-btn {
     border-radius: 25px;
     max-width: 230px;
@@ -27,6 +31,15 @@ export const Container = styled("div").withConfig({
     text-transform: uppercase;
     text-align: center;
     color: var(--basic-blue);
+  }
+
+  & .candidate-card-submit-btn:hover {
+    background-color: var(--special-yellow-dark);
+  }
+
+  & .candidate-card-submit-btn:active {
+    background-color: var(--special-yellow-dark);
+    color: var(--basic-blue-active);
   }
 
   &::before {
@@ -191,7 +204,7 @@ export const TitleContainer = styled("div").withConfig({
   }
 
   & .title:hover {
-    opacity: 0.7;
+    opacity: 0.6;
   }
 
   & .title:active {
@@ -286,10 +299,13 @@ export const SubmitTabletContainer = styled("div").withConfig({
 })<{ isLiked: boolean }>`
   position: relative;
   display: flex;
-  gap: 57px;
   align-items: center;
 
-  &::before {
+  & .amount-of-likes {
+    margin-left: 57px;
+  }
+
+  & .heart-icon::before {
     content: "";
     position: absolute;
     display: block;
@@ -297,10 +313,19 @@ export const SubmitTabletContainer = styled("div").withConfig({
     width: 50px;
     top: 0px;
     left: 150px;
+    cursor: pointer;
     background-image: ${({ isLiked }) =>
       isLiked
         ? `url("data:image/svg+xml,%3Csvg width='51' height='50' viewBox='0 0 51 50' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cellipse cx='25.0364' cy='25' rx='25.0364' ry='25' fill='%23F9EAEA'/%3E%3Cg clip-path='url(%23clip0_1369_3101)'%3E%3Cpath d='M20.0291 16.25C22.7957 16.25 25.0364 18.4438 25.0364 21.15C25.0364 18.4438 27.2772 16.25 30.0437 16.25C32.8102 16.25 35.051 18.4438 35.051 21.15C35.051 25.2288 31.0026 26.6675 25.5271 33.16C25.4668 33.2313 25.3917 33.2886 25.3069 33.3279C25.2222 33.3672 25.1299 33.3876 25.0364 33.3876C24.943 33.3876 24.8506 33.3672 24.7659 33.3279C24.6811 33.2886 24.606 33.2313 24.5457 33.16C19.0702 26.6675 15.0219 25.2288 15.0219 21.15C15.0219 18.4438 17.2626 16.25 20.0291 16.25Z' fill='%23F02323'/%3E%3C/g%3E%3Cdefs%3E%3CclipPath id='clip0_1369_3101'%3E%3Crect width='20.0291' height='20' fill='white' transform='translate(15.0219 15)'/%3E%3C/clipPath%3E%3C/defs%3E%3C/svg%3E%0A")`
         : `url("data:image/svg+xml,%3Csvg width='51' height='50' viewBox='0 0 51 50' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cellipse cx='25.0364' cy='25' rx='25.0364' ry='25' fill='%23E2E5F2'/%3E%3Cg clip-path='url(%23clip0_1369_3183)'%3E%3Cg opacity='0.5'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M25.0364 23.1244L26.1555 20.7756C26.4334 20.194 26.9154 19.3576 27.5976 18.6815C28.2686 18.0159 29.0723 17.5629 30.0437 17.5629C32.1417 17.5629 33.7991 19.3038 33.7991 21.3966C33.7991 22.9865 33.1056 24.109 31.4607 25.8211C31.0389 26.2596 30.5582 26.7335 30.0262 27.2561C28.6391 28.6215 26.9141 30.3204 25.0364 32.5917C23.1587 30.3204 21.4337 28.6215 20.0467 27.2561C19.5146 26.7335 19.0327 26.2583 18.6121 25.8211C16.9672 24.109 16.2737 22.9865 16.2737 21.3966C16.2737 19.3038 17.9311 17.5629 20.0291 17.5629C21.0005 17.5629 21.8042 18.0159 22.4752 18.6815C23.1574 19.3576 23.6394 20.194 23.9173 20.7756L25.0364 23.1244ZM25.5271 34.0109C25.4668 34.0858 25.3917 34.146 25.3069 34.1873C25.2222 34.2286 25.1299 34.25 25.0364 34.25C24.943 34.25 24.8506 34.2286 24.7659 34.1873C24.6811 34.146 24.606 34.0858 24.5457 34.0109C22.5415 31.5138 20.7276 29.7283 19.2342 28.2591C16.6492 25.7134 15.0219 24.113 15.0219 21.3966C15.0219 18.5541 17.2626 16.25 20.0291 16.25C22.032 16.25 23.4328 17.6285 24.2903 18.8863C24.6158 19.3655 24.8637 19.8263 25.0364 20.1887C25.253 19.7352 25.5024 19.2998 25.7825 18.8863C26.64 17.6272 28.0408 16.25 30.0437 16.25C32.8102 16.25 35.051 18.5541 35.051 21.3966C35.051 24.113 33.4236 25.7134 30.8386 28.2591C29.3452 29.7296 27.5313 31.5151 25.5271 34.0096V34.0109Z' fill='%23192144'/%3E%3C/g%3E%3C/g%3E%3Cdefs%3E%3CclipPath id='clip0_1369_3183'%3E%3Crect width='20.0291' height='20' fill='white' transform='translate(15.0219 15)'/%3E%3C/clipPath%3E%3C/defs%3E%3C/svg%3E%0A")`};
+  }
+
+  & .heart-icon:hover::before {
+    opacity: 0.5;
+  }
+
+  & .heart-icon:active::before {
+    opacity: 0.2;
   }
 `;
 

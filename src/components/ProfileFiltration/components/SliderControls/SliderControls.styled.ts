@@ -28,6 +28,21 @@ const CoordButton = styled("button").withConfig({
   border-radius: 50%;
   background: var(--basic-blue-light);
   z-index: 999;
+
+  &:hover {
+    width: 19px;
+    height: 19px;
+    top: -8.5px;
+    left: ${(props) => props.coord - 4.5}px;
+  }
+
+  &:active {
+    width: 10px;
+    height: 10px;
+    top: -4px;
+    left: ${(props) => props.coord}px;
+    box-shadow: 0 3px 7px 0 rgba(0, 0, 0, 0.24);
+  }
 `;
 
 export const StartCoord = CoordButton;

@@ -105,9 +105,10 @@ export const CheckboxLabel = styled("label").withConfig({
   font-family: var(--font-family);
   font-weight: 400;
   font-size: 15px;
+  cursor: pointer;
 
   line-height: 20px;
-  color: #000;
+  color: var(--black);
 
   &::before {
     content: "";
@@ -165,6 +166,15 @@ export const RadioContainer = styled("div")`
   display: flex;
   align-items: center;
   min-height: 19px;
+  cursor: pointer;
+
+  &:hover {
+    opacity: 0.6;
+  }
+
+  &:active {
+    opacity: 0.3;
+  }
 
   &:last-of-type {
     margin-bottom: 0px;

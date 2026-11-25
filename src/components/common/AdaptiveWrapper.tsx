@@ -2,27 +2,15 @@ import { type FC } from "react";
 
 import type { AdaptiveWrapperProps } from "./types";
 
-import { useGetResolution } from "../../hooks/useGetResolutions";
+import { useAdaptiveVisibility } from "./useAdaptiveVisibility";
 
 export const AdaptiveWrapper: FC<AdaptiveWrapperProps> = ({
   children,
-  isTablet,
-  isDesktop,
-  isMobile,
+  ...visibility
 }) => {
-  const { desktop, tablet, mobile } = useGetResolution();
-
-  if (desktop && isDesktop) {
-    return <>{children}</>;
+  if (!useAdaptiveVisibility(visibility)) {
+    return null;
   }
 
-  if (tablet && isTablet && !mobile) {
-    return <>{children}</>;
-  }
-
-  if (mobile && isMobile) {
-    return <>{children}</>;
-  }
-
-  return null;
+  return <>{children}</>;
 };

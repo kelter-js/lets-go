@@ -2,7 +2,6 @@ import type { FC } from "react";
 import { useLocation } from "react-router-dom";
 
 import { AdaptiveWrapper } from "../common/AdaptiveWrapper";
-import { Button } from "../common/Button";
 import { HeaderLogo } from "../HeaderLogo";
 import { Menu } from "../Menu";
 import { Icon } from "../Icon";
@@ -13,11 +12,7 @@ import { useScrollRenderHeader } from "./hooks/useScrollRenderHeader";
 
 import * as S from "./Header.styled";
 
-const TEMPLATE_CONTAINER = <div className="template-container" />;
-
-const AUTHORIZATION_BUTTON = (
-  <Button className="authorization-btn">авторизация</Button>
-);
+import { AUTHORIZATION_BUTTON, TEMPLATE_CONTAINER } from "./constants";
 
 export const Header: FC<{ backgroundColor?: string }> = ({
   backgroundColor,

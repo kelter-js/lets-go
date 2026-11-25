@@ -29,7 +29,6 @@ export const FollowerCard: FC<FollowerCardProps> = ({
       <Badge className="user-badge" level={level} />
 
       {hoveredElement && <TooltipItem {...hoveredElement} />}
-      {/* <TooltipItem {...(hoveredElement || ({} as any))} /> */}
 
       <img alt="follower-avatar" src={avatar} />
 
