@@ -42,6 +42,11 @@ export const Container = styled("div").withConfig({
     color: var(--basic-blue-active);
   }
 
+  & .candidate-card-submit-btn:disabled {
+    cursor: default;
+    opacity: 0.7;
+  }
+
   &::before {
     content: "";
     position: absolute;
@@ -303,6 +308,18 @@ export const SubmitTabletContainer = styled("div").withConfig({
 
   & .amount-of-likes {
     margin-left: 57px;
+  }
+
+  & .heart-icon {
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  & .heart-icon:focus-visible::before {
+    outline: 2px solid var(--basic-blue);
+    outline-offset: 2px;
   }
 
   & .heart-icon::before {

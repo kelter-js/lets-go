@@ -1,4 +1,4 @@
-import type { FC } from "react";
+import { type FC, useState } from "react";
 
 import type { CandidateCardProps } from "./types";
 import { Typography } from "../../../common/Typography";
@@ -26,6 +26,19 @@ export const CandidateCard: FC<CandidateCardProps> = ({
   amountOfLikes,
 }) => {
   const { mobile, desktop } = useGetResolution();
+  const [liked, setLiked] = useState(isLiked);
+  const [likes, setLikes] = useState<number | string>(amountOfLikes);
+  const [isInvited, setIsInvited] = useState(false);
+
+  const toggleLike = () => {
+    const nextLiked = !liked;
+
+    setLiked(nextLiked);
+
+    if (typeof amountOfLikes === "number") {
+      setLikes(amountOfLikes + (nextLiked ? 1 : 0));
+    }
+  };
 
   const countriesList = (
     <S.CountriesList>
@@ -84,17 +97,24 @@ export const CandidateCard: FC<CandidateCardProps> = ({
   );
 
   const amountOfLikesText = (
-    <Typography className="amount-of-likes">{amountOfLikes}</Typography>
+    <Typography className="amount-of-likes">{likes}</Typography>
   );
 
   const submitButton = (
-    <button className="candidate-card-submit-btn">Позвать!</button>
+    <button
+      type="button"
+      className="candidate-card-submit-btn"
+      disabled={isInvited}
+      onClick={() => setIsInvited(true)}
+    >
+      {isInvited ? "Приглашение отправлено" : "Позвать!"}
+    </button>
   );
 
   return (
     <S.Container isOnline={isOnline}>
       <S.Header>
-        <S.AvatarContainer isLiked={isLiked}>
+        <S.AvatarContainer isLiked={liked}>
           <div className="avatar-container">
             <img className="avatar" src={imgPath} />
           </div>
@@ -106,10 +126,16 @@ export const CandidateCard: FC<CandidateCardProps> = ({
             {!mobile && tagsList}
 
             {!mobile && (
-              <S.SubmitTabletContainer isLiked={isLiked}>
+              <S.SubmitTabletContainer isLiked={liked}>
                 {submitButton}
 
-                <span className="heart-icon" />
+                <button
+                  type="button"
+                  className="heart-icon"
+                  aria-label={liked ? "Убрать лайк" : "Поставить лайк"}
+                  aria-pressed={liked}
+                  onClick={toggleLike}
+                />
 
                 {amountOfLikesText}
               </S.SubmitTabletContainer>
