@@ -20,18 +20,15 @@ export const MainContainer = styled("main").withConfig({
     background-color: var(--basic-blue);
   }
 
-  @media ${device.tablet} and ${device.maxTablet} {
-    position: ${({ isMenuOpen }) => (isMenuOpen ? "static" : "relative")};
-    padding-top: 40px;
+  @media ${device.tablet} {
     background-color: ${({ backgroundColor }) =>
       backgroundColor ?? "var(--main-color)"};
     z-index: 0;
   }
 
-  @media ${device.desktop} {
-    background-color: ${({ backgroundColor }) =>
-      backgroundColor ?? "var(--main-color)"};
-    z-index: 0;
+  @media ${device.tablet} and ${device.maxTablet} {
+    position: ${({ isMenuOpen }) => (isMenuOpen ? "static" : "relative")};
+    padding-top: 40px;
   }
 `;
 
@@ -86,23 +83,26 @@ export const Container = styled("section")`
     opacity: 0.7;
   }
 
-  @media ${device.tablet} and ${device.maxTablet} {
-    padding: 100px 75px 140px;
-
+  @media ${device.tablet} {
     & .error-code {
       font-size: 160px;
-
       line-height: 160px;
     }
 
     & .fallback-title {
       font-size: 45px;
-
       line-height: 45px;
     }
 
     & .fallback-text {
       margin-top: 40px;
+    }
+  }
+
+  @media ${device.tablet} and ${device.maxTablet} {
+    padding: 100px 75px 140px;
+
+    & .fallback-text {
       max-width: 430px;
       font-size: 28px;
 
@@ -113,21 +113,11 @@ export const Container = styled("section")`
   @media ${device.desktop} {
     padding: 100px 60px 140px;
 
-    & .error-code {
-      font-size: 160px;
-
-      line-height: 160px;
-    }
-
     & .fallback-title {
       margin-top: 18px;
-      font-size: 45px;
-
-      line-height: 45px;
     }
 
     & .fallback-text {
-      margin-top: 40px;
       max-width: 425px;
       font-size: 21px;
 
@@ -169,22 +159,7 @@ export const HomeButton = styled("button")`
     border-left: 10px solid var(--basic-blue-light);
   }
 
-  @media ${device.tablet} and ${device.maxTablet} {
-    height: 80px;
-    width: 324px;
-    margin-top: 60px;
-    padding-left: 33px;
-    border-radius: 20px;
-    font-size: 24px;
-
-    line-height: 24px;
-
-    &::before {
-      right: 35px;
-    }
-  }
-
-  @media ${device.desktop} {
+  @media ${device.tablet} {
     height: 80px;
     width: 324px;
     margin-top: 60px;

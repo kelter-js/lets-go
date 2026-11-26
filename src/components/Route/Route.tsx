@@ -10,7 +10,6 @@ export const Route = () => {
 
   return (
     <S.Container>
-      {/* FIXME: выдели в отдельный common компонент и переиспользуй минимум на текущий момент в 3-х местах */}
       <S.ContactItem>
         <S.IconContainer>
           <Icon iconName="/icons/marker.svg" />

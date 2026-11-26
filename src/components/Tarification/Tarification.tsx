@@ -36,7 +36,7 @@ export const Tarification = () => {
 
       <button className="show-tariffs-btn">
         {!mobile && (
-          <Icon iconName="/icons/busines_rates.svg" className="busines-rates" />
+          <Icon iconName="/icons/busines_rates.svg" className="business-rates-icon" />
         )}
 
         <Typography className="show-tariffs" onClick={toggleModal}>

@@ -140,10 +140,6 @@ export const MainInfo = styled("div")`
     padding-left: 40px;
     padding-bottom: 15px;
     padding-right: 40px;
-
-    & .info {
-      letter-spacing: 0.06em;
-    }
   }
 
   @media ${device.desktop} {
