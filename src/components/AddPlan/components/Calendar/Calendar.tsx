@@ -20,13 +20,16 @@ export const Calendar = () => {
   return (
     <S.Container>
       <S.DateContainer>
-        <button className="backward" onClick={handleDecrementMonth}></button>
+        <button
+          className="previous-month-button"
+          onClick={handleDecrementMonth}
+        ></button>
 
         <Typography className="date">
           {PREFAB_MONTHS[currentMonth]} {currentDay}
         </Typography>
 
-        <button className="forward" onClick={handleIncrementMonth}></button>
+        <button className="next-month-button" onClick={handleIncrementMonth}></button>
       </S.DateContainer>
 
       <S.WeekDatesContainer>

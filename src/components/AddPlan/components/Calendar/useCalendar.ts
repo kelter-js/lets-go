@@ -10,23 +10,32 @@ export const useCalendar = () => {
   const [currentDate, setNewDate] = useState(new Date());
   const { mobile, desktop } = useGetResolution();
 
-  const handleIncrementMonth = () =>
+  const changeMonth = (delta: number) =>
     setNewDate((state) => {
-      const newDate = new Date();
-      newDate.setMonth(state.getMonth() + 1);
-      return newDate;
+      const firstDayOfNewMonth = new Date(
+        state.getFullYear(),
+        state.getMonth() + delta,
+        1,
+      );
+      const daysInNewMonth = getDaysInMonth(
+        firstDayOfNewMonth.getFullYear(),
+        firstDayOfNewMonth.getMonth(),
+      );
+      const day = Math.min(state.getDate(), daysInNewMonth);
+
+      return new Date(
+        firstDayOfNewMonth.getFullYear(),
+        firstDayOfNewMonth.getMonth(),
+        day,
+      );
     });
 
-  const handleDecrementMonth = () =>
-    setNewDate((state) => {
-      const newDate = new Date();
-      newDate.setMonth(state.getMonth() - 1);
-      return newDate;
-    });
+  const handleIncrementMonth = () => changeMonth(1);
+  const handleDecrementMonth = () => changeMonth(-1);
 
   const durationWatcher = watch("duration");
 
-  const { calendarGrid, currentMonth, currentDay } = useMemo(() => {
+  const { calendarGrid, currentMonth, currentDay, daysInMonth } = useMemo(() => {
     const currentYear = currentDate.getFullYear();
     const currentMonth = currentDate.getMonth();
     const currentDay = currentDate.getDate();
@@ -49,10 +58,14 @@ export const useCalendar = () => {
       ...Array(endOffset).fill(null),
     ];
 
-    return { calendarGrid, currentMonth, currentDay };
+    return { calendarGrid, currentMonth, currentDay, daysInMonth };
   }, [currentDate]);
 
-  const finalDate = currentDay + (durationWatcher || 0);
+  const duration = Number(durationWatcher);
+  const finalDate = Math.min(
+    currentDay + (Number.isFinite(duration) ? duration : 0),
+    daysInMonth,
+  );
 
   return {
     mobile,
