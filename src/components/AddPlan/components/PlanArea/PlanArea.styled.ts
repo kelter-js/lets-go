@@ -68,7 +68,6 @@ export const Container = styled("div").withConfig({
     &::before {
       top: 31px;
       right: 6px;
-      width: 2px;
       height: 248px;
     }
   }
@@ -85,7 +84,6 @@ export const Container = styled("div").withConfig({
     &::before {
       top: 30px;
       right: 223px;
-      width: 2px;
       height: ${({ isFirst }) => (isFirst ? "261px" : "258px")};
     }
   }

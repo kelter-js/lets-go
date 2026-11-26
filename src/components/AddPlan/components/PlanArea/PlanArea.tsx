@@ -10,6 +10,7 @@ import * as S from "./PlanArea.styled";
 
 export const PlanArea: FC<PlanAreaProps> = ({
   index,
+  fieldIndex,
   countryName,
   isLastOne,
 }) => {
@@ -32,7 +33,7 @@ export const PlanArea: FC<PlanAreaProps> = ({
       <TextArea
         className="textarea"
         placeholder="План действий"
-        name={`countriesToVisitList.${index}.text`}
+        name={`countriesToVisitList.${fieldIndex}.text`}
       ></TextArea>
     </S.Container>
   );
