@@ -57,7 +57,7 @@ export const FilterSidebar = () => {
             return (
               <Checkbox
                 title={hobbySource[typedItem]}
-                name=""
+                name="hobbies"
                 key={`${item}-${index}`}
                 isChecked={hobbiesWatcher?.includes(item as Hobby)}
                 onChange={(e) => handleHobbyChange(item, e)}
@@ -79,7 +79,7 @@ export const FilterSidebar = () => {
             return (
               <Checkbox
                 title={musicSource[typedItem]}
-                name=""
+                name="music"
                 key={`${item}-${index}`}
                 isChecked={musicWatcher?.includes(item as Music)}
                 onChange={(e) => handleMusicChange(item, e)}
@@ -97,7 +97,7 @@ export const FilterSidebar = () => {
             return (
               <Checkbox
                 title={foodSource[typedItem]}
-                name=""
+                name="food"
                 key={`${item}-${index}`}
                 isChecked={foodWatcher?.includes(item as Food)}
                 onChange={(e) => handleFoodChange(item, e)}

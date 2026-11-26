@@ -81,8 +81,6 @@ export const useFilterForm = () => {
   };
 
   const handleTransportToggle = (type: string) => {
-    console.log("type", type);
-
     if (transportWatcher.includes(type as Transport)) {
       setValue(
         "transport",
