@@ -1,69 +1,159 @@
-# React + TypeScript + Vite
+# Погнали! — поиск попутчиков
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+<div align="center">
 
-Currently, two official plugins are available:
+**Адаптивное SPA для путешествий: профиль, план поездки и каталог попутчиков в одном интерфейсе.**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+[![React](https://img.shields.io/badge/React-19-61dafb?logo=react&logoColor=white)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178c6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Vite](https://img.shields.io/badge/Vite-7-646cff?logo=vite&logoColor=white)](https://vite.dev/)
+[![Vitest](https://img.shields.io/badge/Vitest-5-6e9f18?logo=vitest&logoColor=white)](https://vitest.dev/)
 
-## Expanding the ESLint configuration
+</div>
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+---
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## О проекте
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
+«Погнали!» — клиентское приложение, где пользователь заполняет профиль, собирает план путешествия и находит попутчиков. Интерфейс построен на трёх экранах и полностью адаптируется под телефон, планшет и десктоп.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Проект демонстрирует аккуратную архитектуру, переиспользуемую компонентную базу, строгую типизацию и тесты на реальное поведение интерфейса.
+
+| Маршрут | Экран | Что делает |
+| --- | --- | --- |
+| `/` | **Главная** | Рассказывает о сервисе, показывает направления, попутчиков, тарифы, интересы, маршрут и карту |
+| `/form` | **Профиль и план** | Редактирование профиля, списки планов и трёхшаговая форма нового плана |
+| `/catalog` | **Каталог попутчиков** | Фильтры, выбор стран и регионов, карточки анкет и пагинация |
+| `*` | **404** | Дружелюбный экран с возвратом на главную |
+
+## Возможности
+
+- **Профиль и план.** Аватар, теги, описание, уровень прогресса и список созданных планов. Новая поездка собирается в три шага: даты, страны и регионы, описание плана.
+- **Умные формы.** Календарь, выбор регионов, числовые поля и `PlanArea` работают с `react-hook-form`. После валидации пользователь видит подтверждение **«План отправлен»**.
+- **Каталог с фильтрами.** Хобби, музыка, еда, транспорт и диапазон уровня. Слайдер поддерживает мышь, касания и клавиатуру, а его значения доступны через ARIA.
+- **Живые карточки.** Лайк переключает состояние и счётчик, кнопка **«Позвать!»** сразу показывает подтверждение приглашения.
+- **Адаптивные сценарии.** У каждого разрешения свой макет: мобильное меню, планшетный портал в `div#root` и десктопная навигация.
+- **Доступные элементы управления.** Подписанные кнопки, `aria-pressed`, `role="slider"`, `aria-valuenow` и видимый фокус у интерактивных элементов.
+
+## Стек
+
+- **React 19** и **TypeScript 5.8** — интерфейс и строгая типизация
+- **Vite 7** — быстрый dev-сервер и production-сборка
+- **React Router 7** — клиентская маршрутизация
+- **React Hook Form 7** — формы профиля, плана и фильтров
+- **styled-components 6** — стили рядом с компонентами, минимальный глобальный CSS
+- **uuid** — стабильные ключи для динамических элементов
+- **Vitest 5 + Testing Library** — компонентные, hook- и интеграционные тесты
+- **ESLint 9** — единые правила для TypeScript и React
+
+## Быстрый старт
+
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Dev-сервер поднимается по адресу, который Vite напечатает в терминале (обычно `http://localhost:5173`).
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Проект проверен на Node.js v22.17.1.
 
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Команды
+
+| Команда | Что делает |
+| --- | --- |
+| `npm run dev` | Запускает Vite с HMR |
+| `npm run build` | Проверяет типы через `tsc -b` и собирает production-бандл в `dist/` |
+| `npm run preview` | Отдаёт уже собранный `dist/` локально |
+| `npm run lint` | Проверяет код правилами ESLint |
+| `npm run lint:fix` | Исправляет то, что ESLint умеет исправлять автоматически |
+| `npm test` | Запускает весь набор тестов один раз |
+| `npm run test:watch` | Запускает Vitest в watch-режиме |
+| `npm run test:coverage` | Запускает тесты и строит отчёт покрытия |
+
+## Архитектура
+
+```text
+src/
+├── modules/              # экранные компоненты для маршрутов
+│   ├── Main/
+│   ├── Form/
+│   ├── Catalog/
+│   └── Fallback/
+├── components/           # функциональные блоки интерфейса
+│   ├── common/           # переиспользуемая компонентная база
+│   ├── AddPlan/          # трёхшаговая форма плана
+│   ├── ProfileFiltration/ # фильтры, карточки и пагинация каталога
+│   ├── ProfileEdit/      # редактирование профиля
+│   ├── ProfilePlans/     # список созданных планов
+│   ├── About/
+│   ├── Directions/
+│   ├── Followers/
+│   ├── Tarification/
+│   ├── Interest/
+│   ├── Route/
+│   ├── Map/
+│   ├── Header/ и Menu/
+│   └── Footer/
+├── Context/              # глобальное состояние меню
+├── hooks/                # медиазапросы, скролл, клики вне элемента
+├── helpers/              # типографика, склонения, брейкпоинты
+├── constants/ и types/   # общие константы и типы
+├── test/                 # setup тестов и тестовые обёртки
+├── App.tsx               # дерево маршрутов
+└── index.css             # базовые токены, шрифты и сброс стилей
 ```
+
+Состояние разделено по уровню использования:
+
+- **Глобальное** — открытие меню живёт в `AppContext`;
+- **Экранное** — `FormProvider` создаётся в `Form` и `Catalog`;
+- **Локальное** — календарь, выбор страны, страница каталога, лайки и состояние приглашения хранятся рядом со своими компонентами;
+- **Адаптивность** — `useMediaQuery` и `useGetResolution` используют брейкпоинты `320–767px`, `768–1149px` и `1150px+`.
+
+Файлы компонентов лежат в отдельных папках с `index.ts`, стилями `*.styled.ts(x)` и локальными хуками. Визуальная часть и поведение меняются независимо друг от друга.
+
+## Компонентная база
+
+| Группа | Компоненты | Зачем |
+| --- | --- | --- |
+| Фундамент | `Typography`, `Button`, `ButtonExpand`, `TextField`, `TextArea`, `Checkbox`, `RadioButton`, `Badge`, `ProgressCircle`, `FieldsetHeader` | Единые элементы управления, формы и типографика |
+| Обёртки и иконки | `AdaptiveWrapper`, `useAdaptiveVisibility`, `Icon`, `HeaderLogo` | Адаптивное отображение, логотип и иконки из `public/icons` |
+| Навигация | `Header`, `Menu`, `Route`, `Footer` | Меню, переходы по разделам и подвал |
+| Главная | `About`, `Directions`, `Followers`, `FollowerCard`, `Tarification`, `Interest`, `Map` | Контентные секции, карточки, тарифы и иллюстрированная карта |
+| Профиль | `ProfileEdit`, `ProfilePlans`, `PlanCard` | Теги, описание, прогресс и список планов |
+| План | `AddPlan`, `Calendar`, `CountrySelector`, `PickCountryList`, `PlanArea` | Даты, длительность, регионы и планы по странам |
+| Каталог | `ProfileFiltration`, `FilterSidebar`, `FilterSection`, `SliderControls`, `CardsList`, `CandidateCard`, `Pagination` | Фильтрация, интерактивные анкеты и постраничная навигация |
+
+## Тестирование
+
+Тесты лежат в `src/__tests__/` и покрывают четыре уровня:
+
+1. **Утилиты и хуки** — склонения, брейкпоинты, медиазапросы, скролл, клики вне элемента, состояние меню.
+2. **Регрессионные сценарии** — числовые контроли плана, календарь и `finalDate`, регионы, поля `PlanArea`, submit, индексы карточек и пагинация.
+3. **Компонентные и интеграционные тесты** — общие элементы UI, форма плана, фильтры каталога, лайки и приглашения, клавиатурное управление слайдером, связь страницы с карточками.
+4. **Smoke-тесты маршрутов** — каждый путь из `App`, включая fallback `404`.
+
+Текущий результат: **11 тестовых файлов, 212 тестов**. Покрытие по файлам с логикой: **95.54% statements**, **88.49% branches**, **94.98% functions**, **95.64% lines**. Пороги в `vitest.config.ts` — 90/85/90/90 — не позволяют покрытию случайно просесть.
+
+В тестах `matchMedia` заменяется управляемой реализацией с живым `matches`, поэтому поведение для mobile/tablet/desktop проверяется детерминированно. Отчёт покрытия считается по файлам с логикой; стили, константы, типы, barrel-файлы и точка входа исключены как декларативные.
+
+## Качество кода
+
+TypeScript проверяет типы на сборке, ESLint поддерживает единый стиль и запрещает `console`, `debugger`, `alert`, `eval` и неявный `eval`. Дополнительно включены `eqeqeq`, `no-var`, `prefer-const`, `no-lonely-if` и `no-useless-concat`.
+
+Перед сдачей изменений используйте полный набор проверок:
+
+```bash
+npm run lint
+npm test
+npm run build
+npm run test:coverage
+```
+
+## Что можно попробовать в демо
+
+1. Заполнить профиль и собрать план: выбрать даты, страны и регионы, добавить описание — форма подтвердит отправку.
+2. Открыть каталог и подобрать попутчика по фильтрам: хобби, музыка, еда, транспорт и уровень.
+3. Управлять диапазоном уровня мышью или стрелками клавиатуры; значения доступны для скринридеров.
+4. Поставить лайк карточке и отправить приглашение — интерфейс сразу отражает результат.
+5. Переключать страницы каталога и проверять макет на телефоне, планшете и десктопе.
