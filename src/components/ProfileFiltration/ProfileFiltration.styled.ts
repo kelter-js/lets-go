@@ -808,7 +808,7 @@ export const CloseButton = styled("button")`
     gap: 11px;
   }
 
-  & .close-btn-title {
+  & .collapse-filter-label {
     font-family: var(--font-family);
     font-weight: 700;
     font-size: 16px;
@@ -826,7 +826,7 @@ export const CloseButton = styled("button")`
   &:active {
     background-color: var(--special-dark-grey-hover);
 
-    .close-btn-title {
+    .collapse-filter-label {
       opacity: 0.3;
     }
 
@@ -1016,7 +1016,7 @@ export const ControlsContainer = styled("div")`
     background-color: var(--second-main-color);
   }
 
-  & .control {
+  & .pagination-button {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -1041,7 +1041,7 @@ export const ControlsContainer = styled("div")`
     }
   }
 
-  & .control-right {
+  & .pagination-button--next {
     transform: rotate(180deg);
   }
 

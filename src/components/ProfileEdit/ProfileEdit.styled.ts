@@ -191,7 +191,6 @@ export const ProfileStatus = styled("div")`
     top: 62px;
     right: 155px;
     z-index: 9999;
-    display: flex;
     align-items: center;
     gap: 44px;
 
@@ -303,7 +302,6 @@ export const EntityContainer = styled("div")`
 
       line-height: 20px;
       text-transform: uppercase;
-      color: var(--basic-blue-light);
     }
   }
 
@@ -360,13 +358,15 @@ export const TransportType = styled("div")`
   width: 32px;
   height: 32px;
 
-  @media ${device.tablet} and ${device.maxTablet} {
+  @media ${device.tablet} {
     width: 43px;
+  }
+
+  @media ${device.tablet} and ${device.maxTablet} {
     height: 43px;
   }
 
   @media ${device.desktop} {
-    width: 43px;
     height: 45px;
   }
 `;

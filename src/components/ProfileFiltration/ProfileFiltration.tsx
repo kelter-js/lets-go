@@ -2,6 +2,7 @@ import { Typography } from "../common/Typography";
 import { FilterSidebar } from "./components/FilterSidebar";
 import { CardsList } from "./components/CardsList";
 import { Pagination } from "./components/Pagination";
+import { usePagination } from "./components/Pagination/usePagination";
 import { PickCountryList } from "../AddPlan/components/PickCountryList";
 import { REGIONS_TRANSLATED } from "../AddPlan/constants";
 
@@ -18,6 +19,7 @@ export const ProfileFiltration = () => {
     handleToggleList,
     handleNavigateToMain,
   } = useCountryPicker();
+  const { page, setPage, handlePrevPage, handleNextPage } = usePagination();
 
   const showMoreButton = (
     <S.ShowMoreButton isCountryPickerOpen={isCountryPickerOpen} />
@@ -82,7 +84,7 @@ export const ProfileFiltration = () => {
             <S.CloseButton onClick={handleToggleList}>
               <div>
                 <S.CloseElement />
-                <Typography className="close-btn-title">Свернуть</Typography>
+                <Typography className="collapse-filter-label">Свернуть</Typography>
               </div>
             </S.CloseButton>
           </S.CountryPickerContainer>
@@ -92,12 +94,18 @@ export const ProfileFiltration = () => {
       <S.MainContentContainer>
         <FilterSidebar />
 
-        <CardsList />
+        <CardsList page={page} />
       </S.MainContentContainer>
 
       <S.ShowMoreCardsButton>Показать еще</S.ShowMoreCardsButton>
 
-      <Pagination />
+      <Pagination
+        mobile={mobile}
+        page={page}
+        setPage={setPage}
+        handlePrevPage={handlePrevPage}
+        handleNextPage={handleNextPage}
+      />
     </S.Container>
   );
 };
