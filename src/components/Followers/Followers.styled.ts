@@ -43,7 +43,7 @@ export const Container = styled("div")`
     border-bottom-right-radius: 30px;
   }
 
-  & .placeholder-1 {
+  & .follower-placeholder-first {
     position: absolute;
     top: 35px;
     left: 152px;
@@ -52,7 +52,7 @@ export const Container = styled("div")`
     border-radius: 11px;
   }
 
-  & .placeholder-2 {
+  & .follower-placeholder-second {
     position: absolute;
     top: 330px;
     left: 0;
@@ -78,11 +78,11 @@ export const Container = styled("div")`
       border-radius: 30px;
     }
 
-    & .placeholder-1 {
+    & .follower-placeholder-first {
       right: unset;
     }
 
-    & .placeholder-2 {
+    & .follower-placeholder-second {
       height: 285px;
       width: 285px;
     }
@@ -98,13 +98,13 @@ export const Container = styled("div")`
       left: 40px;
     }
 
-    & .placeholder-2 {
+    & .follower-placeholder-second {
       top: 80px;
       left: unset;
       right: 74px;
     }
 
-    & .placeholder-1 {
+    & .follower-placeholder-first {
       top: 426px;
       left: 40px;
     }
@@ -122,12 +122,12 @@ export const Container = styled("div")`
       left: 60px;
     }
 
-    & .placeholder-2 {
+    & .follower-placeholder-second {
       top: 386px;
       left: 190px;
     }
 
-    & .placeholder-1 {
+    & .follower-placeholder-first {
       top: 134px;
       left: 38%;
     }

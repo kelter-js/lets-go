@@ -66,7 +66,7 @@ export const FollowerCard: FC<FollowerCardProps> = ({
               });
             }}
           >
-            <Icon iconName="/icons/air.svg" className="Air" />
+            <Icon iconName="/icons/air.svg" className="transport-air" />
           </S.IconContainer>
 
           <S.IconContainer
@@ -78,7 +78,7 @@ export const FollowerCard: FC<FollowerCardProps> = ({
               })
             }
           >
-            <Icon iconName="/icons/bus.svg" className="Bus" />
+            <Icon iconName="/icons/bus.svg" className="transport-bus" />
           </S.IconContainer>
 
           <S.IconContainer
@@ -90,7 +90,7 @@ export const FollowerCard: FC<FollowerCardProps> = ({
             }
             onMouseLeave={handleMouseLeave}
           >
-            <Icon iconName="/icons/bicycle.svg" className="Bicycle" />
+            <Icon iconName="/icons/bicycle.svg" className="transport-bicycle" />
           </S.IconContainer>
 
           <S.IconContainer
@@ -102,7 +102,7 @@ export const FollowerCard: FC<FollowerCardProps> = ({
               })
             }
           >
-            <Icon iconName="/icons/run.svg" className="Run" />
+            <Icon iconName="/icons/run.svg" className="transport-run" />
           </S.IconContainer>
         </S.TransportsContainer>
       </S.DescriptionBlock>

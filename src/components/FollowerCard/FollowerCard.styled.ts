@@ -64,19 +64,19 @@ export const TransportsContainer = styled("div").withConfig({
   gap: 10px;
   justify-content: center;
 
-  & .Air {
+  & .transport-air {
     opacity: ${({ transportTypes }) => (transportTypes.Air ? "1" : "0.15")};
   }
 
-  & .Bus {
+  & .transport-bus {
     opacity: ${({ transportTypes }) => (transportTypes.Bus ? "1" : "0.15")};
   }
 
-  & .Bicycle {
+  & .transport-bicycle {
     opacity: ${({ transportTypes }) => (transportTypes.Bicycle ? "1" : "0.15")};
   }
 
-  & .Run {
+  & .transport-run {
     opacity: ${({ transportTypes }) => (transportTypes.Run ? "1" : "0.15")};
   }
 

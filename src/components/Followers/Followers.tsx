@@ -19,9 +19,9 @@ export const Followers = () => {
         {desktop && EXPAND_BUTTON}
       </S.DescriptionContainer>
 
-      <img className="placeholder-1" src="/image/follower-placeholder-1.jpg" />
+      <img className="follower-placeholder-first" src="/image/follower-placeholder-1.jpg" />
       <img
-        className="placeholder-2"
+        className="follower-placeholder-second"
         src={
           mobile
             ? "/image/follower-placeholder-2.jpg"
