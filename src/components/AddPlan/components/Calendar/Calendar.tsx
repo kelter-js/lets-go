@@ -63,12 +63,14 @@ export const Calendar = () => {
                 {itemDate} {monthName}{" "}
               </Typography>
 
-              {isToday && (
+              {desktop && isToday && (
                 <Typography className="date date-description">Заезд</Typography>
               )}
-              {itemDate >= currentDay && itemDate === finalDate - 1 && (
-                <Typography className="date date-description">Выезд</Typography>
-              )}
+              {desktop &&
+                itemDate >= currentDay &&
+                itemDate === finalDate - 1 && (
+                  <Typography className="date date-description">Выезд</Typography>
+                )}
             </S.DateCell>
           );
         })}

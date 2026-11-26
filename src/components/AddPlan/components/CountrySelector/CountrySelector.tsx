@@ -62,7 +62,7 @@ export const CountrySelector: FC<CountrySelectorProps> = ({
 
       <S.CountryPickerContainer>
         {isChangingCountry && (
-          <PickCountryList onApplyCountry={onApplyCountry} withRegions />
+          <PickCountryList onApplyCountry={onApplyCountry} />
         )}
       </S.CountryPickerContainer>
 

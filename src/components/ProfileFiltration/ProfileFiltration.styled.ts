@@ -164,6 +164,7 @@ export const FiltrationContainer = styled("button").withConfig({
     text-transform: uppercase;
     color: var(--sub-brand-color);
     margin-right: 23px;
+    white-space: pre;
   }
 
   @media ${device.tablet} {

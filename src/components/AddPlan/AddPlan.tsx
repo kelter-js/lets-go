@@ -312,7 +312,7 @@ export const AddPlan = () => {
     <S.Container ref={containerElem}>
       <S.Content>
         <S.TitleContainer>
-          <Typography className="title">Добавить план:</Typography>
+          <Typography className="title content-title">Добавить план:</Typography>
 
           {!desktop && (
             <S.OrnamentContainer>

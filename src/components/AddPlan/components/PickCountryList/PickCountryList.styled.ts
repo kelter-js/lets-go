@@ -166,6 +166,7 @@ export const FullCountriesList = styled("div").withConfig({
     text-align: start;
   }
 
+  & .title,
   & .full-countries-list-title {
     font-family: var(--font-family);
     font-weight: 400;

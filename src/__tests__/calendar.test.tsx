@@ -8,6 +8,7 @@ import { getDaysInMonth } from "../components/AddPlan/components/Calendar/utils"
 import { DEFAULT_VALUES } from "../modules/Form/constants";
 import type { FormValues } from "../modules/Form/types";
 import { renderHookWithForm, renderWithProviders } from "../test/render";
+import { setViewport } from "../test/viewport";
 
 const renderCalendarHook = (overrides: Partial<FormValues> = {}) =>
   renderHookWithForm(
@@ -20,6 +21,67 @@ const renderCalendarHook = (overrides: Partial<FormValues> = {}) =>
 
 const getMonthDates = (calendarGrid: Array<Date | null>) =>
   calendarGrid.filter((item): item is Date => item !== null);
+
+const getMediaCssText = (breakpoint: string) => {
+  let css = "";
+
+  for (const sheet of Array.from(document.styleSheets)) {
+    for (const rule of Array.from(sheet.cssRules ?? [])) {
+      if (
+        rule.type === CSSRule.MEDIA_RULE &&
+        (rule as CSSMediaRule).conditionText.includes(breakpoint)
+      ) {
+        css += `${rule.cssText}\n`;
+      }
+    }
+  }
+
+  return css;
+};
+
+const getBaseCssText = () =>
+  Array.from(document.styleSheets)
+    .flatMap((sheet) => Array.from(sheet.cssRules ?? []))
+    .filter((rule) => rule.type !== CSSRule.MEDIA_RULE)
+    .map((rule) => rule.cssText)
+    .join("\n");
+
+const getMediaStyleRules = (breakpoint: string) => {
+  const rules: Array<{ selectorText: string; style: CSSStyleDeclaration }> = [];
+
+  for (const sheet of Array.from(document.styleSheets)) {
+    for (const rule of Array.from(sheet.cssRules ?? [])) {
+      if (
+        rule.type === CSSRule.MEDIA_RULE &&
+        (rule as CSSMediaRule).conditionText.includes(breakpoint)
+      ) {
+        for (const nested of Array.from((rule as CSSMediaRule).cssRules)) {
+          if (nested.type === CSSRule.STYLE_RULE) {
+            const styleRule = nested as CSSStyleRule;
+            rules.push({
+              selectorText: styleRule.selectorText,
+              style: styleRule.style,
+            });
+          }
+        }
+      }
+    }
+  }
+
+  return rules;
+};
+
+const getWeekdayHeaderRules = (breakpoint: string, header: HTMLElement) => {
+  const className = Array.from(header.classList).find((name) =>
+    getMediaStyleRules(breakpoint).some(({ selectorText }) =>
+      selectorText.includes(`.${name}`),
+    ),
+  );
+
+  return getMediaStyleRules(breakpoint).filter(({ selectorText }) =>
+    selectorText.includes(`.${className}`),
+  );
+};
 
 afterEach(() => {
   vi.useRealTimers();
@@ -147,5 +209,69 @@ describe("Calendar", () => {
       document.querySelector(".previous-month-button") as HTMLElement,
     );
     expect(screen.getByText("Январь 15")).toBeInTheDocument();
+  });
+});
+
+describe("геометрия ячеек календаря", () => {
+  it("на tablet текущая ширина 77px остаётся минимальной, а ячейки растут вместе с экраном", () => {
+    setViewport("tablet");
+    renderWithProviders(<Calendar />, { withForm: true });
+
+    const css = getMediaCssText("768px");
+
+    expect(css).toContain("--calendar-cell-width: max(77px,10vw)");
+    expect(css).toContain("grid-template-columns: repeat(7, var(--calendar-cell-width))");
+    expect(css).toContain("width: calc(var(--calendar-cell-width) - 7px)");
+    expect(css).toContain("width: calc(var(--calendar-cell-width) + 1px)");
+  });
+
+  it("на desktop текущая ширина 142px остаётся минимальной, а ячейки растут вместе с экраном", () => {
+    setViewport("desktop");
+    renderWithProviders(<Calendar />, { withForm: true });
+
+    const css = getMediaCssText("1150px");
+
+    expect(css).toContain("--calendar-cell-width: max(142px,9.86vw)");
+    expect(css).toContain("grid-template-columns: repeat(7, var(--calendar-cell-width))");
+    expect(css).toContain("width: calc(var(--calendar-cell-width) - 2px)");
+    expect(css).toContain("width: calc(var(--calendar-cell-width) - 4px)");
+  });
+
+  it("шапка дней недели на tablet/desktop использует ту же сетку, что и ячейки", () => {
+    setViewport("tablet");
+    const { container } = renderWithProviders(<Calendar />, { withForm: true });
+
+    const header = container.firstElementChild?.children[1] as HTMLElement;
+    const tabletRules = getWeekdayHeaderRules("768px", header);
+
+    expect(
+      tabletRules.some(
+        ({ style }) =>
+          style.display === "grid" &&
+          style.gridTemplateColumns.includes("var(--calendar-cell-width)"),
+      ),
+    ).toBe(true);
+
+    setViewport("desktop");
+    const desktopRules = getWeekdayHeaderRules("1150px", header);
+
+    expect(
+      desktopRules.some(
+        ({ style }) =>
+          style.display === "grid" &&
+          style.gridTemplateColumns.includes("var(--calendar-cell-width)"),
+      ),
+    ).toBe(true);
+  });
+
+  it("на mobile сохраняет фиксированную сетку 31px", () => {
+    setViewport("mobile");
+    renderWithProviders(<Calendar />, { withForm: true });
+
+    const css = getBaseCssText();
+
+    expect(css).toContain("grid-template-columns: repeat(7, 31px)");
+    expect(css).toContain("grid-auto-rows: 31px");
+    expect(css).toContain("gap: 22px");
   });
 });

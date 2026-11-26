@@ -168,9 +168,6 @@ export const FieldSelector = styled("div").withConfig({
     height: 70px;
     padding-right: 50px;
 
-    background-color: ${({ isChangingCountry }) =>
-      isChangingCountry ? "var(--basic-blue-light)" : "none"};
-
     &::before {
       top: 27px;
       right: 27.5px;
@@ -197,6 +194,9 @@ export const FieldSelector = styled("div").withConfig({
   }
 
   @media ${device.desktop} {
+    background-color: ${({ isChangingCountry }) =>
+      isChangingCountry ? "var(--basic-blue-light)" : "none"};
+
     & .country-selector-title {
       font-size: 20px;
       line-height: 20px;

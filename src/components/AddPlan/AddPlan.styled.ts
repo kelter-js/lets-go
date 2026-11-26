@@ -4,7 +4,8 @@ import { device } from "../../helpers";
 
 export const Container = styled("div")`
   position: relative;
-  height: 2213px;
+  /* 2283px контента - 134px его верхнего отступа + 80px смещения секции */
+  height: 2229px;
   top: 80px;
   background-color: var(--special-blue-dark);
 
@@ -29,7 +30,7 @@ export const Content = styled("div")`
   border-top-right-radius: 35px;
   background-color: var(--special-blue-dark);
 
-  & .title {
+  & .content-title {
     font-family: var(--font-family);
     font-weight: 700;
     font-size: 24px;
@@ -39,7 +40,7 @@ export const Content = styled("div")`
   }
 
   @media ${device.tablet} {
-    & .title {
+    & .content-title {
       font-size: 36px;
       line-height: 36px;
     }
@@ -55,7 +56,7 @@ export const Content = styled("div")`
     top: -152px;
     padding: 55px 60px 70px 60px;
 
-    & .title {
+    & .content-title {
       margin-left: 69px;
     }
   }

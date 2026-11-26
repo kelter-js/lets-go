@@ -20,10 +20,12 @@ export const usePickCountryList = () => {
     );
   }, [selectedCountry, selectedRegion]);
 
-  const { desktop } = useGetResolution();
+  const { desktop, tablet, mobile } = useGetResolution();
 
   return {
     desktop,
+    tablet,
+    mobile,
     regionsList,
     selectedRegion,
     selectedCountry,

@@ -15,130 +15,92 @@ const CARD_NAMES = [
   "Лариса Роговая",
 ] as const;
 
-const CARDS_PER_PAGE_CASES = CARD_NAMES.map((name, index) => ({
-  page: index + 1,
-  name,
-}));
-
-const expectOnlyCard = (name: (typeof CARD_NAMES)[number]) => {
-  expect(screen.getByText(name)).toBeInTheDocument();
-
-  CARD_NAMES.filter((otherName) => otherName !== name).forEach((otherName) => {
-    expect(screen.queryByText(otherName)).not.toBeInTheDocument();
+const expectAllCards = () => {
+  CARD_NAMES.forEach((name) => {
+    expect(screen.getByText(name)).toBeInTheDocument();
   });
 };
 
 describe("CardsList", () => {
-  it.each(CARDS_PER_PAGE_CASES)(
-    "страница $page показывает карточку $name",
-    ({ page, name }) => {
-      const { container } = renderWithProviders(<CardsList page={page} />, {
-        withForm: true,
-      });
+  it.each(["desktop", "tablet", "mobile"] as const)(
+    "%s: показывает все карточки массива на любой странице",
+    (viewport) => {
+      for (const page of [1, 2, 3, 4]) {
+        setViewport(viewport);
+        const { container, unmount } = renderWithProviders(
+          <CardsList page={page} />,
+          { withForm: true },
+        );
 
-      expectOnlyCard(name);
-      expect(container.querySelectorAll("img.avatar")).toHaveLength(1);
+        expectAllCards();
+        expect(container.querySelectorAll("img.avatar")).toHaveLength(4);
+        unmount();
+      }
     },
   );
-
-  it("не показывает больше одной карточки одновременно", () => {
-    const { container } = renderWithProviders(<CardsList page={1} />, {
-      withForm: true,
-    });
-
-    expect(container.querySelectorAll("img.avatar")).toHaveLength(1);
-    expect(container.querySelectorAll(".candidate-card-submit-btn")).toHaveLength(1);
-  });
 });
 
 describe("ProfileFiltration", () => {
-  it("desktop: клик next меняет карточку с Тани на Петю", async () => {
+  it.each(["desktop", "tablet", "mobile"] as const)(
+    "%s: показывает всех попутчиков и сохраняет пагинацию",
+    (viewport) => {
+      setViewport(viewport);
+      const { container } = renderWithProviders(<ProfileFiltration />, {
+        withForm: true,
+      });
+
+      expectAllCards();
+      expect(container.querySelectorAll("img.avatar")).toHaveLength(4);
+
+      if (viewport === "mobile") {
+        expect(container.querySelectorAll(".pagination-button")).toHaveLength(2);
+        expect(screen.queryByText("3")).not.toBeInTheDocument();
+        expect(screen.queryByText("4")).not.toBeInTheDocument();
+      } else {
+        expect(container.querySelectorAll(".pagination-button")).toHaveLength(2);
+        expect(screen.getByText("3")).toBeInTheDocument();
+        expect(screen.getByText("4")).toBeInTheDocument();
+      }
+    },
+  );
+
+  it("desktop: клик по несуществующей странице не прячет карточки", async () => {
     const user = userEvent.setup();
-    const { container } = renderWithProviders(<ProfileFiltration />, {
-      withForm: true,
-    });
-
-    expectOnlyCard("Таня Фирсова");
-    expect(container.querySelectorAll(".pagination-button--next")).toHaveLength(1);
-
-    await user.click(
-      container.querySelector(".pagination-button--next") as Element,
-    );
-
-    expectOnlyCard("Петя Демин");
-  });
-
-  it("desktop: клик по номеру страницы меняет карточку", async () => {
-    const user = userEvent.setup();
-
     renderWithProviders(<ProfileFiltration />, { withForm: true });
 
     await user.click(screen.getByText("4"));
 
-    expectOnlyCard("Лариса Роговая");
+    expectAllCards();
+    expect(document.querySelectorAll("img.avatar")).toHaveLength(4);
   });
 
-  it("mobile: prev/next тоже меняют карточку", async () => {
+  it("mobile: prev/next есть, но список остаётся полным", async () => {
     setViewport("mobile");
     const user = userEvent.setup();
     const { container } = renderWithProviders(<ProfileFiltration />, {
       withForm: true,
     });
-
-    expectOnlyCard("Таня Фирсова");
-    expect(container.querySelectorAll(".pagination-button")).toHaveLength(2);
 
     await user.click(
       container.querySelector(".pagination-button--next") as Element,
     );
-    expectOnlyCard("Петя Демин");
 
-    await user.click(
-      container.querySelector(
-        ".pagination-button:not(.pagination-button--next)",
-      ) as Element,
-    );
-    expectOnlyCard("Таня Фирсова");
-  });
-
-  it("mobile: prev с первой страницы переход на последнюю", async () => {
-    setViewport("mobile");
-    const user = userEvent.setup();
-    const { container } = renderWithProviders(<ProfileFiltration />, {
-      withForm: true,
-    });
-
-    await user.click(
-      container.querySelector(
-        ".pagination-button:not(.pagination-button--next)",
-      ) as Element,
-    );
-
-    expectOnlyCard("Лариса Роговая");
+    expectAllCards();
+    expect(container.querySelectorAll("img.avatar")).toHaveLength(4);
   });
 });
 
 describe("Catalog", () => {
-  it("показывает ровно одну карточку из списка попутчиков", () => {
-    const { container } = renderWithProviders(<Catalog />, {
-      route: "/catalog",
-    });
+  it.each(["desktop", "tablet", "mobile"] as const)(
+    "%s: показывает всех попутчиков",
+    (viewport) => {
+      setViewport(viewport);
+      const { container } = renderWithProviders(<Catalog />, {
+        route: "/catalog",
+      });
 
-    expectOnlyCard("Таня Фирсова");
-    expect(container.querySelectorAll("img.avatar")).toHaveLength(1);
-  });
-
-  it("пагинация каталога переключает карточку по клику next", async () => {
-    const user = userEvent.setup();
-    const { container } = renderWithProviders(<Catalog />, {
-      route: "/catalog",
-    });
-
-    await user.click(
-      container.querySelector(".pagination-button--next") as Element,
-    );
-
-    expectOnlyCard("Петя Демин");
-    expect(container.querySelectorAll("img.avatar")).toHaveLength(1);
-  });
+      expectAllCards();
+      expect(container.querySelectorAll("img.avatar")).toHaveLength(4);
+    },
+  );
 });

@@ -17,7 +17,6 @@ import * as S from "./PickCountryList.styled";
 export const PickCountryList: FC<PickCountryListProps> = ({
   onApplyCountry,
   withList,
-  withRegions,
 }) => {
   const {
     desktop,
@@ -31,7 +30,7 @@ export const PickCountryList: FC<PickCountryListProps> = ({
 
   return (
     <S.Container className="picker-container">
-      {(withList || withRegions) && (
+      {withList && (
         <S.RegionsList className="region-picker-container">
           {desktop && (
             <Typography className="filter-title-name">
@@ -67,7 +66,7 @@ export const PickCountryList: FC<PickCountryListProps> = ({
           >
             <Typography>{item.toUpperCase()}</Typography>
 
-            {withList && (
+            {withList && desktop && (
               <S.FullCountriesList
                 isSelected={Boolean(withList)}
                 className="countries-list"
@@ -83,7 +82,9 @@ export const PickCountryList: FC<PickCountryListProps> = ({
                       key={item.name}
                       onClick={() => onApplyCountry(item.variant)}
                     >
-                      <Typography>{item.name}</Typography>
+                      <Typography className="country-title title">
+                        {item.name}
+                      </Typography>
                     </button>
                   ))}
               </S.FullCountriesList>

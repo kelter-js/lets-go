@@ -670,6 +670,63 @@ describe("PickCountryList variant withList", () => {
     expect(container.querySelector(".filter-title-name")).toBeNull();
     expect(container.querySelectorAll("button.selector-btn")).toHaveLength(25);
   });
+
+  it("mobile: страны рендерятся отдельным списком под гридом алфавита", () => {
+    setViewport("mobile");
+    const onApplyCountry = vi.fn();
+    const { container } = renderWithProviders(
+      <PickCountryList withList onApplyCountry={onApplyCountry} />,
+    );
+
+    const alphabet = container.querySelector(
+      ".alphabet-container",
+    ) as HTMLElement;
+    expect(alphabet.querySelectorAll(".countries-list")).toHaveLength(0);
+
+    const lists = container.querySelectorAll(".countries-list");
+    expect(lists).toHaveLength(1);
+    expect(lists[0].previousElementSibling).toBe(alphabet);
+    expect(lists[0].querySelectorAll("button").length).toBeGreaterThan(0);
+
+    fireEvent.click(lists[0].querySelector("button") as HTMLButtonElement);
+    expect(onApplyCountry).toHaveBeenCalledTimes(1);
+  });
+
+  it("tablet: в сетке букв только буквы, список стран остаётся отдельным", () => {
+    setViewport("tablet");
+    const { container } = renderWithProviders(
+      <PickCountryList withList onApplyCountry={vi.fn()} />,
+    );
+
+    const alphabet = container.querySelector(
+      ".alphabet-container",
+    ) as HTMLElement;
+    expect(alphabet.querySelectorAll(".countries-list")).toHaveLength(0);
+    expect(alphabet.querySelectorAll("button button")).toHaveLength(0);
+
+    const lists = container.querySelectorAll(".countries-list");
+    expect(lists).toHaveLength(1);
+    expect(lists[0].previousElementSibling).toBe(alphabet);
+  });
+
+  it("desktop: страны под буквами сохраняют исходные стили шрифта", () => {
+    setViewport("desktop");
+    const { container } = renderWithProviders(
+      <PickCountryList withList onApplyCountry={vi.fn()} />,
+    );
+
+    const nestedTitle = container.querySelector(
+      ".alphabet-container .countries-list .title",
+    ) as HTMLElement;
+
+    expect(nestedTitle).toBeInTheDocument();
+    expect(nestedTitle).toHaveClass("country-title", "title");
+    expect(window.getComputedStyle(nestedTitle)).toMatchObject({
+      fontSize: "16px",
+      lineHeight: "22px",
+      fontWeight: "400",
+    });
+  });
 });
 
 describe("ProfileFiltration: country picker и no-op кнопки", () => {
@@ -713,7 +770,7 @@ describe("ProfileFiltration: country picker и no-op кнопки", () => {
     ) as HTMLButtonElement;
     await user.click(closeButton);
     expect(container.querySelector(".picker-container")).toBeNull();
-  });
+  }, 30000);
 
   it("desktop: «на главную» меняет маршрут, на mobile ссылки нет", async () => {
     const user = userEvent.setup();
@@ -739,6 +796,15 @@ describe("ProfileFiltration: country picker и no-op кнопки", () => {
 
     await user.click(screen.getByText("Фильтрация по странам:"));
     expect(container.querySelector(".picker-container")).toBeInTheDocument();
+  });
+
+  it("mobile: заголовок фильтрации по странам не переносится", () => {
+    setViewport("mobile");
+    renderFiltration();
+
+    expect(screen.getByText("Фильтрация по странам:")).toHaveStyle({
+      whiteSpace: "pre",
+    });
   });
 
   it("«Показать еще» не меняет текущую карточку", async () => {

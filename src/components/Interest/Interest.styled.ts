@@ -46,7 +46,7 @@ export const Container = styled("div")`
     cursor: pointer;
   }
 
-  ? & .interest-help {
+  & .interest-help {
     margin-bottom: 17px;
     font-family: var(--font-family);
     font-weight: 300;

@@ -127,15 +127,29 @@ export const WeekDatesContainer = styled("div")`
   }
 
   @media ${device.tablet} and ${device.maxTablet} {
-    gap: 60px;
+    display: grid;
+    grid-template-columns: repeat(7, var(--calendar-cell-width));
+    gap: 1px;
+    justify-content: start;
+    width: fit-content;
     margin-bottom: 9px;
+
+    & .weekday {
+      text-align: center;
+    }
   }
 
   @media ${device.desktop} {
-    gap: 126px;
-    padding-left: 17px;
-    padding-right: 110px;
+    display: grid;
+    grid-template-columns: repeat(7, var(--calendar-cell-width));
+    gap: 1px;
+    justify-content: start;
+    width: fit-content;
     margin-bottom: 20px;
+
+    & .weekday {
+      text-align: center;
+    }
   }
 `;
 export const DatesList = styled("div")`
@@ -148,12 +162,12 @@ export const DatesList = styled("div")`
   width: fit-content;
 
   @media ${device.tablet} and ${device.maxTablet} {
-    grid-template-columns: repeat(7, 77px);
+    grid-template-columns: repeat(7, var(--calendar-cell-width));
     grid-auto-rows: 69px;
   }
 
   @media ${device.desktop} {
-    grid-template-columns: repeat(7, 142px);
+    grid-template-columns: repeat(7, var(--calendar-cell-width));
     grid-auto-rows: 72px;
   }
 `;
@@ -240,14 +254,14 @@ export const DateCell = styled("div")`
   @media ${device.tablet} and ${device.maxTablet} {
     & .available {
       &::before {
-        width: 78px;
+        width: calc(var(--calendar-cell-width) + 1px);
         height: 69px;
       }
     }
 
     & .future {
       &::before {
-        width: 77px;
+        width: var(--calendar-cell-width);
         height: 69px;
       }
     }
@@ -256,7 +270,7 @@ export const DateCell = styled("div")`
       &::before {
         left: 4px;
         top: 3px;
-        width: 70px;
+        width: calc(var(--calendar-cell-width) - 7px);
         height: 62px;
       }
     }
@@ -276,14 +290,14 @@ export const DateCell = styled("div")`
 
     & .available {
       &::before {
-        width: 142px;
+        width: var(--calendar-cell-width);
         height: 72px;
       }
     }
 
     & .future {
       &::before {
-        width: 142px;
+        width: var(--calendar-cell-width);
         height: 72px;
       }
     }
@@ -291,7 +305,7 @@ export const DateCell = styled("div")`
     & .today {
       &::before {
         top: 2px;
-        width: 140px;
+        width: calc(var(--calendar-cell-width) - 2px);
         height: 67px;
       }
     }
@@ -301,7 +315,7 @@ export const DateCell = styled("div")`
       position: absolute;
       left: 1px;
       top: 2px;
-      width: 138px;
+      width: calc(var(--calendar-cell-width) - 4px);
       height: 67px;
       outline: 4px solid var(--special-bright-orange);
       z-index: 2;
@@ -312,7 +326,7 @@ export const DateCell = styled("div")`
       position: absolute;
       left: 2px;
       top: 2px;
-      width: 138px;
+      width: calc(var(--calendar-cell-width) - 4px);
       height: 67px;
       outline: 2px solid var(--grey-border);
       z-index: 2;
@@ -331,10 +345,14 @@ export const Container = styled("div")`
   }
 
   @media ${device.tablet} and ${device.maxTablet} {
+    --calendar-cell-width: max(77px, 10vw);
+
     margin-bottom: 47px;
   }
 
   @media ${device.desktop} {
+    --calendar-cell-width: max(142px, 9.86vw);
+
     margin-bottom: 57px;
   }
 `;

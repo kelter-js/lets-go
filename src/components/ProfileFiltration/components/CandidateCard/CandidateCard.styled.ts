@@ -307,10 +307,13 @@ export const SubmitTabletContainer = styled("div").withConfig({
   align-items: center;
 
   & .amount-of-likes {
-    margin-left: 57px;
+    margin-left: 8px;
+    white-space: pre;
   }
 
   & .heart-icon {
+    min-width: 50px;
+    width: 50px;
     padding: 0;
     border: none;
     background: transparent;
@@ -324,12 +327,11 @@ export const SubmitTabletContainer = styled("div").withConfig({
 
   & .heart-icon::before {
     content: "";
-    position: absolute;
+
     display: block;
     height: 50px;
     width: 50px;
-    top: 0px;
-    left: 150px;
+
     cursor: pointer;
     background-image: ${({ isLiked }) =>
       isLiked
