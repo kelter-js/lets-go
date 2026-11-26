@@ -8,8 +8,9 @@ export const ButtonExpand: FC<ButtonProps> = ({
   children,
   className,
   type,
+  onClick,
 }) => (
-  <S.ButtonExpand className={className} type={type}>
+  <S.ButtonExpand className={className} type={type} onClick={onClick}>
     {children}
   </S.ButtonExpand>
 );

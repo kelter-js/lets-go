@@ -18,19 +18,27 @@ export const Checkbox: FC<CheckboxProps> = ({
       <Controller
         control={control}
         name={name}
-        render={({ field: { value: fieldValue, ...field } }) => (
-          <S.CheckboxLabel isChecked={isChecked ?? fieldValue}>
-            <input
-              type="checkbox"
-              {...field}
-              onChange={(e: ChangeEvent<HTMLInputElement>) =>
-                onChange?.(e.target.checked)
-              }
-              className="visually-hidden"
-            />
-            {title}
-          </S.CheckboxLabel>
-        )}
+        render={({ field: { value: fieldValue, ...field } }) => {
+          const checked = isChecked ?? Boolean(fieldValue);
+
+          return (
+            <S.CheckboxLabel isChecked={checked}>
+              <input
+                type="checkbox"
+                {...field}
+                checked={checked}
+                onChange={(e: ChangeEvent<HTMLInputElement>) => {
+                  if (isChecked === undefined) {
+                    field.onChange(e.target.checked);
+                  }
+                  onChange?.(e.target.checked);
+                }}
+                className="visually-hidden"
+              />
+              {title}
+            </S.CheckboxLabel>
+          );
+        }}
       />
     </S.RadioContainer>
   );

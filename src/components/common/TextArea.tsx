@@ -18,13 +18,9 @@ export const TextArea: FC<TextAreaProps> = ({
       <Controller
         control={control}
         name={name}
-        render={({ field }) => {
-          const { value: _unused, ...fieldProps } = field;
-          void _unused;
-          return (
-            <textarea {...fieldProps} placeholder={placeholder} required={required} />
-          );
-        }}
+        render={({ field }) => (
+          <textarea {...field} placeholder={placeholder} required={required} />
+        )}
       />
     </S.TextAreaContainer>
   );

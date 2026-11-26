@@ -141,8 +141,6 @@ export const CheckboxLabel = styled("label").withConfig({
 
     font-size: 20px;
 
-    line-height: 20px;
-
     &::before {
       width: 24px;
       height: 24px;

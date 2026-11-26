@@ -29,7 +29,7 @@ export const ProgressCircle: React.FC<ProgressCircleProps> = ({
         strokeDasharray={circumference}
         strokeDashoffset={Math.max(
           (1 - normalized / 100) * circumference,
-          progress === 100 ? 0 : 6,
+          normalized === 100 ? 0 : 6,
         )}
         transform="rotate(-90 30 30)" // чтобы 0% был справа
         style={{ transition: "stroke-dashoffset 0.5s ease" }}
