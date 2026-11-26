@@ -179,7 +179,7 @@ export const HeaderContainer = styled("div").withConfig({
 
     margin-bottom: 75px;
 
-    & .template-container {
+    & .header-logo-spacer {
       height: 42px;
       width: 166px;
     }

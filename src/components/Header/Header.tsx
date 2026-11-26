@@ -12,7 +12,7 @@ import { useScrollRenderHeader } from "./hooks/useScrollRenderHeader";
 
 import * as S from "./Header.styled";
 
-import { AUTHORIZATION_BUTTON, TEMPLATE_CONTAINER } from "./constants";
+import { AUTHORIZATION_BUTTON, HEADER_LOGO_SPACER } from "./constants";
 
 export const Header: FC<{ backgroundColor?: string }> = ({
   backgroundColor,
@@ -25,12 +25,11 @@ export const Header: FC<{ backgroundColor?: string }> = ({
 
   return (
     <S.HeaderContainer
-      className="header-container"
       isOpen={isMenuOpen}
       backgroundColor={backgroundColor}
       isScrolledViewPort={isScrolledViewPort}
     >
-      <AdaptiveWrapper isTablet>{TEMPLATE_CONTAINER}</AdaptiveWrapper>
+      <AdaptiveWrapper isTablet>{HEADER_LOGO_SPACER}</AdaptiveWrapper>
 
       <HeaderLogo isOpen={isMenuOpen} />
 
@@ -60,7 +59,7 @@ export const Header: FC<{ backgroundColor?: string }> = ({
 
       <Menu />
 
-      <AdaptiveWrapper isTablet>{TEMPLATE_CONTAINER}</AdaptiveWrapper>
+      <AdaptiveWrapper isTablet>{HEADER_LOGO_SPACER}</AdaptiveWrapper>
 
       <AdaptiveWrapper isTablet>{AUTHORIZATION_BUTTON}</AdaptiveWrapper>
 
