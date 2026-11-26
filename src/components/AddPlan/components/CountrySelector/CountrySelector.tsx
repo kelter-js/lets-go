@@ -62,11 +62,11 @@ export const CountrySelector: FC<CountrySelectorProps> = ({
 
       <S.CountryPickerContainer>
         {isChangingCountry && (
-          <PickCountryList onApplyCountry={onApplyCountry} />
+          <PickCountryList onApplyCountry={onApplyCountry} withRegions />
         )}
       </S.CountryPickerContainer>
 
-      <button className="close-btn" onClick={onDelete} />
+      <button className="close-country-button" onClick={onDelete} />
     </S.FieldContainer>
   );
 };

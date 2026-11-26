@@ -25,7 +25,7 @@ export const FieldContainer = styled("div").withConfig({
     z-index: 10;
   }
 
-  & .close-btn {
+  & .close-country-button {
     position: absolute;
     top: -10px;
     right: -10px;
@@ -55,8 +55,7 @@ export const FieldContainer = styled("div").withConfig({
       width: 14px;
     }
 
-    & .close-btn {
-      position: absolute;
+    & .close-country-button {
       top: 23px;
       right: 0px;
       width: 22px;
@@ -66,11 +65,11 @@ export const FieldContainer = styled("div").withConfig({
       opacity: 0.1;
     }
 
-    & .close-btn:hover {
+    & .close-country-button:hover {
       opacity: 0.3;
     }
 
-    & .close-btn:active {
+    & .close-country-button:active {
       opacity: 0.05;
     }
   }
@@ -173,9 +172,6 @@ export const FieldSelector = styled("div").withConfig({
       isChangingCountry ? "var(--basic-blue-light)" : "none"};
 
     &::before {
-      content: "";
-      display: block;
-      position: absolute;
       top: 27px;
       right: 27.5px;
 
