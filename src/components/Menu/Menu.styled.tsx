@@ -14,7 +14,7 @@ export const Menu = styled("div").withConfig({
   height: 14px;
   cursor: pointer;
 
-  & .toggle-button {
+  & .menu-toggle-button {
     position: relative;
     top: -26.5px;
     left: -2.5px;

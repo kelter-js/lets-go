@@ -62,7 +62,9 @@ export const renderMenu = (
     );
 
     if (tablet) {
-      return createPortal(content, document.querySelector("div#root")!);
+      const root = document.querySelector("div#root");
+
+      return root ? createPortal(content, root) : content;
     }
 
     return content;
