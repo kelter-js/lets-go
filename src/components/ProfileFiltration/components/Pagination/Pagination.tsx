@@ -1,12 +1,19 @@
+import { type FC } from "react";
+
 import { TABLET_PAGINATION_DATA } from "./constants";
 import { usePagination } from "./usePagination";
 
 import * as S from "../../ProfileFiltration.styled";
 
-export const Pagination = () => {
-  const { mobile, page, setPage, handlePrevPage, handleNextPage } =
-    usePagination();
+type PaginationProps = ReturnType<typeof usePagination>;
 
+export const Pagination: FC<PaginationProps> = ({
+  mobile,
+  page,
+  setPage,
+  handlePrevPage,
+  handleNextPage,
+}) => {
   return (
     <S.ControlsContainer>
       {!mobile && (
@@ -25,15 +32,21 @@ export const Pagination = () => {
 
       {!mobile && (
         <S.PaginationControlsContainer>
-          <button className="control" onClick={handlePrevPage} />
-          <button className="control control-right" onClick={handleNextPage} />
+          <button className="pagination-button" onClick={handlePrevPage} />
+          <button
+            className="pagination-button pagination-button--next"
+            onClick={handleNextPage}
+          />
         </S.PaginationControlsContainer>
       )}
 
       {mobile && (
         <>
-          <button className="control"></button>
-          <button className="control control-right"></button>
+          <button className="pagination-button" onClick={handlePrevPage} />
+          <button
+            className="pagination-button pagination-button--next"
+            onClick={handleNextPage}
+          />
         </>
       )}
     </S.ControlsContainer>
