@@ -19,11 +19,25 @@ import { useGetResolution } from "../../hooks/useGetResolutions";
 
 import * as S from "./AddPlan.styled";
 
+const MIN_FOLLOWERS = 1;
+const MIN_DURATION = 2;
+
+const getAdjustedValue = (value: unknown, min: number, delta: number) => {
+  const numericValue = Number(value);
+  const boundedValue = Number.isFinite(numericValue)
+    ? Math.max(numericValue, min)
+    : min;
+
+  return Math.max(boundedValue + delta, min);
+};
+
 export const AddPlan = () => {
   const [selectedField, setSelectedField] = useState<null | string>(null);
+  const [submittedPlan, setSubmittedPlan] = useState<FormValues | null>(null);
   const containerElem = useRef<null | HTMLDivElement>(null);
   // передаем в дочерний элемент selectedFIeld - сравниваем с текущим айди - если текущий айди равен выбранному - значит там отображаем модалку выбора страны
-  const { setValue, control, getValues, watch } = useFormContext<FormValues>();
+  const { setValue, control, getValues, watch, handleSubmit } =
+    useFormContext<FormValues>();
 
   const firstStepElementRef = useRef<HTMLDivElement | null>(null);
   const secondStepElementRef = useRef<HTMLDivElement | null>(null);
@@ -49,6 +63,10 @@ export const AddPlan = () => {
     }
   };
 
+  const handleSubmitPlan = handleSubmit((values) => {
+    setSubmittedPlan(values);
+  });
+
   const countriesToVisitList = watch("countriesToVisitList");
   const countriesListWatcher = useMemo(
     () => countriesToVisitList ?? [],
@@ -62,7 +80,9 @@ export const AddPlan = () => {
 
   const assignedCountries = useMemo(
     () =>
-      countriesListWatcher.filter(({ countryName }) => Boolean(countryName)),
+      countriesListWatcher
+        .map((country, fieldIndex) => ({ ...country, fieldIndex }))
+        .filter(({ countryName }) => Boolean(countryName)),
     [countriesListWatcher],
   );
 
@@ -214,17 +234,53 @@ export const AddPlan = () => {
         <S.FieldValueContainer>
           <button
             onClick={() => {
-              field.onChange(getValues("followers") - 1);
+              field.onChange(
+                getAdjustedValue(getValues("followers"), MIN_FOLLOWERS, -1),
+              );
             }}
-            className="decr"
+            className="quantity-decrease"
           >
             —
           </button>
           <S.FieldInput type="number" {...field} value={fieldValue} />
           <button
-            className="inc"
+            className="quantity-increase"
             onClick={() => {
-              field.onChange(getValues("followers") + 1);
+              field.onChange(
+                getAdjustedValue(getValues("followers"), MIN_FOLLOWERS, 1),
+              );
+            }}
+          >
+            +
+          </button>
+        </S.FieldValueContainer>
+      )}
+    />
+  );
+
+  const durationController = (
+    <Controller
+      control={control}
+      name="duration"
+      render={({ field: { value: fieldValue, ...field } }) => (
+        <S.FieldValueContainer>
+          <button
+            onClick={() => {
+              field.onChange(
+                getAdjustedValue(getValues("duration"), MIN_DURATION, -1),
+              );
+            }}
+            className="quantity-decrease"
+          >
+            —
+          </button>
+          <S.FieldInput type="number" {...field} value={fieldValue} />
+          <button
+            className="quantity-increase"
+            onClick={() => {
+              field.onChange(
+                getAdjustedValue(getValues("duration"), MIN_DURATION, 1),
+              );
             }}
           >
             +
@@ -316,35 +372,7 @@ export const AddPlan = () => {
                     {durationEntity}
                   </S.FieldTitle>
 
-                  <Controller
-                    control={control}
-                    name="duration"
-                    render={({ field: { value: fieldValue, ...field } }) => (
-                      <S.FieldValueContainer>
-                        <button
-                          onClick={() => {
-                            field.onChange(getValues("duration") - 1);
-                          }}
-                          className="decr"
-                        >
-                          —
-                        </button>
-                        <S.FieldInput
-                          type="number"
-                          {...field}
-                          value={fieldValue}
-                        />
-                        <button
-                          className="inc"
-                          onClick={() => {
-                            field.onChange(getValues("duration") + 1);
-                          }}
-                        >
-                          +
-                        </button>
-                      </S.FieldValueContainer>
-                    )}
-                  />
+                  {durationController}
                 </S.FieldSet>
 
                 {mobile && childrensAllowedCheckbox}
@@ -356,41 +384,7 @@ export const AddPlan = () => {
                 <S.FieldSet>
                   {durationTitle}
 
-                  <Controller
-                    control={control}
-                    name="duration"
-                    render={({ field: { value: fieldValue, ...field } }) => (
-                      <S.FieldValueContainer>
-                        <button
-                          onClick={() => {
-                            const value = getValues("duration");
-
-                            if (value === 2) {
-                              return;
-                            }
-
-                            field.onChange(Number(value) - 1);
-                          }}
-                          className="decr"
-                        >
-                          —
-                        </button>
-                        <S.FieldInput
-                          type="number"
-                          {...field}
-                          value={fieldValue}
-                        />
-                        <button
-                          className="inc"
-                          onClick={() => {
-                            field.onChange(Number(getValues("duration")) + 1);
-                          }}
-                        >
-                          +
-                        </button>
-                      </S.FieldValueContainer>
-                    )}
-                  />
+                  {durationController}
 
                   {durationEntity}
                 </S.FieldSet>
@@ -471,20 +465,26 @@ export const AddPlan = () => {
           {!mobile && <S.Divider className="third-step-divider" />}
 
           <S.CountriesActivitiesContainer>
-            {assignedCountries.map(({ countryName, id }, index, self) => (
-              <PlanArea
-                countryName={countryName!}
-                key={id}
-                index={index}
-                isLastOne={index === self.length - 1}
-              />
-            ))}
+            {assignedCountries.map(
+              ({ countryName, id, fieldIndex }, index, self) => (
+                <PlanArea
+                  countryName={countryName!}
+                  key={id}
+                  index={index}
+                  fieldIndex={fieldIndex}
+                  isLastOne={index === self.length - 1}
+                />
+              ),
+            )}
           </S.CountriesActivitiesContainer>
 
           <S.ControlsContainer>
-            <Button className="submit-btn" onClick={handleMoveToThirdStep}>
+            <Button className="submit-btn" onClick={handleSubmitPlan}>
               Отправить
             </Button>
+            {submittedPlan && (
+              <Typography className="submit-status">План отправлен</Typography>
+            )}
             <button
               className="route-move-back-btn"
               onClick={handleMoveToSecondStep}

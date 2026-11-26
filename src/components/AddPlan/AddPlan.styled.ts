@@ -159,12 +159,7 @@ export const Checkbox = styled("input")`
     border: none;
   }
 
-  @media ${device.tablet} and ${device.maxTablet} {
-    height: 36px;
-    width: 36px;
-  }
-
-  @media ${device.desktop} {
+  @media ${device.tablet} {
     height: 36px;
     width: 36px;
   }
@@ -192,7 +187,7 @@ export const CheckboxWrapper = styled("div").withConfig({
     background-size: contain;
   }
 
-  @media ${device.tablet} and ${device.maxTablet} {
+  @media ${device.tablet} {
     height: 36px;
     width: 36px;
 
@@ -204,20 +199,11 @@ export const CheckboxWrapper = styled("div").withConfig({
   }
 
   @media ${device.desktop} {
-    height: 36px;
-    width: 36px;
-
     cursor: pointer;
 
     &:active {
       border-radius: 4px;
       background-color: var(--white-active);
-    }
-
-    &::before {
-      width: 18px;
-      height: 17px;
-      background-image: url("data:image/svg+xml,%3Csvg width='18' height='17' viewBox='0 0 18 17' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M7.38673 14.1809L3.99994 10.5V10V9C3.99994 8.95907 3.99994 9.04093 3.99994 9C3.99994 8.78516 4.00001 8.5 4.00001 8.5V7.5L7.3773 10.7561C7.49308 10.8776 7.68155 10.8761 7.79732 10.7547L15 3V5.07271V6C15 6.5 15 6.5 15 6.5L8.80833 13.1208L8.80968 13.1222L7.80675 14.1795C7.69097 14.3009 7.5025 14.3009 7.38673 14.1809Z' fill='%23161C35'/%3E%3C/svg%3E%0A");
     }
   }
 `;
@@ -439,7 +425,7 @@ export const FieldSet = styled("div")`
 export const FieldValueContainer = styled("div")`
   position: relative;
 
-  & .inc {
+  & .quantity-increase {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -452,7 +438,7 @@ export const FieldValueContainer = styled("div")`
     height: 14px;
   }
 
-  & .decr {
+  & .quantity-decrease {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -465,35 +451,34 @@ export const FieldValueContainer = styled("div")`
     width: 14px;
   }
 
-  & .inc:hover,
-  & .decr:hover {
+  & .quantity-increase:hover,
+  & .quantity-decrease:hover {
     color: var(--qnt-btn-hover);
   }
 
-  & .inc:active,
-  & .decr:active,
-  & .inc:focus-within,
-  & .decr:focus-within {
+  & .quantity-increase:active,
+  & .quantity-decrease:active,
+  & .quantity-increase:focus-within,
+  & .quantity-decrease:focus-within {
     color: var(--qnt-btn-active);
   }
 
   @media ${device.tablet} {
-    & .inc {
+    & .quantity-increase {
       top: 25px;
       width: 20px;
       height: 20px;
     }
 
-    & .decr {
+    & .quantity-decrease {
       top: 34px;
       left: 23px;
-      height: 2px;
       width: 20px;
     }
   }
 
   @media ${device.tablet} and ${device.maxTablet} {
-    & .inc {
+    & .quantity-increase {
       right: 23px;
     }
   }
@@ -504,7 +489,7 @@ export const FieldValueContainer = styled("div")`
       width: 180px;
     }
 
-    & .inc {
+    & .quantity-increase {
       right: 20px;
     }
   }
